@@ -1,5 +1,5 @@
 // الحالة المشتركة + التخزين + الأدوات المساعدة
-import { ELEMENTS, CONF, MISSIONS } from './data.js';
+import { ELEMENTS, CONF, MISSIONS, QUIZ } from './data.js';
 
 const KEY = 'ctsim.v1';
 
@@ -185,7 +185,7 @@ function showMissionDone(m) {
     <div class="field"><div class="v">${esc(m.title)} — كل الخطوات اتنفذت بالترتيب الصح.</div></div>
     <div class="field"><div class="k">تقييم بعد المهمة</div><div class="v">${soft.length === 0 ? 'من غير أي زلة في الخطوات الحرجة.' : `عدد الزلات البسيطة: ${soft.length}<ul>${soft.map(x => `<li>${esc(x.step)}</li>`).join('')}</ul>الأخطاء البسيطة مسجّلة هنا بس، ما وقفتش التدريب.`}</div></div>
     <div class="field"><div class="k">تحب تعمل إيه بعد كده</div><div class="v">جرّب الاختبار القصير على نفس الواجهة، أو مهمة تانية من قائمة التدريب.</div></div>
-    <button class="btn" data-close onclick="location.hash='#/quiz/${m.id.startsWith('ix') ? 'instinx' : 'classic'}'">اختبار قصير</button>
+    ${QUIZ[m.fam] ? `<button class="btn" data-close onclick="location.hash='#/quiz/${m.fam}'">اختبار قصير</button>` : ''}
     <div style="height:8px"></div>
     <button class="btn ghost" data-close>تمام</button>
   `);

@@ -694,6 +694,37 @@ export const REFERENCES = [
 ];
 
 // ---------------------------------------------------------------- اختبارات قصيرة
+// ---------------------------------------------------------------- مهام سيمنز
+MISSIONS.syngo = [
+  {
+    id: 'sy-cardiac',
+    title: 'الرحلة القلبية — Coronary CTA (سيمنز)',
+    goal: 'من التوبوجرام لحد سكان الشرايين التاجية بالترتيب الصح، مع تخطيط القلب قبل اختبار البولس.',
+    steps: [
+      { id: 's1', prompt: 'اختار خطوة Topogram من قايمة الخطوات.', sev: 'hard', expect: { type: 'step', value: 'topo' },
+        wrong: 'الفحص بيبدأ بالتوبوجرام دايمًا. من غيره مفيش مدى ومفيش تخطيط للسكان.' },
+      { id: 's2', prompt: 'دوس PRESS START عشان تشغّل Topogram.', sev: 'hard', expect: { type: 'action', value: 'topo' },
+        wrong: 'التوبوجرام لازم يتعمل الأول قبل أي سكان تاني.' },
+      { id: 's3', prompt: 'اختار خطوة CaScore.', sev: 'hard', expect: { type: 'step', value: 'ca' },
+        wrong: 'بعد التوبوجرام بيجي حساب الكالسيوم. CaScore قبل Topogram معناه سكان من غير مدى محدد.' },
+      { id: 's4', prompt: 'دوس PRESS START عشان تشغّل CaScore.', sev: 'hard', expect: { type: 'action', value: 'ca' },
+        wrong: 'CaScore هو السكان اللي من غيره مش هتعرف نسبة الكالسيوم قبل الصبغة.' },
+      { id: 's5', prompt: 'اختار خطوة ROI on Asc Aorta.', sev: 'hard', expect: { type: 'step', value: 'roi' },
+        wrong: 'الـROI على الأورطى الصاعد هو نقطة قياس التباين اللي عليها بيتحدد توقيت الصبغة.' },
+      { id: 's6', prompt: 'اختار خطوة TestBolus.', sev: 'hard', expect: { type: 'step', value: 'tb' },
+        wrong: 'اختبار البولس هو اللي بيقيس وصول الصبغة. من غيره التوقيت تخمين.' },
+      { id: 's7', prompt: 'شغّل ECG Check قبل اختبار البولس.', sev: 'hard', expect: { type: 'action', value: 'on' },
+        wrong: 'من غير ECG Check الجهاز مش شايف التخطيط، فمش هيعرف ياخد النبضة الصح في الفحص القلبي.' },
+      { id: 's8', prompt: 'دوس PRESS START عشان تشغّل TestBolus.', sev: 'hard', expect: { type: 'action', value: 'tb' },
+        wrong: 'اختبار البولس بيتشغّل بعد ما التخطيط يتقرأ.' },
+      { id: 's9', prompt: 'اختار خطوة CorCTA.', sev: 'hard', expect: { type: 'step', value: 'cor' },
+        wrong: 'سكان الشرايين التاجية هو آخر خطوة، وبعد توقيت الصبغة بس.' },
+      { id: 's10', prompt: 'دوس PRESS START عشان تشغّل CorCTA.', sev: 'hard', expect: { type: 'action', value: 'cor' },
+        wrong: 'CorCTA قبل TestBolus معناه إنك بتصوّر من غير ما تعرف الصبغة وصلت إمتى — ده خطأ حرج في الفحص القلبي.' }
+    ]
+  }
+];
+
 export const QUIZ = {
   instinx: [
     { q: 'إيه أول خطوة في شريط الخطوات قبل اختيار البروتوكول؟', a: ['Registration', 'Scan', 'Review'], correct: 0, why: 'الترتيب: Registration ← Protocol ← Scan ← Review ← Finish.' },

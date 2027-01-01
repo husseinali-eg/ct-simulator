@@ -1,5 +1,6 @@
 // ===== سيمنز — syngo acquisition workplace (شاشة Examination) =====
 // كل اسم ورقم هنا من فريمات فيديو موثّقة (ملف المراجع §8). مفيش عنصر مخترع.
+import { guidedCheck } from './state.js';
 // الألوان والأيقونات تقديرية (C). مفيش أي أصل أو شعار أو سوفتوير أصلي.
 
 export const SY_SRC = {
@@ -13,10 +14,10 @@ export const SY_STEPS = [
   { id: 'topo', en: 'Topogram', ar: 'توبوجرام', inj: 0, note: 'صورة مسحية أولى لتحديد المدى.' },
   { id: 'ca', en: 'CaScore', ar: 'حساب الكالسيوم', inj: 0, note: 'سكان من غير صبغة لحساب Calcium Score.' },
   { id: 'roi', en: 'ROI on Asc Aorta', ar: 'منطقة القياس على الأورطى الصاعد', inj: 0, note: 'ROI لقياس التباين قبل التتبع.' },
-  { id: 'c1', en: 'Contrast', ar: 'صبغة (تحضير)', inj: 0, note: 'خطوة صبغة تحضيرية قبل اختبار البولس.' },
-  { id: 'tb', en: 'TestBolus', ar: 'اختبار البولس', inj: 1, note: 'قياس وصول الصبغة مع تخطيط القلب.' },
-  { id: 'c2', en: 'Contrast', ar: 'صبغة (الفحص)', inj: 2, note: 'حقن الصبغة للفحص التشخيصي.' },
-  { id: 'cor', en: 'CorCTA', ar: 'سكان الشرايين التاجية', inj: 3, note: 'السكان التشخيصي النهائي.' }
+  { id: 'c1', en: 'Contrast', ar: 'صبغة (تحضير)', inj: '?', note: 'خطوة صبغة تحضيرية قبل اختبار البولس.' },
+  { id: 'tb', en: 'TestBolus', ar: 'اختبار البولس', inj: '?', note: 'قياس وصول الصبغة مع تخطيط القلب.' },
+  { id: 'c2', en: 'Contrast', ar: 'صبغة (الفحص)', inj: '?', note: 'حقن الصبغة للفحص التشخيصي.' },
+  { id: 'cor', en: 'CorCTA', ar: 'سكان الشرايين التاجية', inj: '?', note: 'السكان التشخيصي النهائي.' }
 ];
 
 // بارامترات مقروءة من الفريم (08:00) — زي ما هي
@@ -32,6 +33,30 @@ export const SY_PARAMS = [
   { k: 'Comments', v: '', st: 0 }
 ];
 
+// تاب Recon — كل قيمة هنا مقروءة من فريم 13:20 (فيديو القلب)
+export const SY_RECON = {
+  jobs: [1, 2, 3, 4, 5, 6, 7, 8],
+  left: [
+    { k: 'Slice', v: '0.75 mm' },
+    { k: 'Kernel', v: 'B26s medium' },
+    { k: 'Window', v: 'Cardiac' },
+    { k: 'Matrix', v: '256' },
+    { k: 'FoV', v: '182 mm' },
+    { k: 'Center X', v: '11 mm' },
+    { k: 'Center Y', v: '0 mm' },
+    { k: 'Mirroring', v: 'None' }
+  ],
+  right: [
+    { k: 'Series description', v: 'Coro.CorCTA 0.75 B26s 60%' },
+    { k: 'Recon region', v: 'Cardiac - Heart' },
+    { k: 'Recon begin', v: '999.2 mm' },
+    { k: 'Recon end', v: '1116.7 mm' },
+    { k: 'Image order', v: 'Craniocaudal' },
+    { k: 'Recon increment', v: '0.4 mm' },
+    { k: 'No. of images', v: '204' }
+  ]
+};
+
 export const SY_DOSE = { ctdivol: '41.91 mGy (32 cm)', dlp: '41.91 mGy·cm' };
 
 export const SY_RANGE = [
@@ -42,7 +67,7 @@ export const SY_RANGE = [
 export const SY_TABS = [
   { id: 'routine', en: 'Routine', ar: 'روتين', read: true },
   { id: 'scan', en: 'Scan', ar: 'سكان', read: false },
-  { id: 'recon', en: 'Recon', ar: 'إعادة بناء', read: false },
+  { id: 'recon', en: 'Recon', ar: 'إعادة بناء', read: true },
   { id: 'autotask', en: 'Auto Tasking', ar: 'مهام تلقائية', read: false },
   { id: 'trigger', en: 'Trigger', ar: 'الزناد', read: false }
 ];
@@ -82,12 +107,12 @@ export const SY_CARDS = {
   },
   'sy-inj': {
     en: 'Injection marker (1 / 2 / 3)', ar: 'علامة الحقن', screen: 'Examination',
-    fn: 'أرقام صغيرة على شمال خطوات الصبغة بتقول ترتيب الحقن: 1 لاختبار البولس، 2 لصبغة الفحص، 3 لسكان الشرايين.',
-    when: 'قبل ما توصّل الإنچكتور، عشان تتأكد إن كل خطوة مربوطة بحقنة صح.',
-    how: 'بتتقرا من الشاشة نفسها؛ لو رقم ناقص يبقى الخطوة مش مربوطة ببروتوكول حقن.',
-    err: ['خطوة صبغة من غير رقم = الحقنة مش هتشتغل معاها.'],
-    ex: 'TestBolus عليها 1، وContrast التانية عليها 2، وCorCTA عليها 3.',
-    conf: 'B', src: [S1]
+    fn: 'علامة صغيرة على شمال خطوات الصبغة، شكلها أيقونة حقنة مع رقم ترتيب.',
+    when: 'قبل ما توصّل الإنچكتور، عشان تتأكد إن كل خطوة صبغة مربوطة بحقنة.',
+    how: 'بتتقرا من الشاشة نفسها. **الترقيم نفسه مش متأكد**: في فريم 08:00 الأرقام ظهرت 1 على TestBolus و2 على Contrast و3 على CorCTA، وفي فريم 13:20 ظهرت 1 على CaScore و2 على TestBolus و3 على CorCTA — التعارض ده مش محلول، فالمحاكي بيحط «؟» بدل ما يخترع رقم.',
+    err: ['الاعتماد على الترتيب المقروء من فريم واحد — لازم يتأكد من بروتوكول الحقن على الجهاز.'],
+    ex: 'العلامة موجودة على Contrast وTestBolus وContrast وCorCTA، والرقم عندها لسه مش مؤكد.',
+    conf: 'C', src: [S1]
   },
   'sy-params': {
     en: 'Parameter panel', ar: 'لوحة البارامترات', screen: 'Examination',
@@ -188,6 +213,42 @@ export const SY_CARDS = {
     ex: 'بعد CaScore: CaScore started. وقبل السكان: Table feed is zero.',
     conf: 'B', src: [S1]
   },
+  'sy-recon': {
+    en: 'Recon tab', ar: 'تاب إعادة البناء', screen: 'Examination · Recon',
+    fn: 'إعدادات إعادة بناء الصور: سماكة الشريحة، الـKernel، الـWindow، المصفوفة، الـFoV، ومدى إعادة البناء وعدد الصور.',
+    when: 'بعد السكان، أو قبل السكان لو هتظبط الريكون.',
+    how: 'اضغط تاب Recon تحت اللوحة، تظهر الإعدادات وتتغيّر أزرار التشغيل لـRetro Recon.',
+    err: ['سماكة شريحة كبيرة في القلب = تفويت تفاصيل الشرايين الصغيرة.', 'Kernel ناعم زيادة بيخفي الكالسيوم.'],
+    ex: 'الجوب 2: Slice 0.75 mm · Kernel B26s medium · Window Cardiac · 256 Matrix · FoV 182 mm · Recon increment 0.4 mm · 204 صورة.',
+    conf: 'B', src: [S1]
+  },
+  'sy-rjob': {
+    en: 'Recon job selector', ar: 'اختيار جوب الريكون', screen: 'Examination · Recon',
+    fn: 'أرقام 1–8 بتختار جوب إعادة بناء مختلف، كل واحد بإعداداته.',
+    when: 'لما تحتاج أكتر من ري كون للفحص (مثلًا شريحة رقيقة للشرايين وأخرى للكالسيوم).',
+    how: 'اضغط الرقم، والنقطة بتتحرك عليه.',
+    err: ['تشغيل الريكون على الجوب الغلط — الصور تطلع بسماكة مش المطلوبة.'],
+    ex: 'الجوب 2 مختار في الفريم، وإعداداته هي اللي ظاهرة.',
+    conf: 'B', src: [S1]
+  },
+  'sy-retro': {
+    en: 'Retro Recon', ar: 'إعادة بناء بعد الفحص', screen: 'Examination · Recon',
+    fn: 'زرار بيعمل إعادة بناء من البيانات المسجلة بعد ما الفحص يخلص، من غير سكان جديد.',
+    when: 'لما الصور محتاجة إعادة بناء بإعداد مختلف، والبيانات الخام موجودة.',
+    how: 'بيظهر مكان Cancel وانت في تاب Recon. اضغطه يبدأ الريكون ويقولك عدد الصور.',
+    err: ['الاعتماد على Retro Recon بعد ما البيانات الخام تتمسح.'],
+    ex: 'إعادة بناء بشريحة 0.75 mm بعد الفحص: 204 صورة.',
+    conf: 'B', src: [S1]
+  },
+  'sy-overview': {
+    en: 'Overview', ar: 'نظرة عامة', screen: 'Examination · Recon',
+    fn: 'زرار في لوحة الريكون بيفتح عرض عام لكل الجوبات.',
+    when: 'لما تحب تشوف كل جوبات الريكون مرة واحدة.',
+    how: 'اضغط Overview. محتواه التفصيلي مش مقروء من الفريم، فالمحاكي بيقولك كده بدل ما يخترع.',
+    err: [],
+    ex: 'زرار Overview موجود تحت إعدادات الجوب على الشمال.',
+    conf: 'C', src: [S1]
+  },
   'sy-disclaimer': {
     en: 'Confidence banner', ar: 'لافتة حدود الدقة', screen: 'Examination',
     fn: 'بتقول بصراحة إيه المؤكد وإيه التقديري في الشاشة دي.',
@@ -202,7 +263,7 @@ export const SY_CARDS = {
 // ===== الحالة =====
 export const SY = {
   step: 'tb', tab: 'routine', rt: 'examination',
-  ecg: false, prog: 0, running: false, done: {}, msg: 'Table feed is zero',
+  ecg: false, prog: 0, running: false, done: {}, msg: 'Table feed is zero', rjob: 2,
   synth: true
 };
 
@@ -237,6 +298,7 @@ function tabPanel() {
       </div>
     </div>`;
   }
+  if (SY.tab === 'recon') return reconPanel();
   const t = SY_TABS.find(x => x.id === SY.tab);
   return `<div class="sy-params sy-unread">
     <div class="sy-phead"><span class="sy-i">i</span>${t.en}</div>
@@ -244,6 +306,29 @@ function tabPanel() {
       <div class="sy-unk" dir="rtl">التاب ده مش مقروء من الفريم لسه، محتاج فريم إضافي قبل ما يتكتب فيه أي رقم.</div>
       <div class="sy-unk2" dir="rtl">مسجّل في ملف المراجع إن التاب موجود على الشاشة باسم <b>${t.en}</b> (${t.ar}): الاسم مؤكد، المحتوى غير مؤكد.</div>
     </div>
+  </div>`;
+}
+
+function reconPanel() {
+  return `<div class="sy-params sy-recon">
+    <div class="sy-phead"><span class="sy-i">i</span>Recon
+      <span class="sy-rjobs">Recon job ${SY_RECON.jobs.map(n => `<button class="sy-rj${SY.rjob === n ? ' on' : ''}" data-act="sy-rjob-${n}" data-el="sy-rjob">${n}</button>`).join('')}</span>
+    </div>
+    <div class="sy-rcols">
+      <div class="sy-rcol">
+        ${SY_RECON.left.map(r => `<div class="sy-prow"><span class="sy-pk">${r.k}</span><span class="sy-pv wide">${r.v}</span></div>`).join('')}
+        <div class="sy-prow"><button class="sy-ovw" data-act="sy-overview" data-el="sy-overview">Overview</button></div>
+      </div>
+      <div class="sy-rcol">
+        <div class="sy-prow"><span class="sy-pk wide">Recon job type</span>
+          <span class="sy-radio">● Axial</span><span class="sy-radio off">○ 3D</span></div>
+        <div class="sy-prow"><span class="sy-pk wide">Recon region</span>
+          <span class="sy-radio off">○ Narrow</span><span class="sy-radio">● Wide</span></div>
+        ${SY_RECON.right.map(r => `<div class="sy-prow"><span class="sy-pk wide">${r.k}</span><span class="sy-pv wide">${r.v}</span></div>`).join('')}
+        <div class="sy-prow"><span class="sy-pk wide">Comments</span><span class="sy-pv wide"></span></div>
+      </div>
+    </div>
+    <div class="sy-rnote">قيم الجوبات 1 و3–8 مش مقروءة من الفريم — المعروض هو الجوب 2 زي ما هو على الشاشة.</div>
   </div>`;
 }
 
@@ -283,7 +368,9 @@ export function renderSyngo() {
       <div class="sy-foot">
         <div class="sy-btns">
           <button class="sy-btn" data-act="sy-load" data-el="sy-btns">Load</button>
-          <button class="sy-btn red" data-act="sy-cancel" data-el="sy-btns">Cancel</button>
+          ${SY.tab === 'recon'
+            ? '<button class="sy-btn pink" data-act="sy-retro" data-el="sy-retro">Retro<br>Recon</button>'
+            : '<button class="sy-btn red" data-act="sy-cancel" data-el="sy-btns">Cancel</button>'}
           <button class="sy-btn" data-act="sy-repeat" data-el="sy-btns">Repeat</button>
           <button class="sy-btn${SY.ecg ? ' on' : ''}" data-act="sy-ecg" data-el="sy-btns">ECG Check</button>
         </div>
@@ -352,7 +439,8 @@ export function syAction(act, rerender) {
   if (act.startsWith('sy-step-')) {
     const id = act.replace('sy-step-', '');
     if (SY.running) { say('استنى السكان يخلص الأول'); return true; }
-    SY.step = id; SY.msg = `${SY_STEPS.find(s => s.id === id).en} selected`; return true;
+    SY.step = id; SY.msg = `${SY_STEPS.find(s => s.id === id).en} selected`;
+    guidedCheck('step', id); return true;
   }
   if (act.startsWith('sy-tab-')) { SY.tab = act.replace('sy-tab-', ''); return true; }
   if (act.startsWith('sy-rt-')) {
@@ -363,6 +451,26 @@ export function syAction(act, rerender) {
   if (act === 'sy-ecg') {
     SY.ecg = !SY.ecg;
     SY.msg = SY.ecg ? 'ECG Check — reading acquired · HR Min 44 Max 58' : 'ECG Check off';
+    guidedCheck('action', SY.ecg ? 'on' : 'off');
+    return true;
+  }
+  if (act === 'sy-retro') {
+    if (SY.running) { say('فيه عملية شغالة — استنى'); return true; }
+    clearInterval(timer); SY.running = true; SY.prog = 0; SY.msg = 'Retro Recon started';
+    timer = setInterval(() => {
+      SY.prog = Math.min(100, SY.prog + 12);
+      if (SY.prog >= 100) { clearInterval(timer); timer = null; SY.running = false; SY.msg = 'Retro Recon finished · 204 images'; }
+      if (RER) RER();
+    }, 70);
+    return true;
+  }
+  if (act.startsWith('sy-rjob-')) {
+    SY.rjob = +act.split('-')[2];
+    if (SY.rjob !== 2) say(`Recon job ${SY.rjob}: القيم مش مقروءة من الفريم — المعروض قيم الجوب 2`);
+    return true;
+  }
+  if (act === 'sy-overview') {
+    say('Overview: قايمة الجوبات على الشاشة الأصلية مش مقروءة — محتاجة فريم أوضح');
     return true;
   }
   if (act === 'sy-load') { SY.msg = 'Exam loaded · 1_CoronaryCTARoutine (Adult)'; return true; }
@@ -376,6 +484,7 @@ export function syAction(act, rerender) {
   }
   if (act === 'sy-start') {
     if (SY.running) { say('السكان شغال — استنى أو اضغط Cancel'); return true; }
+    if (!guidedCheck('action', SY.step)) return true;
     if (SY.step === 'cor' && !SY.done['tb']) {
       say('تحذير: CorCTA قبل TestBolus — توقيت الصبغة هيبقى تخمين. (مش هقفل السكان، بس مسجّل غلط)');
     }
