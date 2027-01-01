@@ -305,7 +305,7 @@ export function renderClassic() {
         <span class="cx-btn" data-el="cl-utility"><span class="ic">⚙</span>Utility</span>
         <div class="cx-grid">
           <span class="cx-btn" data-el="cl-window"><span class="ic">🔍</span>Zoom</span>
-          <span class="cx-btn" data-el="cl-image-selector"><span class="ic">🖼</span>Image Sel.</span>
+          <span class="cx-btn" data-el="cl-image-selector"><span class="ic">🖼</span>Img Sel.</span>
           <span class="cx-btn" data-el="cl-mouse"><span class="ic">📏</span>Measure</span>
           <span class="cx-btn" data-el="cl-image-selector"><span class="ic">🎞</span>Filming</span>
           <span class="cx-btn" data-el="cl-mouse"><span class="ic">🖱</span>Mouse</span>
