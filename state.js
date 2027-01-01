@@ -33,10 +33,11 @@ export const S = {
     acqSel: 0, confirmed: false, doseRead: false, rangeDragged: false,
     kv: 120, ma: 50
   },
+  train: { open: false, kind: null, caseId: null, excluded: [], phase: null, ixPick: null, result: null, t0: 0 },
   mission: null, // {fam, id, idx}
   mistakes: [],
   hints: true,
-  progress: { lastRoute: null, visited: {}, missionsDone: {}, quizBest: {}, favs: [] }
+  progress: { lastRoute: null, visited: {}, missionsDone: {}, quizBest: {}, favs: [], train: {} }
 };
 
 export function loadProgress() {

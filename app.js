@@ -2,6 +2,7 @@
 import { VENDORS, FAMILIES, ELEMENTS, MISSIONS, REFERENCES, QUIZ, CONF } from './data.js';
 import { S, loadProgress, saveProgress, toast, openCard, openSheet, closeSheet, esc, startMission, guidedCheck, guidedWrong, currentMission, missionStep } from './state.js';
 import { renderINSTINX, renderClassic, bindConsole, clearLongPress } from './sim.js';
+import { ECG_CASES, IX_CASES, gradeECG, gradeIX } from './train.js';
 
 const app = document.getElementById('app');
 
@@ -249,6 +250,11 @@ function dispatch(act, el) {
   if (act.startsWith('ix-goto-')) { ix.step = act.replace('ix-goto-', ''); guidedCheck('step', ix.step); render(); return; }
   if (act.startsWith('ix-acq-')) { ix.acq = +act.split('-')[2]; guidedCheck('action', act); render(); return; }
   if (act === 'read-dose') { ix.doseRead = true; cl.doseRead = true; guidedCheck('action', act); toast('CTDIvol 0.2 mGy · DLP 6.5 mGy·cm'); render(); return; }
+  if (act === 'ix-orient-ok') {
+    if (ix.ff === 'FF' && ix.pos === 'SU') { guidedCheck('orientation', 'FF-SU'); toast('الاتجاه اتأكد: Feet First / Supine'); render(); }
+    else { guidedWrong('الاتجاه الحالي ' + (ix.ff === 'FF' ? 'Feet First' : 'Head First') + ' / ' + (ix.pos === 'SU' ? 'Supine' : 'Prone') + ' — ظبطه على FF / Supine الأول.'); }
+    return;
+  }
   if (act === 'ix-confirm') {
     if (!ix.protocol) { guidedWrong('مفيش بروتوكول — ارجع لخطوة Protocol واختار بروتوكول.'); return; }
     ix.confirmed = true; guidedCheck('action', act); toast('اتأكد — استنى مفتاح البدء يضيء'); render(); return;
@@ -266,6 +272,47 @@ function dispatch(act, el) {
   if (act === 'cardiac-recon') {
     if (!ix.bestPhase && ix.phase === 'PhaseXact') { guidedWrong('PhaseXact محتاج Best Phase الأول.'); return; }
     ix.reconDone = true; toast('Reconstruction queued — 1 volume'); render(); return;
+  }
+  if (act === 'train-open') { S.train = { open: true, kind: null, caseId: null, excluded: [], phase: null, ixPick: null, result: null, t0: 0 }; ix.step = 'ecgtrain'; render(); return; }
+  if (act === 'train-exit') { S.train = { open: false, kind: null, caseId: null, excluded: [], phase: null, ixPick: null, result: null, t0: 0 }; ix.step = 'cardiac'; render(); return; }
+  if (act === 'train-retry') { const id = S.train.caseId; S.train = { open: true, kind: id && id[0] === 'x' ? 'ix' : 'ecg', caseId: id, excluded: [], phase: null, ixPick: null, result: null, t0: Date.now() }; render(); return; }
+  if (act.startsWith('train-case-')) {
+    const id = act.replace('train-case-', '');
+    S.train = { open: true, kind: id[0] === 'x' ? 'ix' : 'ecg', caseId: id, excluded: [], phase: null, ixPick: null, result: null, t0: Date.now() };
+    render(); return;
+  }
+  if (act.startsWith('train-beat-')) {
+    const i = +act.split('-')[2]; const ex = S.train.excluded || [];
+    S.train.excluded = ex.includes(i) ? ex.filter(x => x !== i) : [...ex, i]; render(); return;
+  }
+  if (act.startsWith('train-phase-')) { S.train.phase = act.replace('train-phase-', ''); render(); return; }
+  if (act.startsWith('train-ixpick-')) { S.train.ixPick = act.replace('train-ixpick-', ''); render(); return; }
+  if (act === 'train-submit') {
+    const t = S.train; const ms = Math.max(1000, Date.now() - (t.t0 || Date.now()));
+    const c = ECG_CASES.find(x => x.id === t.caseId) || IX_CASES.find(x => x.id === t.caseId);
+    if (!c) { toast('اختار تمرين الأول'); return; }
+    let r, text;
+    if (ECG_CASES.includes(c)) {
+      if (!t.phase) { toast('اختار الطور الأول قبل التسليم'); return; }
+      r = gradeECG(c, t.excluded || [], t.phase);
+      const parts = [];
+      if (r.missed.length) parts.push(`سبت نبضة شاذة (${r.missed.map(i => i + 1).join(', ')}) جوه النبضات المقبولة. ${c.keep}`);
+      if (r.extra.length) parts.push(`استبعدت نبضة سليمة (${r.extra.map(i => i + 1).join(', ')}) — ده بيقصّ النبضات المتاحة.`);
+      if (!r.phaseOk) parts.push(`الطور اللي اخترته مش الأنسب للحالة. ${c.why}`);
+      if (!parts.length) parts.push(`قرار صح: ${c.why}`);
+      text = parts.join('<br>');
+    } else {
+      if (!t.ixPick) { toast('اختار طور الأول'); return; }
+      r = gradeIX(c, t.ixPick);
+      text = r.pass
+        ? `قرار صح. ${c.why}`
+        : `الطور ${t.ixPick} فيه ${r.motion}. ${c.why}`;
+    }
+    t.result = { pass: r.pass, critical: r.critical, ms, text, src: c.src };
+    S.progress.train = S.progress.train || {};
+    const prev = S.progress.train[c.id];
+    S.progress.train[c.id] = { pass: r.pass, critical: r.critical, ms, at: new Date().toISOString(), tries: (prev ? prev.tries || 1 : 0) + 1 };
+    saveProgress(); render(); return;
   }
   if (act === 'ix-apps') { toast('تاب Apps — لسه مش مبني في النسخة التجريبية'); return; }
 

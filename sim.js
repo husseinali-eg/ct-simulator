@@ -49,6 +49,8 @@ function puppetSVG(sel) {
   </svg>`;
 }
 
+import { ECG_CASES, IX_CASES, ecgTrainSVG, SRC } from './train.js';
+
 /* ============================ INSTINX ============================ */
 function ecgSVG(excluded) {
   const beats = 12; let d = 'M0 40 ';
@@ -72,7 +74,10 @@ function ixCardiac() {
   const phase = st.phase || 'CTA';
   return `<div class="cx-body" style="padding:8px;flex-direction:column;gap:8px">
     <div class="cx-panel" data-el="ix-ecg-edit">
-      <div class="cx-h">ECG editing — اضغط على أي نبضة لاستبعادها أو رجعها</div>
+      <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px">
+        <div class="cx-h" style="flex:1;margin:0">ECG editing — اضغط على أي نبضة لاستبعادها أو رجعها</div>
+        <span class="cx-btn" style="flex-direction:row;padding:2px 8px;font-size:8.5px;border-color:#23c7b8;color:#9ff0e7" data-act="train-open" data-el="ix-ecg-edit">تمارين</span>
+      </div>
       ${ecgSVG(ex)}
       <div style="font-size:9px;color:#8fa0ad;margin-top:4px"><span dir="ltr">Beats accepted: <b style="color:#23c7b8">${12 - ex.length} / 12</b></span> · <span>المستبعد: <bdi dir="ltr" style="color:#e05555">${ex.length ? ex.map(i => i + 1).join(', ') : '—'}</bdi></span></div>
     </div>
@@ -99,10 +104,91 @@ function ixCardiac() {
   </div>`;
 }
 
+
+/* ---------------------- تمارين ECG / ImageXact ---------------------- */
+function ixPhaseThumb(ph, big) {
+  const blur = /كامل|حاد/.test(ph.motion) ? 0.25 : (/متوسط/.test(ph.motion) ? 1.5 : 2.6);
+  const h = big ? 92 : 74;
+  return `<svg viewBox="0 0 120 92" style="width:100%;height:${h}px;border-radius:6px;background:#070c10;border:1px solid #23323c">
+    <defs><filter id="b${ph.p.replace('%','')}"><feGaussianBlur stdDeviation="${blur}"/></filter></defs>
+    <ellipse cx="60" cy="46" rx="44" ry="32" fill="#16222b"/>
+    <ellipse cx="60" cy="46" rx="30" ry="20" fill="#1d2f39"/>
+    <g filter="url(#b${ph.p.replace('%','')})">
+      <path d="M24 52 C44 40 62 34 96 30" stroke="#7fe3ff" stroke-width="3" fill="none" opacity=".95"/>
+      <path d="M28 66 C48 58 66 54 98 52" stroke="#59b7d6" stroke-width="2.4" fill="none" opacity=".8"/>
+      <circle cx="52" cy="60" r="9" fill="#243a45"/>
+    </g>
+    <text x="6" y="12" fill="#8fa0ad" font-size="9">${ph.p}</text>
+  </svg>`;
+}
+
+function ixTrain() {
+  const t = S.train;
+  const done = S.progress.train || {};
+  const row = (id, pass, crit, ms) => done[id] ? `<span style="font-size:8px;color:${crit ? '#e05555' : (pass ? '#3ce08a' : '#f0b429')}">${crit ? 'خطأ حرج' : (pass ? 'نجح' : 'فشل')} · <bdi dir="ltr">${Math.round(ms / 1000)}s</bdi></span>` : '';
+  if (!t.caseId) {
+    return `<div class="cx-body" style="padding:8px;flex-direction:column;gap:6px;min-height:0">
+      <div class="cx-h">تمارين ECG Editing — اختار سيناريو</div>
+      ${ECG_CASES.map(c => `<div class="proto" data-act="train-case-${c.id}" data-el="ix-ecg-edit" style="text-align:right;align-items:flex-start">
+        <span class="pi">❤</span><span style="flex:1"><b>${c.n}</b><br><span style="color:#8fa0ad;font-size:8px">معدل ${c.rate}/د · R-R ${c.rr}</span></span>${row(c.id, ...(done[c.id] ? [done[c.id].pass, done[c.id].critical, done[c.id].ms] : [0, 0, 0]))}</div>`).join('')}
+      <div class="cx-h" style="margin-top:4px">تمارين ImageXact — اختار أفضل طور</div>
+      ${IX_CASES.map(c => `<div class="proto" data-act="train-case-${c.id}" data-el="ix-phasexact" style="text-align:right;align-items:flex-start">
+        <span class="pi">🖼</span><span style="flex:1"><b>${c.n}</b><br><span style="color:#8fa0ad;font-size:8px">${c.slice}</span></span>${row(c.id, ...(done[c.id] ? [done[c.id].pass, done[c.id].critical, done[c.id].ms] : [0, 0, 0]))}</div>`).join('')}
+      <div style="font-size:8px;color:#8fa0ad;margin-top:2px">المصدر: ${SRC.guide} · ${SRC.video}</div>
+      <span class="cx-btn" style="flex-direction:row;padding:5px 10px;margin-top:2px" data-act="train-exit">رجوع للكونسول</span>
+    </div>`;
+  }
+  const ecg = ECG_CASES.find(c => c.id === t.caseId);
+  const ix = IX_CASES.find(c => c.id === t.caseId);
+  const res = t.result;
+  const resBox = res ? `<div class="cx-panel" style="border-color:${res.critical ? '#e05555' : (res.pass ? '#3ce08a' : '#f0b429')}">
+      <div class="cx-h" style="color:${res.critical ? '#ff8b8b' : (res.pass ? '#7ee2b8' : '#f6d98a')}">${res.critical ? 'خطأ حرج' : (res.pass ? 'قرار صح ✓' : 'مش دقيق')} · <bdi dir="ltr">${Math.round(res.ms / 1000)}s</bdi></div>
+      <div dir="rtl" style="font-size:9.5px;line-height:1.5;color:#cfe6e2">${res.text}</div>
+      <div style="font-size:8px;color:#8fa0ad;margin-top:4px">${res.src}</div>
+      <div style="display:flex;gap:6px;margin-top:5px">
+        <span class="cx-btn" style="flex:1;flex-direction:row;padding:4px" data-act="train-retry">جرّب تاني</span>
+        <span class="cx-btn" style="flex:1;flex-direction:row;padding:4px" data-act="train-exit">كل التمارين</span>
+      </div></div>` : '';
+  if (ecg) {
+    const ex = t.excluded || [];
+    return `<div class="cx-body" style="padding:8px;flex-direction:column;gap:6px;min-height:0">
+      <div style="display:flex;align-items:center;gap:6px"><div class="cx-h" style="flex:1">${ecg.n} · معدل ${ecg.rate}/د · R-R ${ecg.rr}</div>
+        <span class="cx-btn" style="flex-direction:row;padding:3px 8px" data-act="train-exit">✕</span></div>
+      <div dir="rtl" style="font-size:9px;color:#cfe6e2;line-height:1.45">${ecg.goal}</div>
+      ${ecgTrainSVG(ecg, ex)}
+      <div style="font-size:8.5px;color:#8fa0ad"><bdi dir="ltr">Beats kept: <b style="color:#23c7b8">${12 - ex.length} / 12</b></bdi> · المستبعد: <bdi dir="ltr" style="color:#e05555">${ex.length ? ex.map(i => i + 1).join(', ') : '—'}</bdi></div>
+      <div class="cx-panel" style="padding:5px 7px">
+        <div class="cx-h">اختار الطور</div>
+        ${[['pro-cta', 'Prospective CTA (70%)'], ['cfa', 'CFA — 10 phases 0–90%'], ['phasexact', 'PhaseXact — Best Phase']].map(([v, l]) =>
+          `<label style="display:block;font-size:9.5px;margin:2px 0"><input type="radio" name="tphase" ${t.phase === v ? 'checked' : ''} data-act="train-phase-${v}"> ${l}</label>`).join('')}
+      </div>
+      <div style="display:flex;gap:6px">
+        <span class="cx-btn" style="flex:1;flex-direction:row;padding:5px;${res ? 'opacity:.5' : ''}" data-act="train-submit">سلّم القرار</span>
+      </div>
+      ${resBox}
+    </div>`;
+  }
+  if (ix) {
+    return `<div class="cx-body" style="padding:8px;flex-direction:column;gap:6px;min-height:0">
+      <div style="display:flex;align-items:center;gap:6px"><div class="cx-h" style="flex:1">${ix.n} <bdi dir="ltr" style="color:#8fa0ad">${ix.nEn || ''}</bdi></div>
+        <span class="cx-btn" style="flex-direction:row;padding:3px 8px" data-act="train-exit">✕</span></div>
+      <div dir="rtl" style="font-size:9px;color:#cfe6e2">الشريحة: ${ix.slice} — اضغط على الطور اللي الشريان فيه أحدّ.</div>
+      <div style="display:grid;grid-template-columns:${ix.phases.length > 2 ? '1fr 1fr' : '1fr 1fr'};gap:6px">
+        ${ix.phases.map(p => `<div data-act="train-ixpick-${p.p}" data-el="ix-phasexact" style="cursor:pointer;border:1px solid ${t.ixPick === p.p ? '#23c7b8' : '#23323c'};border-radius:7px;padding:3px;background:${t.ixPick === p.p ? 'rgba(35,199,184,.10)' : 'transparent'}">
+          ${ixPhaseThumb(p, ix.phases.length <= 2)}
+          <div style="font-size:8px;color:#8fa0ad;margin-top:2px;line-height:1.3">${t.ixPick === p.p ? p.motion : 'طور <bdi dir="ltr">' + p.p + '</bdi>'}</div></div>`).join('')}
+      </div>
+      <span class="cx-btn" style="flex-direction:row;padding:5px" data-act="train-submit">سلّم القرار</span>
+      ${resBox}
+    </div>`;
+  }
+  return '<div class="cx-body" style="padding:8px;min-height:0"><div class="cx-h">حالة مش موجودة</div></div>';
+}
+
 export function renderINSTINX() {
   const st = S.ix;
   const steps = ['Back', 'Registration', 'Protocol', 'Scan', 'Review', 'Finish', 'Next'];
-  const cur = { registration: 1, protocol: 2, scan: 3, review: 4, cardiac: 4, finish: 5 }[st.step] ?? 1;
+  const cur = { registration: 1, protocol: 2, scan: 3, review: 4, cardiac: 4, ecgtrain: 4, finish: 5 }[st.step] ?? 1;
   return `<div class="console instinx" data-console="instinx">
     <div class="cx-top">
       <span class="cx-btn" style="padding:3px 6px" data-el="ix-workflow" data-act="ix-home">⌂</span>
@@ -115,6 +201,7 @@ export function renderINSTINX() {
     ${st.step === 'scan' ? ixScan() : ''}
     ${st.step === 'review' ? ixReview() : ''}
     ${st.step === 'cardiac' ? ixCardiac() : ''}
+    ${st.step === 'ecgtrain' ? ixTrain() : ''}
     ${st.step === 'finish' ? ixFinish() : ''}
     <div class="cx-steps">
       ${steps.map((s, i) => `<div class="s ${i === cur ? 'on' : (i < cur ? 'done' : '')}" data-act="${i === 0 ? 'ix-back' : (i === 6 ? 'ix-next' : 'ix-goto-' + s.toLowerCase())}">${s}</div>`).join('')}
@@ -229,6 +316,10 @@ function ixScan() {
     <div style="flex:1;min-width:0">
       <div class="puppet" data-el="ix-landmark">${puppetSVG(true)}</div>
       <div style="font-size:8.5px;color:#f0d24a;margin-top:4px">Check actual scan position before scanning.</div>
+      <div style="display:flex;gap:6px;margin-top:4px;align-items:center">
+        <span style="font-size:8.5px;color:#8fa0ad" data-el="ix-orientation">${st.ff === 'FF' ? 'Feet First' : 'Head First'} / ${st.pos === 'SU' ? 'Supine' : 'Prone'}</span>
+        <span class="cx-btn" style="flex-direction:row;padding:3px 8px;font-size:8.5px" data-act="ix-orient-ok" data-el="ix-orientation">اتجاه صح ✓</span>
+      </div>
       <div style="font-size:8px;color:#8fa0ad">W/L 256/128</div>
     </div>
     <div style="width:118px;flex:0 0 auto" class="cx-panel" data-el="ix-scan-params">
@@ -262,6 +353,7 @@ function ixReview() {
       </div>
       <div style="display:flex;gap:6px;margin-bottom:5px">
         <span class="cx-btn" style="flex-direction:row;padding:4px 10px" data-act="open-cardiac" data-el="ix-ecg-edit">ECG / ImageXact</span>
+        <span class="cx-btn" style="flex-direction:row;padding:4px 10px;border-color:#23c7b8;color:#9ff0e7" data-act="train-open" data-el="ix-ecg-edit">تمارين ECG / ImageXact</span>
       </div>
       <div class="thumbs" data-el="cl-image-selector">${Array.from({ length: 12 }).map((_, i) => `<div class="th ${i === 0 ? 'on' : ''}"></div>`).join('')}</div>
     </div>
