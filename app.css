@@ -431,6 +431,7 @@ body.cxfull .console{flex:1;min-height:100%}
 .sy-fcell svg{position:absolute;inset:0;width:100%;height:100%}
 .sy-fcell span{position:absolute;left:2px;bottom:1px;font-size:6px;color:#6d7a90}
 .sy-flmside{gap:3px}
+.sy-flmside .sy-vwpbody{background:#0b0f1a;color:#c3ccdd;border:1px solid var(--sy-line)}
 .sy-fcopies{display:flex;align-items:center;justify-content:space-between;gap:3px;background:#b9bcc4;color:#14171e;border:1px solid #8b90a0;font-size:8.5px;padding:1px 3px}
 .sy-fcopies button{width:15px;height:15px;background:linear-gradient(#e6e8ec,#a9aeb8);border:1px solid #6f747f;color:#22262f;font-size:10px;line-height:1;padding:0}
 .sy-fcopies b{color:#1d3fa8}
@@ -450,3 +451,9 @@ body.cxfull .console{flex:1;min-height:100%}
 .sy-fsun.off{opacity:.65}
 .sy-fnote{font-size:7.5px;line-height:1.4;color:#2a2f3a;direction:rtl;text-align:right;margin-top:3px;border-top:1px dotted #8b90a0;padding-top:2px}
 .sy-fstatus{flex:0 0 auto;margin:2px 3px 0}
+/* صف إعدادات القلب في كانون — تلات بانلات جنب بعض */
+.ix-row{display:flex!important;flex-direction:row!important;gap:6px;align-items:flex-start;width:100%}
+.ix-row>.cx-panel{width:auto!important;min-width:0;flex:1 1 0}
+.ix-row>.cx-panel:first-child{flex:0 0 108px}
+.ix-row>.cx-panel:last-child{flex:0 0 140px}
+@media (orientation:landscape){ .cx-body>.ix-row{flex-direction:row!important;align-items:flex-start!important;flex:0 0 auto!important} }

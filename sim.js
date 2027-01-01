@@ -72,7 +72,10 @@ function ixCardiac() {
   const st = S.ix;
   const ex = st.ecgExcluded || [];
   const phase = st.phase || 'CTA';
-  return `<div class="cx-body" style="padding:8px;flex-direction:column;gap:8px">
+  const N = m => `data-act="ix-note" data-note="${m}"`;
+  const tabs = ['Protocol', 'Scan Details', 'Recon. Details', 'Continuous', 'Volume1', 'Multi View1', 'Volume2', 'Multi View2', 'Volume3', 'Multi View3'];
+  const acts = ['ECG', 'Cardio ImageXact', 'RGR', 'Playback', 'ROI', 'Recon', 'Reset Raw Data', 'Close'];
+  return `<div class="cx-body" style="padding:6px;flex-direction:column;gap:6px">
     <div class="cx-panel" data-el="ix-ecg-edit">
       <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px">
         <div class="cx-h" style="flex:1;margin:0">ECG editing — اضغط على أي نبضة لاستبعادها أو رجعها</div>
@@ -81,29 +84,51 @@ function ixCardiac() {
       ${ecgSVG(ex)}
       <div style="font-size:9px;color:#8fa0ad;margin-top:4px"><span dir="ltr">Beats accepted: <b style="color:#23c7b8">${12 - ex.length} / 12</b></span> · <span>المستبعد: <bdi dir="ltr" style="color:#e05555">${ex.length ? ex.map(i => i + 1).join(', ') : '—'}</bdi></span></div>
     </div>
-    <div style="display:flex;gap:8px;align-items:flex-start">
-      <div class="cx-panel" style="flex:1" data-el="ix-phasexact">
-        <div class="cx-h">Cardiac Phase</div>
-        ${['CTA', 'CFA', 'PhaseXact'].map(p => `<label style="display:block;font-size:10px;margin:3px 0"><input type="radio" name="phase" ${phase === p ? 'checked' : ''} data-act="phase-${p}"> ${p}</label>`).join('')}
-        <span class="cx-btn" style="flex-direction:row;padding:4px 10px;margin-top:4px" data-act="best-phase" data-el="ix-phasexact">Best Phase (67 - 80)</span>
-        <div dir="rtl" style="font-size:8.5px;color:#8fa0ad;margin-top:6px">${st.bestPhase ? 'اتعملت خريطة الحركة واتحدد أفضل طور تلقائيًا.' : 'لسه ما اتعملتش خريطة حركة.'}</div>
+
+    <div class="cx-panel" data-el="ix-cardiac-tabs">
+      <div style="display:flex;gap:10px;font-size:8.5px;color:#9fb0c9;margin-bottom:3px">
+        <span style="color:#23c7b8">◉ Scan Sequence</span><span>○ Time Sequence</span>
       </div>
-      <div class="cx-panel" style="flex:1" data-el="ix-cardiac-recon">
-        <div class="cx-h">Recon Details</div>
-        <div class="cx-field"><label>Slice Thick.</label><span class="val">0.5</span></div>
-        <div class="cx-field"><label>Slice Int.</label><span class="val">0.25</span></div>
+      <div class="chipstrip">${tabs.map(t => `<span class="chip${t === 'Recon. Details' ? ' on' : ''}">${t}</span>`).join('')}</div>
+    </div>
+
+    <div class="ix-row">
+      <div class="cx-panel" data-el="ix-cardiac-tabs">
+        ${['Cardiac CTA Standard', 'Gating ON', 'Transfer OFF'].map(b => `<span class="cx-btn" style="flex-direction:row;padding:4px 5px;margin-bottom:3px;font-size:8px" ${N(b + ' — الزرار موجود على الشاشة، ومحتواه التفصيلي غير مقروء من الفريم')}>${b}</span>`).join('')}
+      </div>
+      <div class="cx-panel" data-el="ix-cardiac-recon">
+        <div class="cx-h">Recon. Details · Volume1</div>
+        <div class="cx-field"><label>Slice Thickness</label><span class="val">0.5</span></div>
+        <div class="cx-field"><label>Slice Interval</label><span class="val">0.25</span></div>
         <div class="cx-field"><label>Beat</label><span class="val">1(Half)</span></div>
+        <div class="cx-field"><label>F/H</label><span class="val">HALF</span></div>
         <div class="cx-field"><label>Xact+</label><span class="val hi">ON</span></div>
         <div class="cx-field"><label>D-FOV</label><span class="val">220.0 (M)</span></div>
-        <div class="cx-field"><label>App Type</label><span class="val">CARDIAC CTA</span></div>
-        <span class="cx-btn" style="flex-direction:row;padding:5px 12px;margin-top:4px;${st.reconDone ? 'background:#178f86;border-color:#23c7b8;color:#eafffb' : ''}" data-act="cardiac-recon" data-el="ix-cardiac-recon">Recon</span>
-        ${st.reconDone ? '<div style="font-size:8.5px;color:#3ce08a;margin-top:4px">Reconstruction queued — 1 volume</div>' : ''}
+        <div class="cx-field"><label>Center X / Y</label><span class="val">302 233</span></div>
+        <div class="cx-field"><label>Application Type</label><span class="val">CARDIO CTA</span></div>
+        <div class="cx-field"><label>Series Description</label><span class="val">▾</span></div>
+        <div class="cx-field"><label># of volume(s)</label><span class="val">1</span></div>
+      </div>
+      <div class="cx-panel" data-el="ix-phasexact">
+        <div class="cx-h">Cardiac Phase</div>
+        ${['CTA', 'CFA', 'PhaseXact'].map(p => `<label style="display:block;font-size:9.5px;margin:2px 0"><input type="radio" name="phase" ${phase === p ? 'checked' : ''} data-act="phase-${p}"> ${p}</label>`).join('')}
+        <div style="font-size:8.5px;color:#8fa0ad" dir="ltr">(67 - 80)</div>
+        <span class="cx-btn" style="flex-direction:row;padding:4px 8px;margin-top:3px;font-size:8.5px" data-act="best-phase" data-el="ix-phasexact">Best Phase</span>
+        <div dir="rtl" style="font-size:8px;color:#8fa0ad;margin-top:5px">${st.bestPhase ? 'اتعملت خريطة الحركة واتحدد أفضل طور.' : 'لسه ما اتعملتش خريطة حركة.'}</div>
       </div>
     </div>
-    <div style="font-size:8.5px;color:#8fa0ad">مصدر القيم: فيديو الدرايف لإعادة بناء القلب (تاب Recon Details) ودليل كانون للقلب. القيم للتدريب فقط.</div>
+
+    <div class="cx-panel" data-el="ix-cardiac-actions">
+      <div class="chipstrip" style="margin:0">
+        ${acts.map(a => a === 'Recon'
+          ? `<span class="cx-btn" style="flex-direction:row;padding:4px 10px;font-size:8.5px;${st.reconDone ? 'background:#178f86;border-color:#23c7b8;color:#eafffb' : ''}" data-act="cardiac-recon" data-el="ix-cardiac-recon">Recon</span>`
+          : `<span class="cx-btn" style="flex-direction:row;padding:4px 10px;font-size:8.5px" ${N(a + ' — الزرار موجود على الشاشة (B)، ومحتواه التفصيلي غير مقروء من الفريم')}>${a}</span>`).join('')}
+      </div>
+      ${st.reconDone ? '<div style="font-size:8.5px;color:#3ce08a;margin-top:3px">Reconstruction queued — 1 volume</div>' : ''}
+    </div>
+    <div style="font-size:8px;color:#8fa0ad" dir="rtl">القيم والأسماء من فيديو حسين «إعادة بناء القلب — ECG وImageXact» (دقيقة 04:10) ودليل كانون القلبي. القيم للتدريب فقط.</div>
   </div>`;
 }
-
 
 /* ---------------------- تمارين ECG / ImageXact ---------------------- */
 function ixPhaseThumb(ph, big) {

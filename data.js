@@ -260,13 +260,13 @@ export const ELEMENTS = {
   },
   'ix-cardiac-recon': {
     en: 'Cardiac Recon Details', ar: 'إعدادات إعادة بناء القلب', fam: 'instinx', screen: 'Cardiac',
-    fn: 'إعدادات إعادة البناء القلبية: سماكة الشريحة 0.5، الفاصل 0.25، Beat 1(Half)، Xact+ ON، D-FOV 220.0، App Type CARDIAC CTA.',
+    fn: 'إعدادات إعادة البناء القلبية: Slice Thickness 0.5 · Slice Interval 0.25 · Beat 1(Half) · F/H HALF · Xact+ ON · D-FOV 220.0 (M) · Center X/Y 302 233 · Application Type CARDIO CTA · # of volume(s) 1.',
     when: 'قبل تشغيل الـRecon في فحص قلبي.',
     how: 'راجع القيم من تاب Recon Details، اختار Cardiac Phase، وبعدها Recon.',
     err: ['سماكة كبيرة في فحص الشرايين التاجية.', 'Xact+ مقفول مع مريض مش متعاون.'],
-    ex: 'Slice Thickness 0.5 · Slice Interval 0.25 · # of volume(s) 1.',
+    ex: 'الشاشة: Scan Sequence/Time Sequence ثم تابات Protocol · Scan Details · Recon. Details · Continuous · Volume1 · Multi View1 … وتحت الأزرار: ECG · Cardio ImageXact · RGR · Playback · ROI · Recon · Reset Raw Data · Close.',
     conf: 'B',
-    src: [{ t: 'فيديو Drive: إعادة بناء القلب — تاب Recon Details (Volume1)' }]
+    src: [{ t: 'فيديو Drive: إعادة بناء القلب — تاب Recon. Details (Volume1)، دقيقة 04:10' }]
   },
   'ix-viewer-tools': {
     en: 'Image viewer tool rail', ar: 'شريط أدوات الصور', fam: 'instinx', screen: 'Review',

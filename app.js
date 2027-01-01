@@ -224,6 +224,7 @@ function quizScreen(fid) {
 /* ------------------------------ actions ------------------------------ */
 function dispatch(act, el) {
   const ix = S.ix, cl = S.cl;
+  if (act === 'ix-note') { toast(el && el.dataset ? (el.dataset.note || 'غير مقروء من الفريم') : 'غير مقروء من الفريم'); return; }
   if (act.startsWith('sy-')) { if (syAction(act, render)) render(); return; }
   if (act.startsWith('ix-select-')) { ix.selected = +act.split('-')[2]; render(); return; }
   if (act === 'ix-new-patient') { ix.orderOpen = true; guidedCheck('action', act); render(); return; }
