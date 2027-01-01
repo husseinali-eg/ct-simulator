@@ -173,6 +173,7 @@ function ixTrain() {
       <div style="display:flex;align-items:center;gap:6px"><div class="cx-h" style="flex:1">${ix.n} <bdi dir="ltr" style="color:#8fa0ad">${ix.nEn || ''}</bdi></div>
         <span class="cx-btn" style="flex-direction:row;padding:3px 8px" data-act="train-exit">✕</span></div>
       <div dir="rtl" style="font-size:9px;color:#cfe6e2">الشريحة: ${ix.slice} — اضغط على الطور اللي الشريان فيه أحدّ.</div>
+      <div dir="rtl" style="font-size:8px;color:#f0b429">الصور هنا توضيحية صناعية (مش صور مريض) — المطلوب منك المقارنة والسبب، مش تشخيص.</div>
       <div style="display:grid;grid-template-columns:${ix.phases.length > 2 ? '1fr 1fr' : '1fr 1fr'};gap:6px">
         ${ix.phases.map(p => `<div data-act="train-ixpick-${p.p}" data-el="ix-phasexact" style="cursor:pointer;border:1px solid ${t.ixPick === p.p ? '#23c7b8' : '#23323c'};border-radius:7px;padding:3px;background:${t.ixPick === p.p ? 'rgba(35,199,184,.10)' : 'transparent'}">
           ${ixPhaseThumb(p, ix.phases.length <= 2)}
