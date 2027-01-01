@@ -178,10 +178,10 @@ function ixOrderModal() {
 }
 
 const CARD_PARAMS = {
-  'cardiac-pro-cta': [['SUREExposure SD', '33'], ['Max mA', '580'], ['Min mA', '40'], ['kV', 'الأقل بدون وصول mA للحد'], ['SUREStart', '180 HU'], ['D-FOV', '200 – 220 mm'], ['Scan delay', '2 s']],
-  'cardiac-cta-cfa': [['SUREExposure SD', '33'], ['Max / Min mA', '580 / 40'], ['SUREStart', '180 HU'], ['D-FOV', '200 – 220 mm'], ['CFA recon', '10 أطوار 0–90%'], ['CFA slice', '1 mm / 1 mm'], ['Scan delay', '2 s']],
-  'calcium-score': [['SUREExposure SD', '55'], ['SURE|Q', 'Cardiac Ca Score'], ['Max / Min mA', '580 / 40'], ['Slice', '0.5 mm + 3/3 mm'], ['D-FOV', '200 – 220 mm'], ['Phase', 'تلقائي من تمرين النفس']],
-  'bypass-pro': [['Scan mode', 'Wide volume'], ['Volumes', '2 (أو أكثر)'], ['SUREStart', '180 HU في قوس الأورطى'], ['Contrast', '(زمن الفحص + 10) × معدل الحقن'], ['Saline', '50 mL @ 4–5 mL/s'], ['D-FOV', '200 – 220 mm']]
+  'cardiac-pro-cta': [['SUREExposure SD', '33'], ['Max mA', '580'], ['Min mA', '40'], ['kV', 'lowest w/o mA max'], ['SUREStart', '180 HU'], ['D-FOV', '200 – 220 mm'], ['Scan delay', '2 s']],
+  'cardiac-cta-cfa': [['SUREExposure SD', '33'], ['Max / Min mA', '580 / 40'], ['SUREStart', '180 HU'], ['D-FOV', '200 – 220 mm'], ['CFA recon', '10 phases 0–90%'], ['CFA slice', '1 mm / 1 mm'], ['Scan delay', '2 s']],
+  'calcium-score': [['SUREExposure SD', '55'], ['SURE|Q', 'Cardiac Ca Score'], ['Max / Min mA', '580 / 40'], ['Slice', '0.5 mm + 3/3 mm'], ['D-FOV', '200 – 220 mm'], ['Phase', 'auto from breath exercise']],
+  'bypass-cta': [['Scan mode', 'Wide volume'], ['Volumes', '2 or more'], ['SUREStart', '180 HU (aortic arch)'], ['Contrast', '(scan time + 10) × flow rate'], ['Saline', '50 mL @ 4–5 mL/s'], ['D-FOV', '200 – 220 mm']]
 };
 
 function ixProtocol() {
@@ -485,6 +485,15 @@ function classicTabBody() {
 let longTimer = null;
 export function clearLongPress() { if (longTimer) { clearTimeout(longTimer); longTimer = null; } }
 export function bindConsole(root, handlers) {
+  const g = root.querySelector('.proto-grid'), sel = g && g.querySelector('.proto.on');
+  if (g && sel && g.scrollHeight > g.clientHeight + 2) {
+    const top = sel.offsetTop - g.offsetTop, max = g.scrollHeight - g.clientHeight;
+    const t = [...g.children];
+    const rowH = (t.length > 2 ? t[2].offsetTop - t[0].offsetTop : sel.offsetHeight + 3) || 1;
+    let want = Math.min(max, Math.max(0, top + sel.offsetHeight - g.clientHeight));
+    want = Math.round(want / rowH) * rowH;
+    g.scrollTop = Math.min(max, Math.max(0, want));
+  }
   root.querySelectorAll('[data-act],[data-el]').forEach(el => {
     let longFired = false;
     el.addEventListener('pointerdown', (e) => {

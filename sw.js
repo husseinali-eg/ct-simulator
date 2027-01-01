@@ -1,4 +1,4 @@
-const CACHE = 'ctsim-v2';
+const CACHE = 'ctsim-v3';
 const ASSETS = [
   './', './index.html', './app.css', './app.js', './data.js', './state.js', './sim.js',
   './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'

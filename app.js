@@ -399,10 +399,11 @@ window.toggleFull = () => {
   document.body.classList.toggle('cxfull');
   setTimeout(applyView, 60);
 };
+function fitConsole() { applyView(); }
 function bindViewport() {
   const v = document.getElementById('cxview');
   if (!v) return;
-  applyView();
+  fitConsole();
   let start = null, baseZ = 1, baseX = 0, baseY = 0, pinch = null;
   const pts = (e) => Array.from(e.touches || []);
   const dist = (a, b) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);

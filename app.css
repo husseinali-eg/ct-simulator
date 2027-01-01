@@ -278,3 +278,22 @@ body.cxfull .console{flex:1;min-height:100%}
   .hudspace{height:64px}
   .cxview{height:calc(100dvh - 128px)!important}
 }
+
+/* landscape: one-row protocol strip so params panel stays in view */
+@media (orientation:landscape){
+  .proto-grid{grid-template-columns:1fr 1fr;gap:3px;max-height:96px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .cx-body>div:nth-child(3){flex:0 0 92px!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:3px!important;padding-top:0!important}
+  .cx-body>div:nth-child(3) .cx-field{max-width:100%!important;min-width:0!important}
+  .cx-panel{padding:4px 6px}
+  .cx-h{font-size:8px;margin-bottom:2px}
+  .proto{padding:4px 5px;font-size:8px;min-height:0;gap:3px}
+  .proto .pi{font-size:11px}
+  .cx-body{padding:4px!important;gap:5px!important;min-height:0!important}
+  .bodygraphic{gap:1px}
+  .bodygraphic .band{padding:1px 5px;font-size:7.5px;width:58px}
+  .chipstrip{margin:1px 0 2px;gap:2px}
+  .chipstrip .chip{font-size:7px;padding:1px 4px}
+  .chain{padding:3px 0}
+  .chain .acq{padding:4px;font-size:8px;min-width:82px}
+  .chain .acq b{font-size:8.5px;margin-bottom:2px}
+}
