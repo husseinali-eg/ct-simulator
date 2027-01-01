@@ -140,12 +140,20 @@ function simScreen(fid, mode, version) {
   <div class="topbar">
     <button class="iconbtn" onclick="location.hash='#/f/canon/${fid}'">→</button>
     <div><h1 style="font-size:14px">${fid === 'instinx' ? 'INSTINX' : 'Aquilion Console'}</h1>
-      <div class="sub">${esc(version || (fid === 'instinx' ? 'V1.5' : 'V8.9x'))} · ${S.mode === 'guided' ? 'Guided Training' : 'Explore Mode'}</div></div>
+      <div class="sub">${esc(version || (fid === 'instinx' ? 'V1.5' : 'V8.9x'))}${fid === 'instinx' ? '' : ' <span class="unv">(غير مؤكد)</span>'} · ${S.mode === 'guided' ? 'Guided Training' : 'Explore Mode'}</div></div>
     <div class="spacer"></div>
     <button class="iconbtn" title="معلومات" onclick="toggleInfo()">ℹ</button>
     <button class="iconbtn" title="الأماكن" onclick="toggleSpots()">◎</button>
   </div>
-  ${consoleHTML}
+  <div class="cxbar">
+    <span>شاشة الكومبيوتر</span>
+    <span class="sp"></span>
+    <button onclick="zoomBy(-0.15)">−</button>
+    <span class="z" id="zlabel">100%</span>
+    <button onclick="zoomBy(0.15)">＋</button>
+    <button onclick="toggleFull()">⛶ شاشة كاملة</button>
+  </div>
+  <div class="cxview" id="cxview"><div class="cxstage" id="cxstage">${consoleHTML}</div></div>
   <div class="note">اضغط مطوّلًا على أي عنصر (أو شغّل ℹ) تظهر بطاقة الشرح: الاسم الإنجليزي، الترجمة، الوظيفة، متى وكيف، الأخطاء، ومثال.</div>
   ${m && st ? `<div class="hud">
       <div class="mh"><b>تدريب</b> · ${esc(m.title)}</div>
@@ -157,7 +165,7 @@ function simScreen(fid, mode, version) {
         <button class="btn ghost sm" onclick="toggleHints()">${S.hints ? 'اقفل التلميحات' : 'شغّل التلميحات'}</button>
       </div>
     </div>` : ''}
-  ${m ? '' : tabbar('')}`;
+  ${m ? '<div class="hudspace"></div>' : tabbar('')}`;
 }
 
 function toolsScreen() {
@@ -289,6 +297,9 @@ function render() {
   else html = homeScreen();
 
   app.innerHTML = html;
+  document.body.classList.toggle('has-hud', !!document.querySelector('.hud'));
+  const _hud = document.querySelector('.hud');
+  document.documentElement.style.setProperty('--hudh', (_hud ? _hud.offsetHeight : 0) + 'px');
   app.querySelectorAll('[data-back]').forEach(b => b.onclick = () => { location.hash = b.dataset.back; });
   if (r[0] === 'sim') {
     bindViewport();
@@ -398,7 +409,7 @@ function bindViewport() {
   v.addEventListener('touchstart', (e) => {
     const t = pts(e);
     if (t.length === 2) { pinch = { d: dist(t[0], t[1]), z: S.view.z, x: S.view.x, y: S.view.y }; start = null; }
-    else if (t.length === 1) { start = { x: t[0].clientX - S.view.x, y: t[0].clientY - S.view.y }; }
+    else if (t.length === 1) { start = { x: t[0].clientX - S.view.x, y: t[0].clientY - S.view.y, ox: t[0].clientX, oy: t[0].clientY, moved: false }; }
   }, { passive: true });
   v.addEventListener('touchmove', (e) => {
     const t = pts(e);
@@ -408,15 +419,19 @@ function bindViewport() {
       applyView();
       e.preventDefault();
     } else if (start && t.length === 1) {
+      if (!start.moved) {
+        if (Math.hypot(t[0].clientX - start.ox, t[0].clientY - start.oy) < 10) return;
+        start.moved = true;
+      }
       S.view.x = t[0].clientX - start.x; S.view.y = t[0].clientY - start.y; applyView();
     }
   }, { passive: false });
   v.addEventListener('touchend', () => { pinch = null; start = null; }, { passive: true });
   // mouse drag + wheel for desktop testing
   let drag = null;
-  v.addEventListener('mousedown', (e) => { if (e.target.closest('.cxzoom')) return; drag = { x: e.clientX - S.view.x, y: e.clientY - S.view.y }; });
+  v.addEventListener('mousedown', (e) => { if (e.target.closest('.cxzoom')) return; drag = { x: e.clientX - S.view.x, y: e.clientY - S.view.y, ox: e.clientX, oy: e.clientY, moved: false }; });
   window.addEventListener('mouseup', () => drag = null);
-  v.addEventListener('mousemove', (e) => { if (!drag) return; S.view.x = e.clientX - drag.x; S.view.y = e.clientY - drag.y; applyView(); });
+  v.addEventListener('mousemove', (e) => { if (!drag) return; if (!drag.moved) { if (Math.hypot(e.clientX - drag.ox, e.clientY - drag.oy) < 8) return; drag.moved = true; } S.view.x = e.clientX - drag.x; S.view.y = e.clientY - drag.y; applyView(); });
   v.addEventListener('wheel', (e) => { if (!e.ctrlKey) return; e.preventDefault(); zoomBy(e.deltaY > 0 ? -0.1 : 0.1); }, { passive: false });
 }
 

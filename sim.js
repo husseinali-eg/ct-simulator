@@ -74,14 +74,14 @@ function ixCardiac() {
     <div class="cx-panel" data-el="ix-ecg-edit">
       <div class="cx-h">ECG editing — اضغط على أي نبضة لاستبعادها أو رجعها</div>
       ${ecgSVG(ex)}
-      <div style="font-size:9px;color:#8fa0ad;margin-top:4px">Beats accepted: <b style="color:#23c7b8">${12 - ex.length} / 12</b> · المستبعد: ${ex.length ? ex.map(i => i + 1).join(', ') : 'مفيش'}</div>
+      <div style="font-size:9px;color:#8fa0ad;margin-top:4px"><span dir="ltr">Beats accepted: <b style="color:#23c7b8">${12 - ex.length} / 12</b></span> · <span>المستبعد: <bdi dir="ltr" style="color:#e05555">${ex.length ? ex.map(i => i + 1).join(', ') : '—'}</bdi></span></div>
     </div>
     <div style="display:flex;gap:8px;align-items:flex-start">
       <div class="cx-panel" style="flex:1" data-el="ix-phasexact">
         <div class="cx-h">Cardiac Phase</div>
         ${['CTA', 'CFA', 'PhaseXact'].map(p => `<label style="display:block;font-size:10px;margin:3px 0"><input type="radio" name="phase" ${phase === p ? 'checked' : ''} data-act="phase-${p}"> ${p}</label>`).join('')}
         <span class="cx-btn" style="flex-direction:row;padding:4px 10px;margin-top:4px" data-act="best-phase" data-el="ix-phasexact">Best Phase (67 - 80)</span>
-        <div style="font-size:8.5px;color:#8fa0ad;margin-top:6px">${st.bestPhase ? 'Motion map اتعمل، وأفضل phase اتحددت تلقائيًا.' : 'لسه مفيش motion map.'}</div>
+        <div style="font-size:8.5px;color:#8fa0ad;margin-top:6px">${st.bestPhase ? 'اتعمل motion map واتحدد أفضل طور تلقائيًا.' : 'لسه مفيش motion map.'}</div>
       </div>
       <div class="cx-panel" style="flex:1" data-el="ix-cardiac-recon">
         <div class="cx-h">Recon Details</div>
