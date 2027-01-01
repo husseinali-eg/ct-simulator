@@ -273,12 +273,13 @@ function dispatch(act, el) {
     if (!ix.bestPhase && ix.phase === 'PhaseXact') { guidedWrong('PhaseXact محتاج Best Phase الأول.'); return; }
     ix.reconDone = true; toast('Reconstruction queued — 1 volume'); render(); return;
   }
-  if (act === 'train-open') { S.train = { open: true, kind: null, caseId: null, excluded: [], phase: null, ixPick: null, result: null, t0: 0 }; ix.step = 'ecgtrain'; render(); return; }
-  if (act === 'train-exit') { S.train = { open: false, kind: null, caseId: null, excluded: [], phase: null, ixPick: null, result: null, t0: 0 }; ix.step = 'cardiac'; render(); return; }
-  if (act === 'train-retry') { const id = S.train.caseId; S.train = { open: true, kind: id && id[0] === 'x' ? 'ix' : 'ecg', caseId: id, excluded: [], phase: null, ixPick: null, result: null, t0: Date.now() }; render(); return; }
+  if (act === 'train-open') { S.train = { open: true, kind: null, caseId: null, excluded: [], phase: null, mode: null, ixPick: null, result: null, t0: 0 }; ix.step = 'ecgtrain'; render(); return; }
+  if (act === 'train-exit') { S.train = { open: true, kind: null, caseId: null, excluded: [], phase: null, mode: null, ixPick: null, result: null, t0: 0 }; ix.step = 'ecgtrain'; render(); return; }
+  if (act === 'train-close') { S.train = { open: false, kind: null, caseId: null, excluded: [], phase: null, mode: null, ixPick: null, result: null, t0: 0 }; ix.step = 'cardiac'; render(); return; }
+  if (act === 'train-retry') { const id = S.train.caseId; S.train = { open: true, kind: id && id[0] === 'x' ? 'ix' : 'ecg', caseId: id, excluded: [], phase: null, mode: null, ixPick: null, result: null, t0: Date.now() }; render(); return; }
   if (act.startsWith('train-case-')) {
     const id = act.replace('train-case-', '');
-    S.train = { open: true, kind: id[0] === 'x' ? 'ix' : 'ecg', caseId: id, excluded: [], phase: null, ixPick: null, result: null, t0: Date.now() };
+    S.train = { open: true, kind: id[0] === 'x' ? 'ix' : 'ecg', caseId: id, excluded: [], phase: null, mode: null, ixPick: null, result: null, t0: Date.now() };
     render(); return;
   }
   if (act.startsWith('train-beat-')) {
@@ -286,6 +287,7 @@ function dispatch(act, el) {
     S.train.excluded = ex.includes(i) ? ex.filter(x => x !== i) : [...ex, i]; render(); return;
   }
   if (act.startsWith('train-phase-')) { S.train.phase = act.replace('train-phase-', ''); render(); return; }
+  if (act.startsWith('train-mode-')) { S.train.mode = act.replace('train-mode-', ''); render(); return; }
   if (act.startsWith('train-ixpick-')) { S.train.ixPick = act.replace('train-ixpick-', ''); render(); return; }
   if (act === 'train-submit') {
     const t = S.train; const ms = Math.max(1000, Date.now() - (t.t0 || Date.now()));
@@ -293,12 +295,12 @@ function dispatch(act, el) {
     if (!c) { toast('اختار تمرين الأول'); return; }
     let r, text;
     if (ECG_CASES.includes(c)) {
-      if (!t.phase) { toast('اختار الطور الأول قبل التسليم'); return; }
-      r = gradeECG(c, t.excluded || [], t.phase);
+      if (c.mode ? !t.mode : !t.phase) { toast(c.mode ? 'اختار وضع الاستحواذ الأول' : 'اختار الطور الأول قبل التسليم'); return; }
+      r = gradeECG(c, t.excluded || [], t.phase, t.mode);
       const parts = [];
       if (r.missed.length) parts.push(`سبت نبضة شاذة (${r.missed.map(i => i + 1).join(', ')}) جوه النبضات المقبولة. ${c.keep}`);
       if (r.extra.length) parts.push(`استبعدت نبضة سليمة (${r.extra.map(i => i + 1).join(', ')}) — ده بيقصّ النبضات المتاحة.`);
-      if (!r.phaseOk) parts.push(`الطور اللي اخترته مش الأنسب للحالة. ${c.why}`);
+      if (!r.phaseOk) parts.push(`${c.mode ? 'وضع الاستحواذ اللي اخترته' : 'الطور اللي اخترته'} مش الأنسب للحالة. ${c.why}`);
       if (!parts.length) parts.push(`قرار صح: ${c.why}`);
       text = parts.join('<br>');
     } else {

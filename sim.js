@@ -130,12 +130,12 @@ function ixTrain() {
     return `<div class="cx-body" style="padding:8px;flex-direction:column;gap:6px;min-height:0">
       <div class="cx-h">تمارين ECG Editing — اختار سيناريو</div>
       ${ECG_CASES.map(c => `<div class="proto" data-act="train-case-${c.id}" data-el="ix-ecg-edit" style="text-align:right;align-items:flex-start">
-        <span class="pi">❤</span><span style="flex:1"><b>${c.n}</b><br><span style="color:#8fa0ad;font-size:8px">معدل ${c.rate}/د · R-R ${c.rr}</span></span>${row(c.id, ...(done[c.id] ? [done[c.id].pass, done[c.id].critical, done[c.id].ms] : [0, 0, 0]))}</div>`).join('')}
+        <span class="pi">❤</span><span style="flex:1"><b>${c.n}</b><br><span style="color:#8fa0ad;font-size:8px">معدل ${c.rate}/د · R-R ${c.rr}${c.mode ? ' · اختيار وضع الاستحواذ' : ''}</span></span>${row(c.id, ...(done[c.id] ? [done[c.id].pass, done[c.id].critical, done[c.id].ms] : [0, 0, 0]))}</div>`).join('')}
       <div class="cx-h" style="margin-top:4px">تمارين ImageXact — اختار أفضل طور</div>
       ${IX_CASES.map(c => `<div class="proto" data-act="train-case-${c.id}" data-el="ix-phasexact" style="text-align:right;align-items:flex-start">
         <span class="pi">🖼</span><span style="flex:1"><b>${c.n}</b><br><span style="color:#8fa0ad;font-size:8px">${c.slice}</span></span>${row(c.id, ...(done[c.id] ? [done[c.id].pass, done[c.id].critical, done[c.id].ms] : [0, 0, 0]))}</div>`).join('')}
       <div style="font-size:8px;color:#8fa0ad;margin-top:2px">المصدر: ${SRC.guide} · ${SRC.video}</div>
-      <span class="cx-btn" style="flex-direction:row;padding:5px 10px;margin-top:2px" data-act="train-exit">رجوع للكونسول</span>
+      <span class="cx-btn" style="flex-direction:row;padding:5px 10px;margin-top:2px" data-act="train-close">رجوع للكونسول</span>
     </div>`;
   }
   const ecg = ECG_CASES.find(c => c.id === t.caseId);
@@ -158,9 +158,9 @@ function ixTrain() {
       ${ecgTrainSVG(ecg, ex)}
       <div style="font-size:8.5px;color:#8fa0ad"><bdi dir="ltr">Beats kept: <b style="color:#23c7b8">${12 - ex.length} / 12</b></bdi> · المستبعد: <bdi dir="ltr" style="color:#e05555">${ex.length ? ex.map(i => i + 1).join(', ') : '—'}</bdi></div>
       <div class="cx-panel" style="padding:5px 7px">
-        <div class="cx-h">اختار الطور</div>
-        ${[['pro-cta', 'Prospective CTA (70%)'], ['cfa', 'CFA — 10 phases 0–90%'], ['phasexact', 'PhaseXact — Best Phase']].map(([v, l]) =>
-          `<label style="display:block;font-size:9.5px;margin:2px 0"><input type="radio" name="tphase" ${t.phase === v ? 'checked' : ''} data-act="train-phase-${v}"> ${l}</label>`).join('')}
+        <div class="cx-h">${ecg.mode ? 'اختار وضع الاستحواذ' : 'اختار الطور'}</div>
+        ${(ecg.mode ? ecg.modes : [['pro-cta', 'Prospective CTA (70%)'], ['cfa', 'CFA — 10 phases 0–90%'], ['phasexact', 'PhaseXact — Best Phase']]).map(([v, l]) =>
+          `<label style="display:block;font-size:9.5px;margin:2px 0"><input type="radio" name="tphase" ${(ecg.mode ? t.mode : t.phase) === v ? 'checked' : ''} data-act="train-${ecg.mode ? 'mode' : 'phase'}-${v}"> ${l}</label>`).join('')}
       </div>
       <div style="display:flex;gap:6px">
         <span class="cx-btn" style="flex:1;flex-direction:row;padding:5px;${res ? 'opacity:.5' : ''}" data-act="train-submit">سلّم القرار</span>
@@ -177,7 +177,7 @@ function ixTrain() {
       <div style="display:grid;grid-template-columns:${ix.phases.length > 2 ? '1fr 1fr' : '1fr 1fr'};gap:6px">
         ${ix.phases.map(p => `<div data-act="train-ixpick-${p.p}" data-el="ix-phasexact" style="cursor:pointer;border:1px solid ${t.ixPick === p.p ? '#23c7b8' : '#23323c'};border-radius:7px;padding:3px;background:${t.ixPick === p.p ? 'rgba(35,199,184,.10)' : 'transparent'}">
           ${ixPhaseThumb(p, ix.phases.length <= 2)}
-          <div style="font-size:8px;color:#8fa0ad;margin-top:2px;line-height:1.3">${t.ixPick === p.p ? p.motion : 'طور <bdi dir="ltr">' + p.p + '</bdi>'}</div></div>`).join('')}
+          <div style="font-size:8px;color:#8fa0ad;margin-top:2px;line-height:1.3"><b style="color:${t.ixPick === p.p ? '#23c7b8' : '#cfe6e2'}"><bdi dir="ltr">${p.p}</bdi></b> — ${p.motion}</div></div>`).join('')}
       </div>
       <span class="cx-btn" style="flex-direction:row;padding:5px" data-act="train-submit">سلّم القرار</span>
       ${resBox}
