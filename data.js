@@ -225,8 +225,28 @@ export const ELEMENTS = {
     how: 'اختار PhaseXact من Cardiac Phase، وبعدها اضغط Best Phase، وبعدها Recon.',
     err: ['تختار PhaseXact من غير Best Phase ← مفيش طور محدد.', 'مقارنة CTA وCFA وPhaseXact من غير ما تعرف الفرق.'],
     ex: 'Best Phase (67 - 80) ثم Recon على volume واحد.',
-    conf: 'B',
-    src: [{ t: 'فيديو Drive: إعادة بناء القلب — «the scanner creates a motion map … picks the phase with the least left ventricular wall motion»' }, { t: 'كورس الأكاديمية: INSTINX: ImageXact', u: 'https://academy.eu.medical.canon/courses/instinx-imagexact/' }]
+    conf: 'A',
+    src: [{ t: 'فيديو Drive: إعادة بناء القلب — «the scanner creates a motion map … picks the phase with the least left ventricular wall motion»' }, { t: 'دليل كانون الرسمي (Cardiac Imaging, ص17): phaseXact بتحدد الطور الأمثل تلقائيًا من الـraw data بدون تدخل المشغل، وتضيف أطوار ±20 ms نافذة 40 ms. اختار «Best Phase»', u: 'https://us.medical.canon/download/aq-one-club-guide-cardiac-imaging' }]
+  },
+  'ix-imagexact': {
+    en: 'imageXact (manual phase)', ar: 'اختيار الطور يدويًا', fam: 'instinx', screen: 'Cardiac',
+    fn: 'إعادة بناء عند نقطة زمنية مطلقة بعد موجة R (R + ms)، باختيار يدوي للطور من صورة واحدة على مستوى منتصف القلب.',
+    when: 'لما phaseXact مايقدرش يحدد أفضل طور تلقائيًا (حالات نادرة) — بديل يدوي دقيق.',
+    how: 'اختار صورة على مستوى منتصف القلب، حرّك نقطة البداية بعد R بالميلي ثانية، واعمل Reconstruction لكل طور.',
+    err: ['تختار طور من غير ما تشوف حركة الشرايين القريبة والبعيدة.', 'تنسى إن ±20 ms حول الطور بتديك نافذة 40 ms.'],
+    ex: 'Recon عند R + 350 ms ثم مقارنة الأطوار المجاورة.',
+    conf: 'A',
+    src: [{ t: 'دليل كانون الرسمي (Cardiac Imaging, ص17): imageXact = إعادة بناء عند R + ms باختيار يدوي عبر صورة واحدة في منتصف القلب', u: 'https://us.medical.canon/download/aq-one-club-guide-cardiac-imaging' }, { t: 'فيديو Drive: إعادة بناء القلب — ImageXact' }]
+  },
+  'ix-arrhythmia': {
+    en: 'Arrhythmia rejection', ar: 'رفض النبضات الشاذة', fam: 'instinx', screen: 'Cardiac',
+    fn: 'نظام بيراقب معدل القلب أثناء الفحص ويكتشف النبضة الشاذة (زي PVC) ويستبعدها، ويستخدم النبضة السليمة اللي بعدها.',
+    when: 'شغال دايمًا في وضعي Prospective CTA وCTA/CFA.',
+    how: 'مش بيتشغّل يدويًا — بيتفعّل تلقائيًا. في وضع Target CTA (أطفال) مش بيتطبق.',
+    err: ['تفترض إنه بيشتغل في Target CTA — مايشتغلش.', 'تستبعد نبضات يدويًا من غير سبب واضح.'],
+    ex: 'نبضة شاذة أولى ← النظام وقف التعرض وبدأ مع النبضة التالتة السليمة.',
+    conf: 'A',
+    src: [{ t: 'دليل كانون الرسمي (Cardiac Imaging, ص14): arrhythmia rejection بيراقب معدل القلب، يستبعد النبضة الشاذة وياخد اللي بعدها؛ شغال في Prospective CTA وCTA/CFA', u: 'https://us.medical.canon/download/aq-one-club-guide-cardiac-imaging' }, { t: 'فيديو Drive: إعادة بناء القلب — تعديل الـECG' }]
   },
   'ix-cardiac-recon': {
     en: 'Cardiac Recon Details', ar: 'إعدادات إعادة بناء القلب', fam: 'instinx', screen: 'Cardiac',
@@ -619,7 +639,8 @@ export const REFERENCES = [
       { t: 'قائمة Canon OS & 3rd Party Patch List — تربط الموديل بالإصدار (Aquilion ONE V8.3x/V8.9x، Prime V8.2x، Prime SP V8.4x/V10.2x، Lightning V7.0x/V8.4x/V10.2x، ONE ViSION V7.0x، LB V6.3x، CX V6.0x)', u: 'https://us.medical.canon/download/Canon_OS-Patch-List_CT' },
       { t: 'صفحة كورس INSTINX: Patient Editing — تذكر الأنظمة (Aquilion ONE INSIGHT / PRISM / Serve SP / Serve) والإصدار (>V1.5)', u: 'https://academy.eu.medical.canon/courses/instinx-patient-editing/' },
       { t: 'صفحة منتج Aquilion Prime SP', u: 'https://my.medical.canon/products/computed-tomography/aquilion-primesp/' },
-      { t: 'صفحة منتجات CT — كانون ميديكال أمريكا', u: 'https://us.medical.canon/products/computed-tomography/' }
+      { t: 'صفحة منتجات CT — كانون ميديكال أمريكا', u: 'https://us.medical.canon/products/computed-tomography/' },
+      { t: 'The ONE Guides: Cardiac Imaging (Toshiba/Canon, MOICT0095EAB 2012) — أوضاع CTA/CFA وProspective CTA وTarget CTA، arrhythmia rejection، phaseXact وimageXact، إعدادات SUREExposure، بروتوكول الصبغة، SUREStart 180 HU، FOV 200-220 مم', u: 'https://us.medical.canon/download/aq-one-club-guide-cardiac-imaging' }
     ]
   },
   {

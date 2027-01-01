@@ -81,7 +81,7 @@ function ixCardiac() {
         <div class="cx-h">Cardiac Phase</div>
         ${['CTA', 'CFA', 'PhaseXact'].map(p => `<label style="display:block;font-size:10px;margin:3px 0"><input type="radio" name="phase" ${phase === p ? 'checked' : ''} data-act="phase-${p}"> ${p}</label>`).join('')}
         <span class="cx-btn" style="flex-direction:row;padding:4px 10px;margin-top:4px" data-act="best-phase" data-el="ix-phasexact">Best Phase (67 - 80)</span>
-        <div style="font-size:8.5px;color:#8fa0ad;margin-top:6px">${st.bestPhase ? 'اتعمل motion map واتحدد أفضل طور تلقائيًا.' : 'لسه مفيش motion map.'}</div>
+        <div dir="rtl" style="font-size:8.5px;color:#8fa0ad;margin-top:6px">${st.bestPhase ? 'اتعملت خريطة الحركة واتحدد أفضل طور تلقائيًا.' : 'لسه ما اتعملتش خريطة حركة.'}</div>
       </div>
       <div class="cx-panel" style="flex:1" data-el="ix-cardiac-recon">
         <div class="cx-h">Recon Details</div>
@@ -95,7 +95,7 @@ function ixCardiac() {
         ${st.reconDone ? '<div style="font-size:8.5px;color:#3ce08a;margin-top:4px">Reconstruction queued — 1 volume</div>' : ''}
       </div>
     </div>
-    <div style="font-size:8.5px;color:#8fa0ad">مصدر الحقول: فيديو Drive «إعادة بناء القلب — مراجعة وتعديل الـECG و ImageXact» (تاب Recon Details). القيم معروضة كنموذج تدريبي.</div>
+    <div style="font-size:8.5px;color:#8fa0ad">مصدر القيم: فيديو الدرايف لإعادة بناء القلب (تاب Recon Details) ودليل كانون للقلب. القيم للتدريب فقط.</div>
   </div>`;
 }
 
