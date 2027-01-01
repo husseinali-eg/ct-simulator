@@ -30,7 +30,8 @@ const IX_REGIONS = ['Whole', 'Head', 'Neck', 'Chest', 'Abdomen', 'Pelvis', 'Leg'
 function chainFor(proto) {
   const U = 'غير مقروء';
   if (proto === 'cardiac-pro-cta') return [
-    { n: '3D Landmark', t: '5.1 s' },
+    // 5.1 s من صفحة البروتوكول (0:40)، و3.9 s من صفحة الـScan (1:00) — الرقم بيتحدّث
+    { n: '3D Landmark', t: '5.1 s', tScan: '3.9 s' },
     { n: '10.0 s', t: '10.0 s', delay: true },
     { n: 'SURE Start', t: '25.2 s', sure: true },
     { n: 'Cardiac ECG Volume', t: '1.154 s', cardiac: true }
@@ -522,8 +523,9 @@ function ixScan() {
       </div>
     </div>
     <div class="chain" data-el="ix-acq-chain">
-      ${ch.map((a, i) => `<div class="acq ${i === st.acq ? 'on' : ''}" data-act="ix-acq-${i}" data-el="ix-acq-chain"><b>${a.n}</b><span>${a.t}</span></div>${i < ch.length - 1 ? '<div class="link">⇄</div>' : ''}`).join('')}
+      ${ch.map((a, i) => `<div class="acq ${i === st.acq ? 'on' : ''}" data-act="ix-acq-${i}" data-el="ix-acq-chain"><b>${a.n}</b><span>${a.tScan || a.t}</span></div>${i < ch.length - 1 ? '<div class="link">⇄</div>' : ''}`).join('')}
     </div>
+    <div class="ixchainnote">أوقات الخطوات: صفحة البروتوكول من الفريم 0:40 — صفحة الـScan من الفريم 1:00 (الرقم بيتحدّث).</div>
     <div class="ixstatus">
       <span data-el="ix-dose-bar" data-act="read-dose">Cum. CTDIvol <b>48.9</b> (mGy) · Total DLP <b>103.0</b> (mGy·cm)</span>
       <span class="ixhr">♥ 59</span>

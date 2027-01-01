@@ -506,8 +506,8 @@ body.cxfull .console{flex:1;min-height:100%}
 .ixscan-top{display:flex;gap:6px;align-items:stretch;min-height:0;flex:0 1 auto}
 .ixstatus>span{flex:0 0 auto}
 .ixstatus>span:first-child{flex:0 0 auto}
-.ixscan-imgs{flex:1;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:5px;align-content:stretch}
-.iximg{background:#0a0f13;border:1px solid #22303a;border-radius:3px;display:flex;flex-direction:column;height:auto;min-height:170px;max-height:250px}
+.ixscan-imgs{flex:1;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:5px;align-content:stretch;align-items:stretch}
+.iximg{background:#0a0f13;border:1px solid #22303a;border-radius:3px;display:flex;flex-direction:column;height:100%;min-height:170px}
 .iximg-h{font-size:7.5px;color:#8fa0ad;padding:3px 5px;border-bottom:1px solid #1a242c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .iximg-b{flex:1;min-height:120px;display:flex;align-items:center;justify-content:center;padding:2px}
 .iximg-f{font-size:7px;color:#6f808d;padding:2px 5px;border-top:1px solid #1a242c;text-align:center}
@@ -540,3 +540,5 @@ body.cxfull .console{flex:1;min-height:100%}
   .proto-grid{grid-template-columns:repeat(3,1fr)!important;grid-template-rows:repeat(5,auto);grid-auto-flow:column;max-height:none!important;overflow:visible!important;gap:5px}
   .proto{padding:6px!important;font-size:9px!important;gap:5px}
 }
+
+.ixchainnote{font-size:7.5px;color:#6f808d;padding:0 4px}
