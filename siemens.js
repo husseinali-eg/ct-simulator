@@ -6,7 +6,8 @@ import { guidedCheck } from './state.js';
 export const SY_SRC = {
   vid: 'https://www.youtube.com/watch?v=fKCj5XCx7GE',
   vid2: 'https://www.youtube.com/watch?v=YjfmnOJ3ITs',
-  pdf: 'https://ctug.org.uk/meet23-10-19/Navigating%20The%20New%20Siemens%20CT%20Software.pdf'
+  pdf: 'https://ctug.org.uk/meet23-10-19/Navigating%20The%20New%20Siemens%20CT%20Software.pdf',
+  vid3: 'https://www.youtube.com/watch?v=Rkbq2IohfE4'
 };
 
 // الخطوات الستة كما هي على الشاشة (فيديو القلب 08:00)
@@ -14,10 +15,10 @@ export const SY_STEPS = [
   { id: 'topo', en: 'Topogram', ar: 'توبوجرام', inj: 0, note: 'صورة مسحية أولى لتحديد المدى.' },
   { id: 'ca', en: 'CaScore', ar: 'حساب الكالسيوم', inj: 0, note: 'سكان من غير صبغة لحساب Calcium Score.' },
   { id: 'roi', en: 'ROI on Asc Aorta', ar: 'منطقة القياس على الأورطى الصاعد', inj: 0, note: 'ROI لقياس التباين قبل التتبع.' },
-  { id: 'c1', en: 'Contrast', ar: 'صبغة (تحضير)', inj: '?', note: 'خطوة صبغة تحضيرية قبل اختبار البولس.' },
-  { id: 'tb', en: 'TestBolus', ar: 'اختبار البولس', inj: '?', note: 'قياس وصول الصبغة مع تخطيط القلب.' },
-  { id: 'c2', en: 'Contrast', ar: 'صبغة (الفحص)', inj: '?', note: 'حقن الصبغة للفحص التشخيصي.' },
-  { id: 'cor', en: 'CorCTA', ar: 'سكان الشرايين التاجية', inj: '?', note: 'السكان التشخيصي النهائي.' }
+  { id: 'c1', en: 'Contrast', ar: 'صبغة (تحضير)', inj: 1, note: 'خطوة صبغة تحضيرية قبل اختبار البولس.' },
+  { id: 'tb', en: 'TestBolus', ar: 'اختبار البولس', inj: 0, note: 'قياس وصول الصبغة مع تخطيط القلب.' },
+  { id: 'c2', en: 'Contrast', ar: 'صبغة (الفحص)', inj: 2, note: 'حقن الصبغة للفحص التشخيصي.' },
+  { id: 'cor', en: 'CorCTA', ar: 'سكان الشرايين التاجية', inj: 3, note: 'السكان التشخيصي النهائي.' }
 ];
 
 // بارامترات مقروءة من الفريم (08:00) — زي ما هي
@@ -74,7 +75,7 @@ export const SY_TABS = [
 
 export const SY_RTABS = [
   { id: 'examination', en: 'Examination', ar: 'الفحص', on: true },
-  { id: 'viewing', en: 'Viewing', ar: 'العرض', on: false },
+  { id: 'viewing', en: 'Viewing', ar: 'العرض', on: false, read: true },
   { id: 'filming', en: 'Filming', ar: 'الفيلم', on: false },
   { id: '3d', en: '3D', ar: 'ثلاثي الأبعاد', on: false },
   { id: 'coaching', en: 'Coaching', ar: 'التدريب', on: false }
@@ -85,6 +86,7 @@ const S1 = { t: 'فيديو: CT Coronary Angio in syngo acquisition workplace', 
 const S2 = { t: 'فيديو: SOMATOM go. platform — Application Software Explained', u: SY_SRC.vid2 };
 const S3 = { t: 'PDF: Navigating The New Siemens CT Software (CTUG)', u: SY_SRC.pdf };
 const S4 = { t: 'Academy: SOMATOM go. Routine Scan Workflow on Console (workbook)', u: 'https://www.siemens-healthineers.com/' };
+const S5 = { t: 'فيديو: CT abdomen filming في syngo acquisition workplace (فريم Viewing 07:30)', u: SY_SRC.vid3 };
 
 export const SY_CARDS = {
   'sy-steps': {
@@ -107,12 +109,12 @@ export const SY_CARDS = {
   },
   'sy-inj': {
     en: 'Injection marker (1 / 2 / 3)', ar: 'علامة الحقن', screen: 'Examination',
-    fn: 'علامة صغيرة على شمال خطوات الصبغة، شكلها أيقونة حقنة مع رقم ترتيب.',
-    when: 'قبل ما توصّل الإنچكتور، عشان تتأكد إن كل خطوة صبغة مربوطة بحقنة.',
-    how: 'بتتقرا من الشاشة نفسها. **الترقيم نفسه مش متأكد**: في فريم 08:00 الأرقام ظهرت 1 على TestBolus و2 على Contrast و3 على CorCTA، وفي فريم 13:20 ظهرت 1 على CaScore و2 على TestBolus و3 على CorCTA — التعارض ده مش محلول، فالمحاكي بيحط «؟» بدل ما يخترع رقم.',
-    err: ['الاعتماد على الترتيب المقروء من فريم واحد — لازم يتأكد من بروتوكول الحقن على الجهاز.'],
-    ex: 'العلامة موجودة على Contrast وTestBolus وContrast وCorCTA، والرقم عندها لسه مش مؤكد.',
-    conf: 'C', src: [S1]
+    fn: 'رقم صغير على شمال خطوات الصبغة بيقول ترتيب مراحل الحقن في البروتوكول.',
+    when: 'قبل ما توصّل الإنچكتور، عشان تتأكد إن كل مرحلة صبغة مربوطة بحقنة بالترتيب.',
+    how: 'العلامات على مراحل الصبغة بس: Contrast الأولى = 1، Contrast التانية = 2، CorCTA = 3. **TestBolus مالوش رقم** لأنه اختبار قياس، مش مرحلة حقن في الترقيم.',
+    err: ['خطوة صبغة من غير رقم = الحقنة مش مربوطة ببروتوكول الحقن.', 'الاعتماد على الترتيب من غير مراجعة بروتوكول الحقن على الجهاز.'],
+    ex: 'فريم 08:00: Contrast = 1 · TestBolus من غير علامة · Contrast = 2 · CorCTA = 3.',
+    conf: 'B', src: [S1]
   },
   'sy-params': {
     en: 'Parameter panel', ar: 'لوحة البارامترات', screen: 'Examination',
@@ -257,6 +259,161 @@ export const SY_CARDS = {
     err: [],
     ex: 'الأرقام 110 kV و40 mAs و0.6 s و8 s و41.91 mGy كلها مقروءة من الفريم.',
     conf: 'A', src: [S1, S3]
+  },
+
+  // ===== Viewing (فريم 07:30) =====
+  'sy-vw-menu': {
+    en: 'Viewing menu bar', ar: 'شريط قوايم العرض', screen: 'Viewing',
+    fn: 'قوايم الشاشة في وضع العرض: Patient وApplications وTransfer وEdit وView وImage وTools وScroll وEvaluation وOptions وSystem وHelp.',
+    when: 'لما تحتاج تحمّل صور لمريض تاني (Patient) أو تصدّر (Transfer) أو تظبط العرض (Image).',
+    how: 'اضغط اسم القايمة تفتح عناصرها. المحاكي بيعرض أسماء القوايم زي ما هي على الشاشة، ومحتوى كل قايمة لسه غير مقروء من الفريم.',
+    err: ['اختيار صور من مريض تاني — لازم تتأكد من اسم المريض في رأس كل صورة قبل التصدير.'],
+    ex: 'في وضع العرض القوايم بتتغيّر عن وضع الفحص: بيظهر Transfer وTools وScroll وEvaluation مكان Insert وSetup.',
+    conf: 'B', src: [S5]
+  },
+  'sy-vw-grid': {
+    en: 'Viewport area', ar: 'مساحة عرض الصور', screen: 'Viewing',
+    fn: 'أكبر جزء من الشاشة: الصور معروضة في خلايا، كل خلية برأس بياناتها وشريط قيم تحت.',
+    when: 'طول ما انت بتراجع الصور: قياس، مقارنة، أو تجهيز الصور للفيلم.',
+    how: 'من تاب View تحتار عدد الخلايا (1×1 أو 2×2 أو 2×3 أو 3×3). اختار أداة من Tools وبعدين اضغط على الصورة.',
+    err: ['مراجعة الشرايين على شريحة سميكة — لازم تتأكد من SL في شريط الصورة.'],
+    ex: 'الفريم بيعرض 2×2 بأربع صور MPR مع R على الشمال ومقياس 10cm على اليمين.',
+    conf: 'B', src: [S5]
+  },
+  'sy-vw-cell': {
+    en: 'Viewport cell', ar: 'خلية الصورة', screen: 'Viewing',
+    fn: 'الخلية فيها رأس بثلاث خانات (اسم المريض، الفحص، MPR THICK / بيانات السلسلة) وشريط تحت فيه SL 5.0 وIV Contrast وW وL.',
+    when: 'قبل أي قرار على الصورة: تشوف SL وW/L واسم المريض.',
+    how: 'اضغط جوّه الخلية بأداة مختارة تحط علامة (قياس، ROI، سهم، نص).',
+    err: ['الاعتماد على الصورة من غير ما تبص على SL — السماكة بتغيّر تقييم الشرايين.', 'تصدير صورة W/L مش مناسب للقراءة.'],
+    ex: 'رأس الخلية فيه: TRAINING-004 · Coronary CTA · MPR THICK · Spin 0 · Tilt 0 · Zoom 1.00.',
+    conf: 'B', src: [S5]
+  },
+  'sy-vw-status': {
+    en: 'Viewing status bar', ar: 'شريط الحالة تحت', screen: 'Viewing',
+    fn: 'بيقول اسم المريض والفحص وتقسيمة الخلايا وقيم W/L الحالية.',
+    when: 'نظرة سريعة على الوضع قبل ما تصدّر أو تكمل.',
+    how: 'بيتحدّث لوحده مع أي تغيير في W/L أو التقسيمة.',
+    err: [],
+    ex: 'تحت الشاشة في الفريم: شريط برنامج تاني (anesthesia Record) والساعة 09:31:47 — المحاكي بيعرض الساعة كنص.',
+    conf: 'B', src: [S5]
+  },
+  'sy-vw-tools': {
+    en: 'Tools tab', ar: 'تاب الأدوات', screen: 'Viewing',
+    fn: 'شبكة أيقونات الأدوات: قياس، ROI، سهم، نص، زوم، تحريك، مسح.',
+    when: 'لما تحتاج تقيس حاجة أو تحددها على الصورة قبل ما تجهّز الفيلم.',
+    how: 'اضغط الأداة تشتغل (تتلون)، وبعدين اضغط على الصورة. اضغط نفس الأداة تاني تقفلها.',
+    err: ['قياس على صورة واحدة والاعتماد عليه في التقرير — لازم تتأكد من الـSL والمقياس.'],
+    ex: 'أيقونات الأدوات مرسومة في المحاكي تقديريًا (C)؛ مكانها واسمها من الفريم (B).',
+    conf: 'B', src: [S5]
+  },
+  'sy-vw-tool-measure': {
+    en: 'Measure tool', ar: 'أداة القياس', screen: 'Viewing',
+    fn: 'بترسم خط بين نقطتين وتحسب الطول بالمليمتر.',
+    when: 'قياس قطر وعاء أو طول ليزيون أو المسافة بين نقطتين.',
+    how: 'اختار ╱ من Tools، اضغط على الصورة، والخط هيظهر بالطول. الطول محسوب على مقياس الشاشة 0.35 مم/بكسل.',
+    err: ['الاعتماد على قياس المحاكي في قرار سريري — المحاكي تدريبي والمقياس تقديري.'],
+    ex: 'خط القياس بيظهر بلون فاتح وجنبه القيمة بالمليمتر.',
+    conf: 'B', src: [S5]
+  },
+  'sy-vw-tool-roi': {
+    en: 'ROI tool', ar: 'أداة منطقة القياس', screen: 'Viewing',
+    fn: 'بتحط دايرة على منطقة وبتسميها ROI برقم، وبتظهر مساحتها.',
+    when: 'تحديد منطقة قياس كثافة (زي وعاء أو ليزيون) قبل القياس.',
+    how: 'اختار ◎ من Tools واضغط على الصورة. المساحة محسوبة على نفس مقياس الشاشة.',
+    err: ['ROI على منطقة فيها حركة أو نزيف — الرقم بيبقى مضلّل.'],
+    ex: 'الدواير بتترقّم ROI 1 وROI 2 بالترتيب.',
+    conf: 'B', src: [S5]
+  },
+  'sy-vw-tool-arrow': {
+    en: 'Arrow tool', ar: 'أداة السهم', screen: 'Viewing',
+    fn: 'بتحط سهم يشاور على حاجة في الصورة.',
+    when: 'تحديد ليزيون أو عقيدة للمراجعة أو للطبيب.',
+    how: 'اختار ↗ من Tools واضغط على المكان.',
+    err: [],
+    ex: 'السهم أخضر في المحاكي؛ اللون الأصلي غير مقروء من الفريم.',
+    conf: 'B', src: [S5]
+  },
+  'sy-vw-tool-text': {
+    en: 'Text tool', ar: 'أداة النص', screen: 'Viewing',
+    fn: 'بتكتب نص على الصورة.',
+    when: 'تعليق قصير أو ملاحظة على صورة معينة.',
+    how: 'اختار T من Tools واضغط على المكان — المحاكي بيكتب TEXT برقم.',
+    err: ['كتابة ملاحظة على صورة وتصديرها لمريض تاني.'],
+    ex: 'النص بيظهر على الصورة زي ما هو.',
+    conf: 'B', src: [S5]
+  },
+  'sy-vw-tool-nav': {
+    en: 'Zoom / Pan', ar: 'الزوم والتحريك', screen: 'Viewing',
+    fn: 'أدوات تكبير وتحريك الصورة جوّه الخلية.',
+    when: 'تكبير وعاء صغير أو تحريك الصورة لمكان مختلف.',
+    how: 'الأيقونتان موجودتان في تاب Tools؛ تفاصيل شكلهما غير مقروءة، فالمحاكي بيقولك كده بدل ما يخترع سلوك.',
+    err: [],
+    ex: 'المحاكي بيسمح بالزوم على مستوى شاشة الكومبيوتر كلها (زرار + و− فوق)، مش على الخلية.',
+    conf: 'C', src: [S5]
+  },
+  'sy-vw-clear': {
+    en: 'Clear annotations', ar: 'مسح العلامات', screen: 'Viewing',
+    fn: 'بيمسح كل العلامات اللي حطيتها على الصور.',
+    when: 'قبل ما تجهّز الفيلم النهائي، أو لو العلامات بقت كتير.',
+    how: 'اضغط ⌫ يمسح العلامات كلها ويقفل الأداة.',
+    err: ['مسح علامة مهمة قبل الحفظ.'],
+    ex: 'بعد المسح الصور ترجع زي ما كانت.',
+    conf: 'C', src: [S5]
+  },
+  'sy-vw-image': {
+    en: 'Image tab', ar: 'تاب الصورة', screen: 'Viewing',
+    fn: 'فيه أزرار النافذة: زيادة وتقليل عرض النافذة (W) ومستواها (L) وزرار رجوع للقيمة الأصلية.',
+    when: 'لما الصورة تطلع فاتحة أو غامقة أو التفاصيل مش باينة.',
+    how: 'W+ وW− بيغيّروا العرض، L+ وL− بيغيّروا المستوى، و⟲ بيرجع 300/40. القيم بتظهر في شريط كل صورة وتحت الشاشة.',
+    err: ['تغيير W/L وبعدين تصدير الصور — الفيلم بيطلع بتباين مش مناسب.'],
+    ex: 'الفريم بيقول W 300 وL 40 (دراسة بطن). قيم القلب غير مقروءة، فالمحاكي بيسيب القيمة المقروءة ويقول إنها من فريم البطن.',
+    conf: 'B', src: [S5]
+  },
+  'sy-vw-wl': {
+    en: 'Window / Level buttons', ar: 'أزرار النافذة والمستوى', screen: 'Viewing',
+    fn: 'بتغيّر عرض النافذة (W) ومستواها (L) وبالتالي تباين الصورة وسطوعها.',
+    when: 'عشان تشوف الأنسجة الرخوة أو العظم حسب اللي بتدور عليه.',
+    how: 'كل ضغطة بتغيّر الرقم وتأثيرها ظاهر على الصورة فورًا. ⟲ بيرجّع 300/40.',
+    err: ['W/L مش مناسب للشرايين وقت التقييم.', 'نسيان الرجوع للقيمة الأصلية قبل التصدير.'],
+    ex: 'W 300 / L 40 هي القيمة اللي على الفريم، وبتتغير في شريط كل خلية.',
+    conf: 'B', src: [S5]
+  },
+  'sy-vw-view': {
+    en: 'View tab', ar: 'تاب العرض', screen: 'Viewing',
+    fn: 'فيه تقسيمات الشاشة: خلية واحدة أو 2×2 أو 2×3 أو 3×3.',
+    when: 'لما تحتاج تقارن سيريز أو تشوف صورة واحدة كبيرة.',
+    how: 'اضغط التقسيمة، والخلايا بتتغيّر فورًا.',
+    err: ['فتح خلايا كتير على شاشة صغيرة — التفاصيل بتضيع.'],
+    ex: 'الفريم بيعرض 2×2.',
+    conf: 'B', src: [S5]
+  },
+  'sy-vw-layout': {
+    en: 'Layout buttons', ar: 'أزرار التقسيمة', screen: 'Viewing',
+    fn: 'كل زرار بيقسّم مساحة العرض لعدد خلايا مختلف.',
+    when: 'قبل المراجعة أو التصدير.',
+    how: 'اضغط ▭ لخلية واحدة، ⊞ لأربع، ⊟ لستة، ⊛ لتسعة.',
+    err: [],
+    ex: 'التقسيمة الحالية بتظهر في الشريط تحت.',
+    conf: 'B', src: [S5]
+  },
+  'sy-vw-patient': {
+    en: 'Patient tab', ar: 'تاب المريض', screen: 'Viewing',
+    fn: 'بيانات المريض والفحص والسلسلة في لوحة صغيرة على اليمين.',
+    when: 'قبل التصدير أو لو فيه أكتر من مريض على الجهاز.',
+    how: 'اضغط Patient تشوف الاسم ورقم المريض وتاريخ الميلاد والفحص.',
+    err: ['تصدير صور لمريض غلط — أشهر غلطة في الشيفت المزدحم.'],
+    ex: 'البيانات اللي في المحاكي بيانات تدريبية (TRAINING-004) مش بيانات مريض حقيقي.',
+    conf: 'B', src: [S5]
+  },
+  'sy-vw-eval': {
+    en: 'Eval tab', ar: 'تاب التقييم', screen: 'Viewing',
+    fn: 'تاب موجود على الشاشة جنب Patient، ومحتواه التفصيلي مش مقروء من الفريم.',
+    when: 'غير معروف.',
+    how: 'المحاكي بيقول صراحة إن المحتوى غير مقروء بدل ما يخترع وظيفة.',
+    err: [],
+    ex: 'الاسم مقروء من الفريم (Eval) — الوظيفة لأ.',
+    conf: 'C', src: [S5]
   }
 };
 
@@ -264,7 +421,8 @@ export const SY_CARDS = {
 export const SY = {
   step: 'tb', tab: 'routine', rt: 'examination',
   ecg: false, prog: 0, running: false, done: {}, msg: 'Table feed is zero', rjob: 2,
-  synth: true
+  synth: true,
+  vw: { layout: '2x2', tool: null, w: 300, l: 40, marks: [], tab: 'tools', ptab: 'patient' }
 };
 
 const PT = { name: 'TRAINING-004', dob: '04.12.1999', sex: 'M', hosp: 'TRAINING HOSPITAL', exam: 'Coronary CTA' };
@@ -333,6 +491,7 @@ function reconPanel() {
 }
 
 export function renderSyngo() {
+  if (SY.rt === 'viewing') return viewingHTML();
   const st = SY_STEPS.find(s => s.id === SY.step);
   return `<div class="console syngo">
   <div class="sy-menu">${['Patient', 'Applications', 'Edit', 'Insert', 'View', 'Setup', 'Image', 'Options', 'System', 'Help'].map(x => `<span data-el="sy-menu">${x}</span>`).join('')}</div>
@@ -445,9 +604,13 @@ export function syAction(act, rerender) {
   if (act.startsWith('sy-tab-')) { SY.tab = act.replace('sy-tab-', ''); return true; }
   if (act.startsWith('sy-rt-')) {
     const id = act.replace('sy-rt-', '');
-    if (id !== 'examination') { SY.rt = id; say(`تاب ${SY_RTABS.find(t => t.id === id).en}: الاسم مؤكد، الشاشة نفسها لسه مش مبنيّة (محتاج فريم)`); return true; }
-    SY.rt = id; return true;
+    if (id === 'examination' || id === 'viewing') { SY.rt = id; return true; }
+    const msg = id === 'filming'
+      ? 'تاب Filming: الفريم اتلقى ومسجّل في ملف المراجع، والشاشة نفسها لسه مش مبنية'
+      : `تاب ${SY_RTABS.find(t => t.id === id).en}: الاسم مؤكد، الشاشة نفسها لسه مش مبنية (محتاج فريم)`;
+    SY.rt = id; say(msg); return true;
   }
+  if (act.startsWith('sy-vw-')) return vwAction(act.slice(6));
   if (act === 'sy-ecg') {
     SY.ecg = !SY.ecg;
     SY.msg = SY.ecg ? 'ECG Check — reading acquired · HR Min 44 Max 58' : 'ECG Check off';
@@ -515,4 +678,178 @@ function say(t) {
   SY.msg = t;
   const el = document.getElementById('toast');
   if (el) { el.textContent = t; el.classList.remove('hidden'); clearTimeout(say._t); say._t = setTimeout(() => el.classList.add('hidden'), 2600); }
+}
+
+// ===================== Viewing — من فريم 07:30 في فيديو الفيلمينج =====================
+// الفريم: youtube.com/watch?v=Rkbq2IohfE4 — 07:30. الأسماء والأماكن من الفريم (B).
+// الأيقونات مرسومة تقديرية (C): الشكل التفصيلي للأيقونة غير مقروء في الفيديو.
+const VW_MENU = ['Patient', 'Applications', 'Transfer', 'Edit', 'View', 'Image', 'Tools', 'Scroll', 'Evaluation', 'Options', 'System', 'Help'];
+const VW_SCALE = 0.35; // مم لكل بكسل على الشاشة (تقديري، مذكور في البطاقة)
+
+const VW_ICONS = {
+  tools: [
+    { id: 'tool-measure', g: '╱', en: 'Measure', el: 'sy-vw-tool-measure' },
+    { id: 'tool-roi', g: '◎', en: 'ROI', el: 'sy-vw-tool-roi' },
+    { id: 'tool-arrow', g: '↗', en: 'Arrow', el: 'sy-vw-tool-arrow' },
+    { id: 'tool-text', g: 'T', en: 'Text', el: 'sy-vw-tool-text' },
+    { id: 'tool-zoom', g: '⤢', en: 'Zoom', el: 'sy-vw-tool-nav' },
+    { id: 'tool-pan', g: '✥', en: 'Pan', el: 'sy-vw-tool-nav' },
+    { id: 'clear', g: '⌫', en: 'Clear', el: 'sy-vw-clear' }
+  ],
+  image: [
+    { id: 'w+', g: 'W+', en: 'Window +', el: 'sy-vw-wl' },
+    { id: 'w-', g: 'W−', en: 'Window −', el: 'sy-vw-wl' },
+    { id: 'l+', g: 'L+', en: 'Level +', el: 'sy-vw-wl' },
+    { id: 'l-', g: 'L−', en: 'Level −', el: 'sy-vw-wl' },
+    { id: 'reset-wl', g: '⟲', en: 'Reset W/L', el: 'sy-vw-wl' }
+  ],
+  view: [
+    { id: 'lay-1x1', g: '▭', en: '1×1', el: 'sy-vw-layout' },
+    { id: 'lay-2x2', g: '⊞', en: '2×2', el: 'sy-vw-layout' },
+    { id: 'lay-2x3', g: '⊟', en: '2×3', el: 'sy-vw-layout' },
+    { id: 'lay-3x3', g: '⊛', en: '3×3', el: 'sy-vw-layout' }
+  ]
+};
+
+function vwAction(v) {
+  if (v.startsWith('tab-')) { SY.vw.tab = v.slice(4); return true; }
+  if (v.startsWith('ptab-')) { SY.vw.ptab = v.slice(5); return true; }
+  if (v.startsWith('tool-')) {
+    const t = v.slice(5);
+    if (t === 'zoom' || t === 'pan') { say('الزوم والتحريك: الأيقونة موجودة على الشاشة، ومحتواها التفصيلي غير مقروء من الفريم'); return true; }
+    SY.vw.tool = (SY.vw.tool === t) ? null : t;
+    say(SY.vw.tool ? `${t} شغالة — اضغط على الصورة تحط العلامة` : 'الأداة اتقفلت');
+    return true;
+  }
+  if (v.startsWith('lay-')) { SY.vw.layout = v.slice(4); return true; }
+  if (v === 'w+') { SY.vw.w = Math.min(2000, SY.vw.w + 50); return true; }
+  if (v === 'w-') { SY.vw.w = Math.max(50, SY.vw.w - 50); return true; }
+  if (v === 'l+') { SY.vw.l = Math.min(1000, SY.vw.l + 10); return true; }
+  if (v === 'l-') { SY.vw.l = Math.max(0, SY.vw.l - 10); return true; }
+  if (v === 'reset-wl') { SY.vw.w = 300; SY.vw.l = 40; return true; }
+  if (v === 'clear') { SY.vw.marks = []; SY.vw.tool = null; return true; }
+  return false;
+}
+
+if (typeof document !== 'undefined') {
+  // capture: الأداة النشطة تاخد الضغطة قبل ما الخلية تفتح بطاقتها
+  document.addEventListener('click', (e) => {
+    const cell = e.target && e.target.closest ? e.target.closest('.sy-cell') : null;
+    if (!cell || !SY.vw.tool) return;
+    e.stopPropagation(); e.preventDefault();
+    const r = cell.getBoundingClientRect();
+    const cells = Array.from(document.querySelectorAll('.sy-cell'));
+    SY.vw.marks.push({
+      cell: cells.indexOf(cell), type: SY.vw.tool,
+      x: Math.max(6, Math.min(94, Math.round(((e.clientX - r.left) / r.width) * 100))),
+      y: Math.max(10, Math.min(90, Math.round(((e.clientY - r.top) / r.height) * 100))),
+      n: SY.vw.marks.length + 1
+    });
+    if (RER) RER();
+  }, true);
+}
+
+function vwImage(i) {
+  const rot = (i % 4) * 4 - 4;
+  return `<svg class="sy-img" viewBox="0 0 120 100" preserveAspectRatio="xMidYMid meet" style="filter:brightness(${Math.max(0.3, Math.min(2.4, 300 / SY.vw.w)).toFixed(2)}) contrast(${Math.max(0.4, Math.min(2.4, 40 / Math.max(5, SY.vw.l))).toFixed(2)})">
+    <rect width="120" height="100" fill="#07090e"/>
+    <g transform="rotate(${rot} 60 50)">
+      <ellipse cx="60" cy="52" rx="44" ry="34" fill="#4d5563" opacity=".75"/>
+      <ellipse cx="60" cy="52" rx="39" ry="29" fill="#8d94a2" opacity=".38"/>
+      <ellipse cx="45" cy="45" rx="12" ry="14" fill="#1e222a"/>
+      <ellipse cx="75" cy="45" rx="12" ry="14" fill="#1e222a"/>
+      <ellipse cx="60" cy="55" rx="9" ry="10" fill="#b9bec8"/>
+      <ellipse cx="60" cy="71" rx="4.5" ry="5.5" fill="#e9ecf2"/>
+      <path d="M60 20v-8M60 84v8" stroke="#cfd4de" stroke-width="1.6" opacity=".8"/>
+      <circle cx="60" cy="52" r="44" fill="none" stroke="#cfd4de" stroke-width=".8" opacity=".35"/>
+    </g>
+    <text x="3" y="97" fill="#4a5261" font-size="4">synthetic · رمزية</text>
+  </svg>`;
+}
+
+function vwMarks(i) {
+  const ms = SY.vw.marks.filter(m => m.cell === i);
+  if (!ms.length) return '';
+  const items = ms.map(m => {
+    const x = m.x, y = m.y;
+    if (m.type === 'measure') {
+      const x2 = Math.min(95, x + 16), y2 = Math.min(92, y + 12);
+      const mm = (Math.hypot((x2 - x) * 3, (y2 - y) * 2.2) * VW_SCALE).toFixed(1);
+      return `<line x1="${x}" y1="${y}" x2="${x2}" y2="${y2}" stroke="#ffd479" stroke-width=".8"/>
+        <line x1="${x - 1.8}" y1="${y - 1}" x2="${x + 1.8}" y2="${y + 1}" stroke="#ffd479" stroke-width=".8"/>
+        <line x1="${x2 - 1.8}" y1="${y2 - 1}" x2="${x2 + 1.8}" y2="${y2 + 1}" stroke="#ffd479" stroke-width=".8"/>
+        <text x="${Math.min(72, x2 + 1)}" y="${Math.max(6, y2 - 2)}" fill="#ffd479" font-size="3.6">${mm} mm</text>`;
+    }
+    if (m.type === 'roi') {
+      const r = 9, mm2 = Math.round(Math.PI * Math.pow(r * 3 * VW_SCALE, 2));
+      return `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#7fd4ff" stroke-width=".7"/>
+        <text x="${Math.min(58, x + r + 1)}" y="${Math.max(6, y - r)}" fill="#7fd4ff" font-size="3.4">ROI ${m.n} · ${mm2} mm²</text>`;
+    }
+    if (m.type === 'arrow') return `<line x1="${x}" y1="${y}" x2="${x + 9}" y2="${y - 7}" stroke="#9bffb0" stroke-width=".8"/><circle cx="${x + 9}" cy="${y - 7}" r="1.2" fill="#9bffb0"/>`;
+    if (m.type === 'text') return `<text x="${x}" y="${y}" fill="#ffb3c0" font-size="4">TEXT ${m.n}</text>`;
+    return '';
+  }).join('');
+  return `<svg class="sy-mkov" viewBox="0 0 100 100" preserveAspectRatio="none">${items}</svg>`;
+}
+
+function vwCell(i) {
+  return `<div class="sy-cell" data-el="sy-vw-cell">
+    <div class="sy-cb">
+      <span>${PT.name}</span><span>${PT.exam}</span><span>MPR THICK</span>
+      <span>${PT.dob} ${PT.sex}</span><span>003 MA 21</span><span>Spin 0 · Tilt 0</span>
+      <span>${PT.hosp}</span><span>Zoom 1.00</span><span>CT 2019A</span>
+    </div>
+    ${vwImage(i)}
+    ${vwMarks(i)}
+    <span class="sy-or">R</span>
+    <span class="sy-scl"><i></i>10cm</span>
+    <div class="sy-cf"><span>SL 5.0</span><span>IV Contrast</span><span>W ${SY.vw.w}</span><span>L ${SY.vw.l}</span></div>
+  </div>`;
+}
+
+function vwPatientRows() {
+  return [['Name', PT.name], ['Patient ID', '003 MA 21'], ['DOB', PT.dob], ['Sex', PT.sex],
+    ['Study', PT.exam], ['Series', 'MPR THICK'], ['Zoom', '1.00'], ['Slice', '5.0 mm'],
+    ['Hospital', PT.hosp]]
+    .map(([k, v]) => `<div class="sy-vwrow"><span>${k}</span><b>${v}</b></div>`).join('');
+}
+
+function vwSide() {
+  const t1 = [['tools', 'Tools'], ['image', 'Image'], ['view', 'View']];
+  const t2 = [['patient', 'Patient'], ['eval', 'Eval']];
+  const icons = VW_ICONS[SY.vw.tab].map(ic => {
+    const on = SY.vw.tool && ic.id === 'tool-' + SY.vw.tool ? ' on' : '';
+    return `<button class="sy-vwi${on}" data-act="sy-vw-${ic.id}" data-el="${ic.el}" title="${ic.en}">${ic.g}</button>`;
+  }).join('');
+  return `<div class="sy-vwside">
+    <div class="sy-vwpat"><span class="sy-fold"></span><span>${PT.name}</span></div>
+    <div class="sy-vwtabs">${t1.map(([id, en]) => `<button class="sy-vwt${SY.vw.tab === id ? ' on' : ''}" data-act="sy-vw-tab-${id}" data-el="sy-vw-${id}">${en}</button>`).join('')}</div>
+    <div class="sy-vwicons">${icons}</div>
+    <div class="sy-vwtabs">${t2.map(([id, en]) => `<button class="sy-vwt${SY.vw.ptab === id ? ' on' : ''}" data-act="sy-vw-ptab-${id}" data-el="sy-vw-${id}">${en}</button>`).join('')}</div>
+    <div class="sy-vwpbody">${SY.vw.ptab === 'patient' ? vwPatientRows()
+      : '<div class="sy-unk" dir="rtl">تاب Eval: الاسم مقروء من الفريم، ومحتواه لأ.</div>'}</div>
+  </div>`;
+}
+
+function viewingHTML() {
+  const cols = { '1x1': 1, '2x2': 2, '2x3': 2, '3x3': 3 }[SY.vw.layout] || 2;
+  const rows = { '1x1': 1, '2x2': 2, '2x3': 3, '3x3': 3 }[SY.vw.layout] || 2;
+  const cells = Array.from({ length: cols * rows }, (_, i) => vwCell(i)).join('');
+  return `<div class="console syngo">
+  <div class="sy-menu">${VW_MENU.map(x => `<span data-el="sy-vw-menu">${x}</span>`).join('')}</div>
+  <div class="sy-disc" data-el="sy-disclaimer"><b>تنبيه دقة:</b> أسماء العناصر والأماكن والأرقام من فريمات فيديو موثّقة (B) · الألوان والأيقونات تقديرية (C) · الصور رمزية · القياسات محسوبة على مقياس الشاشة مش قياس سريري</div>
+  <div class="sy-wrap sy-wrap-vw">
+    <div class="sy-vwmain">
+      <div class="sy-vwgrid" data-el="sy-vw-grid" style="grid-template-columns:repeat(${cols},1fr);grid-template-rows:repeat(${rows},1fr)">${cells}</div>
+      <div class="sy-vwfoot" data-el="sy-vw-status">
+        <span>${PT.name}</span><span>${PT.exam}</span><span>${SY.vw.layout}</span>
+        <span class="sp"></span>
+        <span>W ${SY.vw.w} / L ${SY.vw.l}</span><span>09:31:47</span>
+      </div>
+      <div class="sy-vwnote" dir="rtl">الشكل والترتيب من فريم الفيديو (B) · الأيقونات مرسومة تقديرية (C) · W/L وSL من فريم دراسة البطن — قيم القلب غير مقروءة</div>
+    </div>
+    ${vwSide()}
+    <div class="sy-rtabs">${SY_RTABS.map(t => `<button class="sy-rt${SY.rt === t.id ? ' on' : ''}" data-act="sy-rt-${t.id}" data-el="sy-tabs-right">${t.en}</button>`).join('')}</div>
+  </div>
+</div>`;
 }

@@ -385,3 +385,31 @@ body.cxfull .console{flex:1;min-height:100%}
 .sy-ovw{font-size:8.5px;background:linear-gradient(#e6e8ec,#b0b4bd);border:1px solid #6f747f;color:#22262f;padding:1px 10px;border-radius:2px}
 .sy-rnote{font-size:8.5px;color:#7a2020;background:#d7dae1;border-top:1px solid #8b90a0;padding:2px 5px;direction:rtl;text-align:right}
 .sy-btn.pink{background:linear-gradient(#ffb3c0,#e8556a);color:#3a0a12;font-weight:700;font-size:8px}
+/* ===== سيمنز — شاشة Viewing (فريم 07:30، الألوان والأيقونات تقديرية C) ===== */
+.sy-wrap-vw{display:grid;grid-template-columns:1fr 158px 24px;flex:1;min-height:560px}
+.sy-vwmain{display:flex;flex-direction:column;min-height:0;padding:3px;gap:3px}
+.sy-vwgrid{display:grid;gap:3px;flex:1;min-height:0;background:#05070c;border:1px solid #2b3448;padding:2px;height:100%}
+.sy-cell{position:relative;background:#05070c;border:1px solid #3f5fbf;overflow:hidden;min-height:150px;cursor:crosshair}
+.sy-cell svg.sy-img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sy-mkov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sy-cb{position:absolute;top:0;left:0;right:0;display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:0 3px;font-size:6px;line-height:1.3;color:#c3ccdd;background:rgba(6,9,16,.82);padding:1px 2px;z-index:2}
+.sy-or{position:absolute;left:2px;top:47%;color:#9fb0c9;font-size:7px;z-index:2}
+.sy-scl{position:absolute;right:2px;top:44%;color:#9fb0c9;font-size:6px;z-index:2;display:flex;flex-direction:column;align-items:flex-end;gap:1px}
+.sy-scl i{display:block;width:14px;height:2px;background:#9fb0c9}
+.sy-cf{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-between;gap:3px;font-size:6.5px;color:#b3bed2;background:rgba(6,9,16,.82);padding:1px 3px;z-index:2}
+.sy-vwside{display:flex;flex-direction:column;gap:2px;padding:2px;background:#0e1420;border-left:1px solid var(--sy-line);min-height:0;overflow:hidden}
+.sy-vwpat{display:flex;align-items:center;gap:4px;font-size:8px;color:#cfd7e6;padding:1px 2px;overflow:hidden;white-space:nowrap}
+.sy-fold{flex:0 0 auto;width:9px;height:7px;background:#e8d24a;border-radius:1px}
+.sy-vwtabs{display:flex;background:#8f939d;border:1px solid #6f747f}
+.sy-vwt{flex:1;font-size:8px;padding:2px 1px;background:#b9bcc4;color:#22262f;border-right:1px solid #6f747f}
+.sy-vwt:last-child{border-right:0}
+.sy-vwt.on{background:#eef0f5;font-weight:700}
+.sy-vwicons{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:2px;background:#101827;border:1px solid var(--sy-line)}
+.sy-vwi{height:19px;font-size:9px;background:linear-gradient(#dfe3ea,#aab0bc);border:1px solid #6f747f;color:#1d2330;border-radius:2px;display:grid;place-items:center;padding:0}
+.sy-vwi.on{background:#3b5bd0;color:#fff;box-shadow:inset 0 0 0 1px #26408f}
+.sy-vwpbody{flex:1;min-height:0;overflow:auto;background:#b9bcc4;color:#14171e;font-size:8.5px;padding:2px 4px}
+.sy-vwrow{display:flex;justify-content:space-between;gap:4px;border-bottom:1px dotted #8b90a0;padding:1px 0}
+.sy-vwrow b{font-weight:600;color:#2a2f3a;text-align:right}
+.sy-vwnote{font-size:7px;line-height:1.3;color:#8a1f1f;background:#d7dae1;padding:2px 3px;border-top:1px solid #8b90a0;flex:0 0 auto}
+.sy-vwfoot{display:flex;align-items:center;gap:6px;font-size:8px;color:#9fb0c9;background:#0e1420;border:1px solid var(--sy-line);padding:2px 5px}
+.sy-vwfoot .sp{flex:1}

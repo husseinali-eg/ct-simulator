@@ -161,7 +161,7 @@ function simScreen(fid, mode, version) {
   <div class="cxview" id="cxview"><div class="cxstage" id="cxstage">${consoleHTML}</div></div>
   <div class="note">اضغط مطوّلًا على أي عنصر (أو شغّل ℹ) تظهر بطاقة الشرح: الاسم الإنجليزي، الترجمة، الوظيفة، متى وكيف، الأخطاء، ومثال.</div>
   ${m && st ? `<div class="hud">
-      <div class="mh"><b>تدريب</b> · ${esc(m.title)}</div>
+      <div class="mh"><b>تدريب</b> · ${esc(m.title)} · <span class="cnt">خطوة ${S.mission.idx + 1}/${m.steps.length}</span></div>
       <div class="task">${esc(st.prompt)}</div>
       <div class="dots">${m.steps.map((_, i) => `<i class="${i < S.mission.idx ? 'on' : ''}"></i>`).join('')}</div>
       <div class="acts">
@@ -497,6 +497,8 @@ window.__ctsimHud = () => {
   const hud = document.querySelector('.hud');
   if (!hud || !m || !st) return;
   hud.querySelector('.task').textContent = st.prompt;
+  const cnt = hud.querySelector('.mh .cnt');
+  if (cnt) cnt.textContent = `خطوة ${S.mission.idx + 1}/${m.steps.length}`;
   hud.querySelectorAll('.dots i').forEach((d, i) => d.classList.toggle('on', i < S.mission.idx));
 };
 
