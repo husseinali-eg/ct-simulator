@@ -1,7 +1,7 @@
 {
   "name": "CT Console Trainer — محاكي كونسول الأشعة المقطعية",
   "short_name": "CT Trainer",
-  "description": "محاكي تدريبي تفاعلي لواجهات كونسول الـCT — كانون (INSTINX والكونسول الكلاسيكي) أولًا.",
+  "description": "محاكي تدريبي تفاعلي لواجهات كونسول الـCT: كانون كامل (INSTINX والكونسول الكلاسيكي)، سيمنز شاشة Examination واحدة بألوان تقديرية، وجي إي وفيليبس قيد البناء.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
