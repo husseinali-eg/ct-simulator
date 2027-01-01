@@ -5,30 +5,45 @@ const CLOCK = '01 Jan 2027 09:12';
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 const IX_PROTOCOLS = [
+  // ترتيب الشبكة من فيديو حسين «فحوصات القلب» دقيقة 0:40 — بالعمود (٣ أعمدة × ٥ صفوف)
   { id: 'chest-ce-minus', n: 'Chest CE-', ic: '🫁' },
-  { id: 'pulmonary-cta', n: 'Pulmonary CTA', ic: '🫁' },
-  { id: 'calcium-score', n: 'Calcium Score', ic: '🫀' },
   { id: 'chest-ce-plus', n: 'Chest CE+', ic: '🫁' },
-  { id: 'cta-iodine', n: 'Pulmonary CTA Iodine Mapping SCT', ic: '🧪' },
-  { id: 'cardiac-pro-cta', n: 'Cardiac Prospective CTA', ic: '🫀' },
   { id: 'chest-surestart', n: 'Chest + C SURE Start', ic: '🫁' },
-  { id: 'thoracic-cta', n: 'Thoracic Aorta CTA', ic: '🩸' },
-  { id: 'cardiac-cta-cfa', n: 'Cardiac CTA / CFA', ic: '🫀' },
   { id: 'highrez-chest', n: 'High Rez Chest', ic: '🫁' },
-  { id: 'thoracic-angio', n: 'Thoracic Aorta CTA Angio SCT', ic: '🩸' },
-  { id: 'bypass-cta', n: 'Bypass Prospective CTA W/Volume', ic: '🫀' },
   { id: 'silverbeam', n: 'SilverBeam Ultra Low Dose Chest', ic: '🫁' },
+  { id: 'pulmonary-cta', n: 'Pulmonary CTA', ic: '🫁' },
+  { id: 'cta-iodine', n: 'Pulmonary CTA Iodine Mapping SCT', ic: '🧪' },
+  { id: 'thoracic-cta', n: 'Thoracic Aorta CTA', ic: '🩸' },
+  { id: 'thoracic-angio', n: 'Thoracic Aorta CTA Angio SCT', ic: '🩸' },
   { id: 'fast-dissection', n: 'FAST (No ECG) Aortic Dissection', ic: '⚡' },
-  { id: 'tavr', n: 'TAVR Volume/Helical', ic: '🫀' }
+  { id: 'calcium-score', n: 'Calcium Score', ic: '🫀' },
+  { id: 'cardiac-pro-cta', n: 'Cardiac Prospective CTA', ic: '🫀' },
+  { id: 'cardiac-cta-cfa', n: 'Cardiac CTA / CFA', ic: '🫀' },
+  { id: 'bypass-cta', n: 'Bypass Prospective CTA W/Volume', ic: '🫀' },
+  { id: 'tavr', n: 'TAVI', ic: '🫀' }
 ];
+
+const IX_CARDIAC = ['cardiac-pro-cta', 'cardiac-cta-cfa', 'calcium-score', 'bypass-cta', 'tavr'];
 
 const IX_REGIONS = ['Whole', 'Head', 'Neck', 'Chest', 'Abdomen', 'Pelvis', 'Leg'];
 
 function chainFor(proto) {
-  if (proto === 'pulmonary-cta') return [{ n: '3D Landmark', t: '5.1 s' }, { n: 'SUREStart', t: '25.2 s' }, { n: 'CTPA', t: '3.5 s' }];
+  const U = 'غير مقروء';
+  if (proto === 'cardiac-pro-cta') return [
+    { n: '3D Landmark', t: '5.1 s' },
+    { n: '10.0 s', t: '10.0 s', delay: true },
+    { n: 'SURE Start', t: '25.2 s', sure: true },
+    { n: 'Cardiac ECG Volume', t: '1.154 s', cardiac: true }
+  ];
+  if (proto === 'pulmonary-cta') return [{ n: '3D Landmark', t: '5.1 s' }, { n: 'SURE Start', t: '25.2 s', sure: true }, { n: 'CTPA', t: '3.5 s' }];
   if (proto === 'brain-helical') return [{ n: '3D Landmark', t: '2.8 s' }, { n: 'Brain OM Line', t: '10.7 s' }];
+  if (IX_CARDIAC.includes(proto)) return [
+    { n: '3D Landmark', t: U },
+    { n: 'SURE Start', t: U, sure: true },
+    { n: 'Cardiac ECG Volume', t: U, cardiac: true }
+  ];
   if (!proto) return [];
-  return [{ n: '3D Landmark', t: '3.0 s' }, { n: 'Helical', t: '8.4 s' }];
+  return [{ n: '3D Landmark', t: U }, { n: 'Helical', t: U }];
 }
 
 function puppetSVG(sel) {
@@ -379,40 +394,145 @@ function ixProtocol() {
   </div>`;
 }
 
+/* ---------- شاشة الـScan في INSTINX: من فيديو حسين «فحوصات القلب» ---------- */
+function ixImgPanel(h, body, foot) {
+  return `<div class="iximg" data-el="ix-img-panel">
+    <div class="iximg-h">${h}</div>
+    <div class="iximg-b">${body}</div>
+    ${foot ? `<div class="iximg-f">${foot}</div>` : ''}
+  </div>`;
+}
+
+function ixTopoAP() {
+  return ixImgPanel('Cardiac Test · ID: 123456 · 2026.01.14 15:14',
+    `<svg viewBox="0 0 120 150" style="width:100%;height:100%">
+      <rect x="34" y="6" width="52" height="138" rx="20" fill="#0d1216" stroke="#22303a"/>
+      <ellipse cx="60" cy="34" rx="20" ry="24" fill="#1b2830"/>
+      <path d="M44 60 q16 -8 32 0 l6 44 q-22 10 -44 0z" fill="#1b2830"/>
+      <path d="M50 66 q10 -4 20 0 l3 30 q-13 6 -26 0z" fill="#24333d"/>
+      <rect x="36" y="40" width="48" height="46" fill="none" stroke="#f0d24a" stroke-width="1.2"/>
+      <text x="60" y="39" fill="#f0d24a" font-size="5" text-anchor="middle">197.0</text>
+      <text x="92" y="66" fill="#f0d24a" font-size="5">165.0 mm</text>
+      <text x="4" y="70" fill="#8fa0ad" font-size="6">R</text><text x="112" y="70" fill="#8fa0ad" font-size="6">L</text>
+      <text x="60" y="148" fill="#8fa0ad" font-size="6" text-anchor="middle">F</text>
+    </svg>`, 'W/L 180/120');
+}
+
+function ixTopoLAT() {
+  return ixImgPanel('Cardiac Test · ID: 123456 · 2026.01.14 15:14',
+    `<svg viewBox="0 0 120 150" style="width:100%;height:100%">
+      <rect x="30" y="6" width="60" height="138" rx="24" fill="#0d1216" stroke="#22303a"/>
+      <path d="M46 40 q14 -14 28 0 l4 60 q-18 8 -36 0z" fill="#1b2830"/>
+      <path d="M52 52 q8 6 16 0 l2 34 q-10 4 -20 0z" fill="#24333d"/>
+      <rect x="38" y="42" width="44" height="48" fill="none" stroke="#f0d24a" stroke-width="1.2"/>
+      <text x="60" y="41" fill="#f0d24a" font-size="5" text-anchor="middle">-147.0</text>
+      <text x="84" y="68" fill="#f0d24a" font-size="5">0.0°</text>
+      <text x="60" y="100" fill="#f0d24a" font-size="5" text-anchor="middle">-307.0 mm</text>
+      <text x="4" y="70" fill="#8fa0ad" font-size="6">A</text><text x="112" y="70" fill="#8fa0ad" font-size="6">P</text>
+    </svg>`, 'W/L 320/150');
+}
+
+function ixAxial() {
+  return ixImgPanel('3D Land · Se 1 · Fr 10244 · CMSE Aquilion ONE',
+    `<svg viewBox="0 0 130 130" style="width:100%;height:100%">
+      <ellipse cx="65" cy="64" rx="52" ry="44" fill="#c9d4da"/>
+      <ellipse cx="65" cy="64" rx="48" ry="40" fill="#7e8d97"/>
+      <ellipse cx="66" cy="72" rx="26" ry="18" fill="#5a6771"/>
+      <path d="M60 100 l10 0 4 10 -18 0z" fill="#e8eef2"/>
+      <circle cx="46" cy="52" r="6" fill="#9aa8b2"/>
+      <circle cx="84" cy="52" r="6" fill="#9aa8b2"/>
+      <circle cx="80" cy="64" r="7" fill="none" stroke="#23c7b8" stroke-width="1.4"/>
+      <text x="80" y="66" fill="#23c7b8" font-size="5" text-anchor="middle">180 HU</text>
+      <path d="M18 20 l0 20 M14 26 l4 -6 4 6" stroke="#f0d24a" stroke-width="1.2" fill="none"/>
+      <text x="6" y="16" fill="#8fa0ad" font-size="5">2D</text>
+    </svg>`, 'Thick 4.000mm · Pos -243.0mm · W/L 400/40');
+}
+
+function ixEcgWin() {
+  const beats = 5; let d = 'M0 40 ';
+  for (let i = 0; i < beats; i++) {
+    const x = 22 + i * 62;
+    d += `L${x - 12} 40 L${x - 6} 36 L${x - 2} 46 L${x + 3} 8 L${x + 8} 52 L${x + 14} 38 L${x + 22} 40 `;
+  }
+  return `<div class="ixecg" data-el="ix-ecg-window">
+    <div class="ixecg-h"><span class="sel">Prop. CTA ▾</span><span class="bpm">♥ 60 bpm</span></div>
+    <svg viewBox="0 0 330 96" style="width:100%;height:96px;background:#070b0f;border:1px solid #2a3a44;border-radius:3px">
+      <rect x="176" y="6" width="52" height="84" fill="rgba(240,210,74,.22)" stroke="#f0d24a" stroke-width="1"/>
+      <text x="202" y="18" fill="#f0d24a" font-size="7" text-anchor="middle">70 – 80</text>
+      <path d="${d}" fill="none" stroke="#3ce08a" stroke-width="1.4"/>
+    </svg>
+    <div class="ixecg-r"><span>Phase <b class="sel">Auto ▾</b></span><span>Beat <b class="sel">1(Half) ▾</b></span><span>120.00 <small>ms</small></span></div>
+    <div class="ixecg-a"><span class="cx-btn on" style="flex-direction:row;padding:3px 10px">Stop</span><span class="cx-btn" style="flex-direction:row;padding:3px 10px">Next</span></div>
+  </div>`;
+}
+
+function ixSurePanel() {
+  return `<div class="ixsure" data-el="ix-surestart">
+    <div class="ixsure-h"><span>HU</span><span>Remaining / Scan Time <b>23 s</b></span></div>
+    <svg viewBox="0 0 300 120" style="width:100%;height:118px;background:#070b0f;border:1px solid #2a3a44;border-radius:3px">
+      ${[0, 100, 200, 300, 400].map((v, i) => `<line x1="26" y1="${108 - i * 22}" x2="292" y2="${108 - i * 22}" stroke="#1c2831"/><text x="22" y="${111 - i * 22}" fill="#7b8b98" font-size="6" text-anchor="end">${v - 100}</text>`).join('')}
+      <line x1="26" y1="${108 - 22 * ((180 + 100) / 100)}" x2="292" y2="${108 - 22 * ((180 + 100) / 100)}" stroke="#3ce08a" stroke-width="1.2"/>
+      <line x1="34" y1="12" x2="34" y2="108" stroke="#f0d24a" stroke-width="2"/>
+      <text x="38" y="14" fill="#f0d24a" font-size="6">0</text>
+      ${[0, 5, 10, 15, 20, 25].map((t, i) => `<text x="${26 + i * 53}" y="118" fill="#7b8b98" font-size="6" text-anchor="middle">${t}</text>`).join('')}
+    </svg>
+    <div class="ixsure-f">ROI 1 · <b>180 HU</b> · Auto</div>
+  </div>`;
+}
+
 function ixScan() {
   const st = S.ix;
   const ch = chainFor(st.protocol);
   const acq = ch[st.acq] || ch[0];
-  return `<div class="cx-body" style="padding:8px;gap:8px;align-items:flex-start">
-    <div style="flex:1;min-width:0">
-      <div class="puppet" data-el="ix-landmark">${puppetSVG(true)}</div>
-      <div style="font-size:8.5px;color:#f0d24a;margin-top:4px">Check actual scan position before scanning.</div>
-      <div style="display:flex;gap:6px;margin-top:4px;align-items:center">
-        <span style="font-size:8.5px;color:#8fa0ad" data-el="ix-orientation">${st.ff === 'FF' ? 'Feet First' : 'Head First'} / ${st.pos === 'SU' ? 'Supine' : 'Prone'}</span>
-        <span class="cx-btn" style="flex-direction:row;padding:3px 8px;font-size:8.5px" data-act="ix-orient-ok" data-el="ix-orientation">اتجاه صح ✓</span>
+  const cardiac = acq && acq.cardiac;
+  return `<div class="cx-body" style="padding:6px;gap:6px;align-items:stretch;flex-direction:column">
+    <div class="ixscan-top">
+      <div class="ixscan-imgs">
+        ${ixTopoAP()}${ixTopoLAT()}${ixAxial()}
+        ${cardiac ? ixEcgWin() : (acq && acq.sure ? ixSurePanel() : '')}
       </div>
-      <div style="font-size:8px;color:#8fa0ad">W/L 256/128</div>
+      <div class="ixscan-side">
+        <div class="cx-panel" data-el="ix-scan-params">
+          <div class="cx-h">Scan · ${acq ? acq.n : '—'}</div>
+          <div class="cx-field"><label>mm x</label><span class="val">0.5 mm x 8</span></div>
+          <div class="cx-field"><label>Rot</label><span class="val">25.2 s</span></div>
+          <div class="cx-field"><label>kV</label><span class="val dim">100</span></div>
+          <div class="cx-field"><label>mA</label><span class="val">50</span></div>
+          <div class="cx-field"><label>s/r</label><span class="val">0.24 s/r</span></div>
+          <div class="cx-field"><label>CTDIvol</label><span class="val hi">43.9 mGy</span></div>
+          <div class="cx-field"><label>DLP</label><span class="val hi">17.5 mGy·cm</span></div>
+          <div class="cx-field"><label>SSDE</label><span class="val hi">73.9 mGy</span></div>
+          <div class="cx-field"><label>Dov</label><span class="val">214 cm</span></div>
+          <div class="cx-field"><label>Z-Axis Eff</label><span class="val">25.6 %</span></div>
+        </div>
+        <div class="cx-panel" data-el="ix-roi-settings">
+          <div class="cx-h">ROI Settings</div>
+          <div class="cx-field"><label>ROI</label><span class="val">1 ROI ▾</span></div>
+          <div class="cx-field"><label>Intermittent</label><span class="val">☑</span></div>
+          <div class="cx-field"><label>Interval</label><span class="val">10 s</span></div>
+          <div class="cx-field"><label>Threshold ROI</label><span class="val">180 HU</span></div>
+          <div class="cx-field"><label>Mode</label><span class="val">Auto ● Manual</span></div>
+          <div class="cx-field"><label>Voice Timing</label><span class="val">☑ ROI 1 · 180 HU</span></div>
+        </div>
+        <div class="cx-panel" data-el="ix-recon-panel">
+          <div class="cx-h">Reconstruction</div>
+          <div class="cx-field"><label>Cardiac</label><span class="val">ACEI2</span></div>
+          <div class="cx-field"><label>Cardiac</label><span class="val">PIDE I2</span></div>
+        </div>
+      </div>
     </div>
-    <div style="width:118px;flex:0 0 auto" class="cx-panel" data-el="ix-scan-params">
-      <div class="cx-h">${acq ? acq.n : 'Scan'}</div>
-      <div class="cx-field"><label>mm x</label><span class="val">180.0</span></div>
-      <div class="cx-field"><label>KV</label><span class="val">120</span></div>
-      <div class="cx-field"><label>mA</label><span class="val">30</span></div>
-      <div class="cx-field"><label>CTDIvol</label><span class="val hi">0.2 mGy</span></div>
-      <div class="cx-field"><label>DLP</label><span class="val hi">6.5</span></div>
-      <div class="cx-h" style="margin-top:8px">Reconstruction</div>
-      <div class="cx-field"><label>Body</label><span class="val">Std</span></div>
-    </div>
-  </div>
-  <div style="padding:0 8px 8px">
     <div class="chain" data-el="ix-acq-chain">
       ${ch.map((a, i) => `<div class="acq ${i === st.acq ? 'on' : ''}" data-act="ix-acq-${i}" data-el="ix-acq-chain"><b>${a.n}</b><span>${a.t}</span></div>${i < ch.length - 1 ? '<div class="link">⇄</div>' : ''}`).join('')}
     </div>
-    <div style="display:flex;align-items:center;gap:8px;margin-top:4px">
-      <span style="font-size:8.5px;color:#8fa0ad" data-el="ix-dose-bar" data-act="read-dose">Cum. CTDIvol <b style="color:#23c7b8">0.2</b> (mGy) · Total DLP <b style="color:#23c7b8">6.5</b> (mGy·cm)</span>
-      <span class="cx-btn" style="margin-left:auto;flex-direction:row;padding:6px 16px;${st.confirmed ? 'background:#178f86;border-color:#23c7b8;color:#eafffb' : ''}" data-el="ix-confirm" data-act="ix-confirm">Confirm</span>
+    <div class="ixstatus">
+      <span data-el="ix-dose-bar" data-act="read-dose">Cum. CTDIvol <b>48.9</b> (mGy) · Total DLP <b>103.0</b> (mGy·cm)</span>
+      <span class="ixhr">♥ 59</span>
+      <svg viewBox="0 0 320 26" style="flex:1;height:26px">
+        <path d="${Array.from({ length: 10 }).map((_, i) => { const x = 10 + i * 30; return `M${x} 13 L${x + 8} 13 L${x + 11} 5 L${x + 14} 21 L${x + 17} 13 L${x + 24} 13`; }).join(' ')}" fill="none" stroke="#3ce08a" stroke-width="1.2"/>
+      </svg>
+      <span class="cx-btn" style="flex-direction:row;padding:5px 14px;${st.confirmed ? 'background:#178f86;border-color:#23c7b8;color:#eafffb' : ''}" data-el="ix-confirm" data-act="ix-confirm">${acq && acq.sure ? 'Skip' : 'Confirm'}</span>
     </div>
-    <div style="font-size:8.5px;color:#8fa0ad;margin-top:4px">${st.confirmed ? 'Wait until the scan start key lights.' : 'راجع الاتجاه والمدى والجرعة قبل التأكيد.'}</div>
+    <div class="ixnote">${st.confirmed ? 'Wait until the scan start key lights. · استنى لغاية ما زرار بدء الفحص يضيء.' : 'راجع الاتجاه والمدى والجرعة قبل التأكيد.'}</div>
   </div>`;
 }
 

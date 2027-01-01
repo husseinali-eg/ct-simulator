@@ -244,7 +244,7 @@ function dispatch(act, el) {
     guidedCheck('action', act); render(); return;
   }
   if (act === 'ix-load') {
-    if (ix.selected == null) { guidedWrong('مفيش مريض مختار من الجدول، فـLoad مالوش حاجة يحمّلها.'); return; }
+    if (ix.selected == null) { guidedWrong('مفيش مريض مختار من الجدول، فمفيش حاجة تحمّلها.'); return; }
     if (guidedCheck('action', act)) { ix.step = 'protocol'; render(); }
     return;
   }

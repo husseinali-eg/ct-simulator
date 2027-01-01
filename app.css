@@ -501,3 +501,42 @@ body.cxfull .console{flex:1;min-height:100%}
 .cc-allr .box{width:46px;height:14px;background:#0a0e12;border:1px solid #2f3a44;border-radius:3px}
 .cc-btn.sm{padding:2px 8px;font-size:8px}
 .cc-sel{background:#0a0e12;border:1px solid #2f3a44;border-radius:3px;padding:2px 6px;font-size:9px;color:#dfe8ee;cursor:pointer}
+
+/* INSTINX scan page rebuilt from Hussein's cardiac exam video */
+.ixscan-top{display:flex;gap:6px;align-items:stretch;min-height:0;flex:0 1 auto}
+.ixstatus>span{flex:0 0 auto}
+.ixstatus>span:first-child{flex:0 0 auto}
+.ixscan-imgs{flex:1;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:5px;align-content:stretch}
+.iximg{background:#0a0f13;border:1px solid #22303a;border-radius:3px;display:flex;flex-direction:column;height:auto;min-height:170px;max-height:250px}
+.iximg-h{font-size:7.5px;color:#8fa0ad;padding:3px 5px;border-bottom:1px solid #1a242c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iximg-b{flex:1;min-height:120px;display:flex;align-items:center;justify-content:center;padding:2px}
+.iximg-f{font-size:7px;color:#6f808d;padding:2px 5px;border-top:1px solid #1a242c;text-align:center}
+.ixscan-side{width:200px;flex:0 0 auto;display:flex;flex-direction:column;gap:4px;padding-right:2px}
+.ixscan-side .cx-field{padding:1px 3px}
+.ixscan-side .cx-h{font-size:8px;padding:2px 4px}
+.ixecg{min-width:210px;align-self:start;background:#0a0f13;border:1px solid #22303a;border-radius:3px;padding:4px;display:flex;flex-direction:column;gap:4px}
+.ixecg-h{display:flex;justify-content:space-between;font-size:8px;color:#cfdae2}
+.ixecg-h .sel{background:#12202a;border:1px solid #2a3a44;border-radius:3px;padding:1px 5px}
+.ixecg-h .bpm{color:#3ce08a}
+.ixecg-r{display:flex;gap:6px;font-size:7.5px;color:#9fb0bc;flex-wrap:wrap}
+.ixecg-r .sel{color:#dfe8ee}
+.ixecg-a{display:flex;gap:6px;justify-content:flex-end}
+.ixecg-a .on{background:#178f86;border-color:#23c7b8;color:#eafffb}
+.ixsure{min-width:210px;align-self:start;background:#0a0f13;border:1px solid #22303a;border-radius:3px;padding:4px;display:flex;flex-direction:column;gap:3px}
+.ixsure-h{display:flex;justify-content:space-between;font-size:8px;color:#cfdae2}
+.ixsure-f{font-size:7.5px;color:#9fb0bc}
+.cx-body>.ixstatus.ixstatus{display:flex;flex-direction:row!important;align-items:center;gap:10px;flex-wrap:nowrap;font-size:8.5px;color:#8fa0ad;padding:2px 4px;border-top:1px solid #1a242c;min-height:26px}
+.ixstatus svg{width:220px!important;height:22px!important;flex:0 0 auto!important}
+.ixstatus .cx-btn{flex:0 0 auto!important;white-space:nowrap}
+.ixstatus b{color:#23c7b8}
+.ixhr{color:#e05555}
+.ixnote{font-size:8px;color:#8fa0ad;padding:0 4px 2px}
+.cx-field .val.dim{color:#6f808d}
+
+.console.instinx .cx-body{overflow:auto;max-height:100%}
+
+/* Desktop: protocol grid 3 columns x 5 rows, same as the console in the video */
+@media (orientation:landscape) and (min-width:1000px){
+  .proto-grid{grid-template-columns:repeat(3,1fr)!important;grid-template-rows:repeat(5,auto);grid-auto-flow:column;max-height:none!important;overflow:visible!important;gap:5px}
+  .proto{padding:6px!important;font-size:9px!important;gap:5px}
+}
