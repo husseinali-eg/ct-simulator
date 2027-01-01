@@ -208,6 +208,36 @@ export const ELEMENTS = {
     conf: 'A',
     src: [{ t: 'فيديو Drive: فحوصات المخ — «Wait until the scan start key lights» + زرار Confirm' }, { t: 'كورس الأكاديمية: INSTINX: Brain Scanning', u: 'https://academy.eu.medical.canon/courses/instinx-brain-scanning/' }]
   },
+  'ix-ecg-edit': {
+    en: 'ECG editing (cardiac)', ar: 'تعديل الـECG', fam: 'instinx', screen: 'Cardiac',
+    fn: 'مراجعة إشارة القلب واستبعاد النبضات غير المنتظمة قبل إعادة البناء، عشان الأطوار تتحسب على نبضات سليمة.',
+    when: 'في فحوصات القلب بالصبغة، لما الإشارة فيها عدم انتظام أو نبضة شاذة.',
+    how: 'اضغط على النبضة في المسار لاستبعادها، وشوف عدّاد Beats accepted بيتغيّر.',
+    err: ['استبعاد نبضات كتير ← بيانات أقل وإعادة بناء أسوأ.', 'إعادة البناء قبل مراجعة الـECG خالص.'],
+    ex: 'نبضة شاذة واحدة اتستبعدت والـRecon اتعمل على الباقي.',
+    conf: 'B',
+    src: [{ t: 'فيديو Drive: إعادة بناء القلب — مراجعة وتعديل الـECG و ImageXact' }]
+  },
+  'ix-phasexact': {
+    en: 'PhaseXact / Best Phase', ar: 'اختيار أفضل طور قلبي', fam: 'instinx', screen: 'Cardiac',
+    fn: 'بيعمل motion map للبيانات الملتقطة ويختار تلقائيًا الطور اللي فيه أقل حركة لجدار البطين الشمال.',
+    when: 'في إعادة بناء القلب لما محتاج أفضل طور بدون تجربة يدوية.',
+    how: 'اختار PhaseXact من Cardiac Phase، وبعدها اضغط Best Phase، وبعدها Recon.',
+    err: ['تختار PhaseXact من غير Best Phase ← مفيش طور محدد.', 'مقارنة CTA وCFA وPhaseXact من غير ما تعرف الفرق.'],
+    ex: 'Best Phase (67 - 80) ثم Recon على volume واحد.',
+    conf: 'B',
+    src: [{ t: 'فيديو Drive: إعادة بناء القلب — «the scanner creates a motion map … picks the phase with the least left ventricular wall motion»' }, { t: 'كورس الأكاديمية: INSTINX: ImageXact', u: 'https://academy.eu.medical.canon/courses/instinx-imagexact/' }]
+  },
+  'ix-cardiac-recon': {
+    en: 'Cardiac Recon Details', ar: 'إعدادات إعادة بناء القلب', fam: 'instinx', screen: 'Cardiac',
+    fn: 'إعدادات إعادة البناء القلبية: سماكة الشريحة 0.5، الفاصل 0.25، Beat 1(Half)، Xact+ ON، D-FOV 220.0، App Type CARDIAC CTA.',
+    when: 'قبل تشغيل الـRecon في فحص قلبي.',
+    how: 'راجع القيم من تاب Recon Details، اختار Cardiac Phase، وبعدها Recon.',
+    err: ['سماكة كبيرة في فحص الشرايين التاجية.', 'Xact+ مقفول مع مريض مش متعاون.'],
+    ex: 'Slice Thickness 0.5 · Slice Interval 0.25 · # of volume(s) 1.',
+    conf: 'B',
+    src: [{ t: 'فيديو Drive: إعادة بناء القلب — تاب Recon Details (Volume1)' }]
+  },
   'ix-viewer-tools': {
     en: 'Image viewer tool rail', ar: 'شريط أدوات الصور', fam: 'instinx', screen: 'Review',
     fn: 'أدوات التعامل مع الصورة: تكبير، تحريك، تدوير، قياس، نافذة/مستوى، وحفظ/إرسال.',

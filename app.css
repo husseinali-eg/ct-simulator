@@ -214,3 +214,13 @@ button{font-family:inherit;color:inherit;background:none;border:0;padding:0;curs
 
 .flash{outline:2px solid var(--amber)!important;outline-offset:2px;animation:flashp .6s ease-in-out 3}
 @keyframes flashp{0%,100%{outline-color:rgba(240,180,41,.2)}50%{outline-color:rgba(240,180,41,1)}}
+
+/* ---- console viewport: landscape feel, pinch & pan ---- */
+.cxview{position:relative;overflow:hidden;height:64vh;background:#0a0e12;border-top:1px solid var(--line);border-bottom:1px solid var(--line);touch-action:none}
+.cxstage{transform-origin:0 0;will-change:transform;width:100%}
+body.cxfull .topbar,body.cxfull .note,body.cxfull .tabbar,body.cxfull .hud{display:none!important}
+body.cxfull .cxview{height:100vh;height:100dvh;border:0}
+body.cxfull #app{padding-bottom:0}
+.cxzoom{position:absolute;left:8px;bottom:8px;z-index:6;display:flex;gap:6px;background:rgba(10,14,18,.8);border:1px solid var(--line);border-radius:10px;padding:4px}
+.cxzoom button{width:30px;height:30px;border-radius:8px;background:var(--panel);color:var(--txt);font-size:14px;display:grid;place-items:center}
+.cxzoom .z{font-size:10px;color:var(--dim);display:grid;place-items:center;padding:0 4px;min-width:34px}

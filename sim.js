@@ -50,10 +50,59 @@ function puppetSVG(sel) {
 }
 
 /* ============================ INSTINX ============================ */
+function ecgSVG(excluded) {
+  const beats = 12; let d = 'M0 40 ';
+  for (let i = 0; i < beats; i++) {
+    const x = 12 + i * 34;
+    d += `L${x - 8} 40 L${x - 4} 34 L${x - 1} 46 L${x + 2} 12 L${x + 5} 52 L${x + 8} 40 `;
+  }
+  return `<svg viewBox="0 0 430 70" style="width:100%;height:70px;background:#07100c;border:1px solid #2a3a33;border-radius:4px">
+    <path d="${d}" fill="none" stroke="#3ce08a" stroke-width="1.4"/>
+    ${Array.from({ length: beats }).map((_, i) => {
+      const x = 12 + i * 34;
+      const off = excluded.includes(i);
+      return `<rect x="${x - 6}" y="4" width="12" height="62" fill="${off ? 'rgba(224,85,85,.28)' : 'transparent'}" stroke="${off ? '#e05555' : '#2a3a33'}" stroke-width="1" data-act="ecg-beat-${i}" data-el="ix-ecg-edit" style="cursor:pointer"/>`;
+    }).join('')}
+  </svg>`;
+}
+
+function ixCardiac() {
+  const st = S.ix;
+  const ex = st.ecgExcluded || [];
+  const phase = st.phase || 'CTA';
+  return `<div class="cx-body" style="padding:8px;flex-direction:column;gap:8px">
+    <div class="cx-panel" data-el="ix-ecg-edit">
+      <div class="cx-h">ECG editing — اضغط على أي نبضة لاستبعادها أو رجعها</div>
+      ${ecgSVG(ex)}
+      <div style="font-size:9px;color:#8fa0ad;margin-top:4px">Beats accepted: <b style="color:#23c7b8">${12 - ex.length} / 12</b> · المستبعد: ${ex.length ? ex.map(i => i + 1).join(', ') : 'مفيش'}</div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:flex-start">
+      <div class="cx-panel" style="flex:1" data-el="ix-phasexact">
+        <div class="cx-h">Cardiac Phase</div>
+        ${['CTA', 'CFA', 'PhaseXact'].map(p => `<label style="display:block;font-size:10px;margin:3px 0"><input type="radio" name="phase" ${phase === p ? 'checked' : ''} data-act="phase-${p}"> ${p}</label>`).join('')}
+        <span class="cx-btn" style="flex-direction:row;padding:4px 10px;margin-top:4px" data-act="best-phase" data-el="ix-phasexact">Best Phase (67 - 80)</span>
+        <div style="font-size:8.5px;color:#8fa0ad;margin-top:6px">${st.bestPhase ? 'Motion map اتعمل، وأفضل phase اتحددت تلقائيًا.' : 'لسه مفيش motion map.'}</div>
+      </div>
+      <div class="cx-panel" style="flex:1" data-el="ix-cardiac-recon">
+        <div class="cx-h">Recon Details</div>
+        <div class="cx-field"><label>Slice Thick.</label><span class="val">0.5</span></div>
+        <div class="cx-field"><label>Slice Int.</label><span class="val">0.25</span></div>
+        <div class="cx-field"><label>Beat</label><span class="val">1(Half)</span></div>
+        <div class="cx-field"><label>Xact+</label><span class="val hi">ON</span></div>
+        <div class="cx-field"><label>D-FOV</label><span class="val">220.0 (M)</span></div>
+        <div class="cx-field"><label>App Type</label><span class="val">CARDIAC CTA</span></div>
+        <span class="cx-btn" style="flex-direction:row;padding:5px 12px;margin-top:4px;${st.reconDone ? 'background:#178f86;border-color:#23c7b8;color:#eafffb' : ''}" data-act="cardiac-recon" data-el="ix-cardiac-recon">Recon</span>
+        ${st.reconDone ? '<div style="font-size:8.5px;color:#3ce08a;margin-top:4px">Reconstruction queued — 1 volume</div>' : ''}
+      </div>
+    </div>
+    <div style="font-size:8.5px;color:#8fa0ad">مصدر الحقول: فيديو Drive «إعادة بناء القلب — مراجعة وتعديل الـECG و ImageXact» (تاب Recon Details). القيم معروضة كنموذج تدريبي.</div>
+  </div>`;
+}
+
 export function renderINSTINX() {
   const st = S.ix;
   const steps = ['Back', 'Registration', 'Protocol', 'Scan', 'Review', 'Finish', 'Next'];
-  const cur = { registration: 1, protocol: 2, scan: 3, review: 4, finish: 5 }[st.step] ?? 1;
+  const cur = { registration: 1, protocol: 2, scan: 3, review: 4, cardiac: 4, finish: 5 }[st.step] ?? 1;
   return `<div class="console instinx" data-console="instinx">
     <div class="cx-top">
       <span class="cx-btn" style="padding:3px 6px" data-el="ix-workflow" data-act="ix-home">⌂</span>
@@ -65,6 +114,7 @@ export function renderINSTINX() {
     ${st.step === 'protocol' ? ixProtocol() : ''}
     ${st.step === 'scan' ? ixScan() : ''}
     ${st.step === 'review' ? ixReview() : ''}
+    ${st.step === 'cardiac' ? ixCardiac() : ''}
     ${st.step === 'finish' ? ixFinish() : ''}
     <div class="cx-steps">
       ${steps.map((s, i) => `<div class="s ${i === cur ? 'on' : (i < cur ? 'done' : '')}" data-act="${i === 0 ? 'ix-back' : (i === 6 ? 'ix-next' : 'ix-goto-' + s.toLowerCase())}">${s}</div>`).join('')}
@@ -198,6 +248,9 @@ function ixReview() {
     <div style="flex:1;min-width:0">
       <div class="puppet" style="min-height:150px;background:radial-gradient(circle at 50% 50%,#2b3a44,#080c10)">
         <div style="width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#d9e3e8,#5a6a75 60%,#1b232b 100%);opacity:.85"></div>
+      </div>
+      <div style="display:flex;gap:6px;margin-bottom:5px">
+        <span class="cx-btn" style="flex-direction:row;padding:4px 10px" data-act="open-cardiac" data-el="ix-ecg-edit">ECG / ImageXact</span>
       </div>
       <div class="thumbs" data-el="cl-image-selector">${Array.from({ length: 12 }).map((_, i) => `<div class="th ${i === 0 ? 'on' : ''}"></div>`).join('')}</div>
     </div>

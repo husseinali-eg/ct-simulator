@@ -247,6 +247,18 @@ function dispatch(act, el) {
   }
   if (act === 'ix-quit') { ix.step = 'registration'; ix.selected = null; ix.protocol = null; ix.confirmed = false; toast('الفحص اتقفل'); render(); return; }
   if (act === 'ix-next-patient') { ix.step = 'registration'; toast('اختار المريض التالي من القائمة'); render(); return; }
+  if (act === 'open-cardiac') { ix.step = 'cardiac'; render(); return; }
+  if (act.startsWith('ecg-beat-')) {
+    const i = +act.split('-')[2]; ix.ecgExcluded = ix.ecgExcluded || [];
+    ix.ecgExcluded = ix.ecgExcluded.includes(i) ? ix.ecgExcluded.filter(x => x !== i) : [...ix.ecgExcluded, i];
+    render(); return;
+  }
+  if (act.startsWith('phase-')) { ix.phase = act.replace('phase-', ''); render(); return; }
+  if (act === 'best-phase') { ix.bestPhase = true; toast('Motion map: أفضل phase اتحددت (67 - 80)'); render(); return; }
+  if (act === 'cardiac-recon') {
+    if (!ix.bestPhase && ix.phase === 'PhaseXact') { guidedWrong('PhaseXact محتاج Best Phase الأول.'); return; }
+    ix.reconDone = true; toast('Reconstruction queued — 1 volume'); render(); return;
+  }
   if (act === 'ix-apps') { toast('تاب Apps — لسه مش مبني في النسخة التجريبية'); return; }
 
   if (act.startsWith('cat-')) { cl.cat = act.replace('cat-', ''); guidedCheck('action', act); render(); return; }
@@ -279,6 +291,7 @@ function render() {
   app.innerHTML = html;
   app.querySelectorAll('[data-back]').forEach(b => b.onclick = () => { location.hash = b.dataset.back; });
   if (r[0] === 'sim') {
+    bindViewport();
     const root = app.querySelector('.console');
     if (root) bindConsole(root, dispatch);
     app.querySelectorAll('[data-range]').forEach(inp => {
@@ -359,6 +372,54 @@ window.showHint = () => {
   setTimeout(() => el.classList.remove('flash'), 1800);
   toast('العنصر المطلوب بيتلمّع دلوقتي');
 };
+/* ---- console viewport controls ---- */
+S.view = { z: 1, x: 0, y: 0 };
+function applyView() {
+  const st = document.getElementById('cxstage');
+  if (!st) return;
+  const z = S.view.z;
+  st.style.transform = `translate(${S.view.x}px,${S.view.y}px) scale(${z})`;
+  st.style.width = (100 / z) + '%';
+  const lab = document.getElementById('zlabel');
+  if (lab) lab.textContent = Math.round(z * 100) + '%';
+}
+window.zoomBy = (d) => { S.view.z = Math.min(2.5, Math.max(0.5, +(S.view.z + d).toFixed(2))); applyView(); };
+window.toggleFull = () => {
+  document.body.classList.toggle('cxfull');
+  setTimeout(applyView, 60);
+};
+function bindViewport() {
+  const v = document.getElementById('cxview');
+  if (!v) return;
+  applyView();
+  let start = null, baseZ = 1, baseX = 0, baseY = 0, pinch = null;
+  const pts = (e) => Array.from(e.touches || []);
+  const dist = (a, b) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+  v.addEventListener('touchstart', (e) => {
+    const t = pts(e);
+    if (t.length === 2) { pinch = { d: dist(t[0], t[1]), z: S.view.z, x: S.view.x, y: S.view.y }; start = null; }
+    else if (t.length === 1) { start = { x: t[0].clientX - S.view.x, y: t[0].clientY - S.view.y }; }
+  }, { passive: true });
+  v.addEventListener('touchmove', (e) => {
+    const t = pts(e);
+    if (pinch && t.length === 2) {
+      const nd = dist(t[0], t[1]);
+      S.view.z = Math.min(2.5, Math.max(0.5, +(pinch.z * (nd / pinch.d)).toFixed(2)));
+      applyView();
+      e.preventDefault();
+    } else if (start && t.length === 1) {
+      S.view.x = t[0].clientX - start.x; S.view.y = t[0].clientY - start.y; applyView();
+    }
+  }, { passive: false });
+  v.addEventListener('touchend', () => { pinch = null; start = null; }, { passive: true });
+  // mouse drag + wheel for desktop testing
+  let drag = null;
+  v.addEventListener('mousedown', (e) => { if (e.target.closest('.cxzoom')) return; drag = { x: e.clientX - S.view.x, y: e.clientY - S.view.y }; });
+  window.addEventListener('mouseup', () => drag = null);
+  v.addEventListener('mousemove', (e) => { if (!drag) return; S.view.x = e.clientX - drag.x; S.view.y = e.clientY - drag.y; applyView(); });
+  v.addEventListener('wheel', (e) => { if (!e.ctrlKey) return; e.preventDefault(); zoomBy(e.deltaY > 0 ? -0.1 : 0.1); }, { passive: false });
+}
+
 window.__ctsimHud = () => {
   const m = currentMission(), st = missionStep();
   const hud = document.querySelector('.hud');
