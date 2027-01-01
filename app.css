@@ -248,4 +248,4 @@ body.cxfull .cxbar{position:fixed;top:0;left:0;right:0;z-index:50}
 
 body.has-hud .note{display:none}
 body.cxfull .cxview{height:auto;min-height:calc(100dvh - 44px)}
-@media (orientation:landscape){ .cxview{height:calc(100dvh - 150px)} .note{display:none} #app{padding-bottom:72px} }
+@media (orientation:landscape){ .cxview{height:calc(100dvh - 200px)} .note{display:none} #app{padding-bottom:72px} }
