@@ -414,6 +414,125 @@ export const SY_CARDS = {
     err: [],
     ex: 'الاسم مقروء من الفريم (Eval) — الوظيفة لأ.',
     conf: 'C', src: [S5]
+  },
+
+  // ===== Filming (فريم 04:30) =====
+  'sy-flm-menu': {
+    en: 'Filming menu bar', ar: 'شريط قوايم الفيلمينج', screen: 'Filming',
+    fn: 'قوايم وضع الفيلمينج: Patient · Applications · Edit · Film · Image · Options · System · Help.',
+    when: 'لما تجهّز صور للطبع أو التصدير.',
+    how: 'اضغط اسم القايمة. المحاكي بيعرض الأسماء زي الفريم؛ محتوى كل قايمة غير مقروء.',
+    err: ['اختيار Film وإرسال شيت لمريض تاني.'],
+    ex: 'قوايم الفيلمينج أقصر من قوايم العرض: فيها Film مكان Tools وScroll.',
+    conf: 'B', src: [S5]
+  },
+  'sy-flm-sheet': {
+    en: 'Film sheet', ar: 'شيت الفيلم', screen: 'Filming',
+    fn: 'الشيت اللي الصور بتترتب عليه قبل الطبع: خلايا بترتيب معيّن، والخلية المختارة بإطار أزرق.',
+    when: 'قبل التعريض، عشان تظبط ترتيب الصور على الفيلم.',
+    how: 'اضغط خلية تختارها أو تشيلها. عدد الصور المختارة بيظهر في الشريط تحت وفي تاب Images.',
+    err: ['ترتيب الصور غلط على الفيلم — الطبيب بيقرأ الشيت بترتيب مختلف.', 'تعريض شيت فاضي أو ناقص صور.'],
+    ex: 'الفريم بيعرض 4×6، وأعلى 12 خلية مختارة (إطار أزرق) والباقي رمادي.',
+    conf: 'B', src: [S5]
+  },
+  'sy-flm-cell': {
+    en: 'Film cell', ar: 'خلية على الشيت', screen: 'Filming',
+    fn: 'خلية واحدة على الشيت فيها صورة مصغّرة ورقمها.',
+    when: 'لما تحتاج تشيل صورة معينة من الشيت أو تضيفها.',
+    how: 'اضغطها تتغيّر حالتها (مختارة/مش مختارة).',
+    err: ['صورة مكرّرة على الشيت مرتين.'],
+    ex: 'الخلية المختارة إطارها أزرق والصور فيها أوضح.',
+    conf: 'B', src: [S5]
+  },
+  'sy-flm-layout': {
+    en: 'Layouts dropdown', ar: 'تقسيمة الشيت', screen: 'Filming',
+    fn: 'بتحدد عدد الصفوف والأعمدة على الشيت (الفريم بيقول 4x6).',
+    when: 'حسب حجم الفيلم وعدد الصور اللي عايز تعرضها.',
+    how: 'اضغطها تجرّب 4x6 ← 3x4 ← 2x3، والشيت بيتغيّر فورًا.',
+    err: ['تقسيمة بأعمدة كتير على فيلم صغير — الصور تطلع صغيرة.'],
+    ex: 'القيمة اللي على الفريم: Layouts = 4x6.',
+    conf: 'B', src: [S5]
+  },
+  'sy-flm-size': {
+    en: 'Film Size', ar: 'مقاس الفيلم', screen: 'Filming',
+    fn: 'مقاس الفيلم المختار للطبع.',
+    when: 'قبل التعريض، حسب مقاس الفيلم المحمّل في الكاميرا.',
+    how: 'اضغطها تبدّل بين Inch14x17 وInch11x14 وInch8x10.',
+    err: ['مقاس مش مطابق للفيلم المحمّل — الطبع يطلع مقصوص.'],
+    ex: 'القيمة اللي على الفريم: Inch14x17.',
+    conf: 'B', src: [S5]
+  },
+  'sy-flm-camera': {
+    en: 'Camera', ar: 'الكاميرا', screen: 'Filming',
+    fn: 'نوع الكاميرا/الطابعة المستخدمة في التعريض.',
+    when: 'مرة واحدة عند بداية الشيفت أو لو الكاميرا اتغيّرت.',
+    how: 'الفريم بيقول KODAK. المحاكي بيعرض الاسم زي ما هو؛ قايمة الاختيارات غير مقروءة.',
+    err: ['كاميرا offline والتعريض بيقف في الطابور.'],
+    ex: 'Camera = KODAK · Status = Ready.',
+    conf: 'B', src: [S5]
+  },
+  'sy-flm-copies': {
+    en: 'Copies', ar: 'عدد النسخ', screen: 'Filming',
+    fn: 'عدد نسخ الشيت اللي هتتعرض.',
+    when: 'لما تحتاج نسخة للحالة ونسخة للطبيب.',
+    how: 'زرار − و+ بيغيّروا الرقم، وبيظهر في رسالة التعريض.',
+    err: ['نسخ زيادة بلا داعي — استهلاك فيلم ووقت.'],
+    ex: 'الفريم بيعرض 1 Copies.',
+    conf: 'B', src: [S5]
+  },
+  'sy-flm-expose': {
+    en: 'Expose (☀ 1 / ☀ 2)', ar: 'زرار التعريض', screen: 'Filming',
+    fn: 'بيعرّض الشيت على الكاميرا. الفريم فيه زرارين بأيقونة شمس (1 و2) وزرارين مستندات.',
+    when: 'بعد ما تراجع الشيت وتظبط النسخ والمقاس.',
+    how: 'اضغط ☀1 يبدأ التعريض، وشريط التقدّم بيظهر، وبعدها بيقول عدد الأفلام اللي اتعرضت.',
+    err: ['تعريض قبل مراجعة الشيت.', 'التعريض قبل ما الكاميرا تبقى Ready.'],
+    ex: 'الاسم والرموز من الفريم؛ الشكل التفصيلي للأيقونة تقديري (C).',
+    conf: 'B', src: [S5]
+  },
+  'sy-flm-every': {
+    en: 'Expose every document', ar: 'تعريض كل مستند', screen: 'Filming',
+    fn: 'خيار بيخلّي كل مستند/شيت يتعرّض أوتوماتيك.',
+    when: 'في الشغل المتكرر اللي فيه شيتات كتير.',
+    how: 'اضغط الخيار يتفعّل (علامة ✓) أو يتقفل.',
+    err: ['تفعيله وانت مش متابع — أفلام بتتعرض من غير مراجعة.'],
+    ex: 'النص على الفريم: Expose every [] document.',
+    conf: 'B', src: [S5]
+  },
+  'sy-flm-auto': {
+    en: 'auto layout', ar: 'التوزيع التلقائي', screen: 'Filming',
+    fn: 'زرار auto في لوحة الفيلمينج بيعيد توزيع الصور على الشيت.',
+    when: 'لما الصور كتير وانت عايز ترتيب سريع.',
+    how: 'الاسم والموضع من الفريم؛ الوظيفة التفصيلية غير مقروءة، فالمحاكي بيقول كده بدل ما يخترع.',
+    err: [],
+    ex: 'موجود جنب زرار التقسيمة وعلامة الاستفهام.',
+    conf: 'C', src: [S5]
+  },
+  'sy-flm-help': {
+    en: 'Filming help (?)', ar: 'مساعدة الفيلمينج', screen: 'Filming',
+    fn: 'علامة استفهام في لوحة الفيلمينج.',
+    when: 'غير معروف.',
+    how: 'المحاكي بيسجّل وجودها وموقعها، ومحتواها غير مقروء.',
+    err: [],
+    ex: 'موجودة على يمين زرار auto.',
+    conf: 'C', src: [S5]
+  },
+  'sy-flm-layout-tab': {
+    en: 'Layout / Images / Camera tabs', ar: 'تابات لوحة الفيلمينج', screen: 'Filming',
+    fn: 'تلات تابات في اللوحة اليمين: Layout فيه إعدادات الشيت، Images فيه الصور، Camera فيه الكاميرا.',
+    when: 'قبل التعريض للترتيب، وأثناء المراجعة للصور.',
+    how: 'اضغط التاب يتغيّر محتوى اللوحة. Images بيعرض عدد الصور المختارة.',
+    err: [],
+    ex: 'التابات التلاتة بأسمائها على الفريم (B)؛ محتوى Images وCamera التفصيلي مش مقروء.',
+    conf: 'B', src: [S5]
+  },
+  'sy-flm-status': {
+    en: 'Filming status bar', ar: 'شريط حالة الفيلمينج', screen: 'Filming',
+    fn: 'بيقول المريض والتقسيمة وعدد الصور المختارة والساعة.',
+    when: 'نظرة سريعة قبل التعريض.',
+    how: 'بيتحدّث مع أي تغيير في الشيت أو التعريض.',
+    err: [],
+    ex: 'الفريم: 1 of 2 · 24 Image(s) · الساعة 09:31:47.',
+    conf: 'B', src: [S5]
   }
 };
 
@@ -422,7 +541,8 @@ export const SY = {
   step: 'tb', tab: 'routine', rt: 'examination',
   ecg: false, prog: 0, running: false, done: {}, msg: 'Table feed is zero', rjob: 2,
   synth: true,
-  vw: { layout: '2x2', tool: null, w: 300, l: 40, marks: [], tab: 'tools', ptab: 'patient' }
+  vw: { layout: '2x2', tool: null, w: 300, l: 40, marks: [], tab: 'tools', ptab: 'patient' },
+  flm: { layout: '4x6', size: 'Inch14x17', copies: 1, tab: 'layout', every: false, exposed: 0, sel: [0,1,2,3,4,5,6,7,8,9,10,11] }
 };
 
 const PT = { name: 'TRAINING-004', dob: '04.12.1999', sex: 'M', hosp: 'TRAINING HOSPITAL', exam: 'Coronary CTA' };
@@ -492,6 +612,7 @@ function reconPanel() {
 
 export function renderSyngo() {
   if (SY.rt === 'viewing') return viewingHTML();
+  if (SY.rt === 'filming') return filmingHTML();
   const st = SY_STEPS.find(s => s.id === SY.step);
   return `<div class="console syngo">
   <div class="sy-menu">${['Patient', 'Applications', 'Edit', 'Insert', 'View', 'Setup', 'Image', 'Options', 'System', 'Help'].map(x => `<span data-el="sy-menu">${x}</span>`).join('')}</div>
@@ -605,13 +726,16 @@ export function syAction(act, rerender) {
   if (act.startsWith('sy-tab-')) { SY.tab = act.replace('sy-tab-', ''); return true; }
   if (act.startsWith('sy-rt-')) {
     const id = act.replace('sy-rt-', '');
-    if (id === 'examination' || id === 'viewing') { SY.rt = id; return true; }
-    const msg = id === 'filming'
-      ? 'تاب Filming: الفريم اتلقى ومسجّل في ملف المراجع، والشاشة نفسها لسه مش مبنية'
-      : `تاب ${SY_RTABS.find(t => t.id === id).en}: الاسم مؤكد، الشاشة نفسها لسه مش مبنية (محتاج فريم)`;
+    if (id === 'examination' || id === 'viewing' || id === 'filming') {
+      SY.rt = id;
+      if (id === 'filming') SY.msg = 'Filming ready · Camera KODAK';
+      return true;
+    }
+    const msg = `تاب ${SY_RTABS.find(t => t.id === id).en}: الاسم مؤكد، الشاشة نفسها لسه مش مبنية (محتاج فريم)`;
     SY.rt = id; say(msg); return true;
   }
   if (act.startsWith('sy-vw-')) return vwAction(act.slice(6));
+  if (act.startsWith('sy-flm-')) return flmAction(act.slice(7));
   if (act === 'sy-ecg') {
     SY.ecg = !SY.ecg;
     SY.msg = SY.ecg ? 'ECG Check — reading acquired · HR Min 44 Max 58' : 'ECG Check off';
@@ -851,5 +975,130 @@ function viewingHTML() {
     ${vwSide()}
     <div class="sy-rtabs">${SY_RTABS.map(t => `<button class="sy-rt${SY.rt === t.id ? ' on' : ''}" data-act="sy-rt-${t.id}" data-el="sy-tabs-right">${t.en}</button>`).join('')}</div>
   </div>
+</div>`;
+}
+
+// ===================== Filming — من فريم 04:30 في فيديو الفيلمينج =====================
+// الفريم: youtube.com/watch?v=Rkbq2IohfE4 — 04:30. الأسماء والأماكن من الفريم (B).
+const FLM_MENU = ['Patient', 'Applications', 'Edit', 'Film', 'Image', 'Options', 'System', 'Help'];
+const FLM_LAYOUTS = { '4x6': [4, 6], '3x4': [3, 4], '2x3': [2, 3] };
+const FLM_SIZES = ['Inch14x17', 'Inch11x14', 'Inch8x10'];
+
+function flmAction(v) {
+  if (v.startsWith('tab-')) { SY.flm.tab = v.slice(4); return true; }
+  if (v === 'layout') {
+    const k = Object.keys(FLM_LAYOUTS), i = k.indexOf(SY.flm.layout);
+    SY.flm.layout = k[(i + 1) % k.length];
+    say(`Layouts: ${SY.flm.layout}`);
+    return true;
+  }
+  if (v === 'size') {
+    const i = FLM_SIZES.indexOf(SY.flm.size);
+    SY.flm.size = FLM_SIZES[(i + 1) % FLM_SIZES.length];
+    say(`Film Size: ${SY.flm.size}`);
+    return true;
+  }
+  if (v === 'copies+') { SY.flm.copies = Math.min(9, SY.flm.copies + 1); return true; }
+  if (v === 'copies-') { SY.flm.copies = Math.max(1, SY.flm.copies - 1); return true; }
+  if (v === 'every') { SY.flm.every = !SY.flm.every; say(SY.flm.every ? 'Expose every document: مفتوح' : 'Expose every document: مقفول'); return true; }
+  if (v === 'auto') { say('auto layout: بيوزّع الصور على الشيت أوتوماتيك — المحاكي بيسجّل الاسم والوظيفة، والتفاصيل غير مقروءة من الفريم'); return true; }
+  if (v === 'help') { say('علامة الاستفهام: مساعدة الفيلمينج — المحتوى غير مقروء من الفريم'); return true; }
+  if (v === 'expose') {
+    if (SY.running) { say('فيه تعريض شغال — استنى'); return true; }
+    if (!SY.flm.sel.length) { say('مفيش صور مختارة على الشيت — اختار خلية الأول'); return true; }
+    clearInterval(timer); SY.running = true; SY.prog = 0; SY.msg = 'Exposing film…';
+    timer = setInterval(() => {
+      SY.prog = Math.min(100, SY.prog + 14);
+      if (SY.prog >= 100) {
+        clearInterval(timer); timer = null; SY.running = false;
+        SY.flm.exposed += 1;
+        SY.msg = `Film exposed · ${SY.flm.exposed} · Copies ${SY.flm.copies} · ${SY.flm.size}`;
+      }
+      if (RER) RER();
+    }, 80);
+    return true;
+  }
+  if (v.startsWith('cell-')) {
+    const i = +v.slice(5);
+    SY.flm.sel = SY.flm.sel.includes(i) ? SY.flm.sel.filter(x => x !== i) : [...SY.flm.sel, i].sort((a, b) => a - b);
+    return true;
+  }
+  return false;
+}
+
+function flmCell(i) {
+  const on = SY.flm.sel.includes(i);
+  return `<div class="sy-fcell${on ? ' on' : ''}" data-act="sy-flm-cell-${i}" data-el="sy-flm-cell" title="image ${i + 1}">
+    <svg viewBox="0 0 60 44" preserveAspectRatio="xMidYMid meet">
+      <ellipse cx="30" cy="22" rx="19" ry="15" fill="${on ? '#8d94a2' : '#3a4049'}" opacity=".55"/>
+      <ellipse cx="23" cy="19" rx="6" ry="7" fill="${on ? '#1e222a' : '#22262c'}"/>
+      <ellipse cx="37" cy="19" rx="6" ry="7" fill="${on ? '#1e222a' : '#22262c'}"/>
+      <ellipse cx="30" cy="25" rx="4.5" ry="5" fill="${on ? '#b9bec8' : '#5d636d'}"/>
+    </svg>
+    <span>${i + 1}</span>
+  </div>`;
+}
+
+function filmingHTML() {
+  const [rows, cols] = FLM_LAYOUTS[SY.flm.layout];
+  const n = rows * cols;
+  const cells = Array.from({ length: n }, (_, i) => flmCell(i)).join('');
+  const t1 = [['layout', 'Layout'], ['images', 'Images'], ['camera', 'Camera']];
+  const body = SY.flm.tab === 'layout'
+    ? `<div class="sy-frow"><span class="sy-fk">Camera</span><button class="sy-fsel" data-act="sy-flm-camera" data-el="sy-flm-camera">KODAK ▾</button></div>
+       <div class="sy-frow"><span class="sy-fk">Status</span><span class="sy-fv" data-el="sy-flm-status">Ready</span></div>
+       <div class="sy-frow"><span class="sy-fk">Film Size</span><button class="sy-fsel" data-act="sy-flm-size" data-el="sy-flm-size">${SY.flm.size} ▾</button></div>
+       <div class="sy-frow"><span class="sy-fk">Layouts</span><button class="sy-fsel" data-act="sy-flm-layout" data-el="sy-flm-layout">${SY.flm.layout} ▾</button></div>
+       <div class="sy-fexpose">
+         <button class="sy-fsun" data-act="sy-flm-expose" data-el="sy-flm-expose"><b>☀</b>1</button>
+         <button class="sy-fsun off" data-act="sy-flm-expose" data-el="sy-flm-expose"><b>☀</b>2</button>
+         <button class="sy-fdoc" data-act="sy-flm-expose" data-el="sy-flm-expose">▣</button>
+         <button class="sy-fdoc" data-act="sy-flm-expose" data-el="sy-flm-expose">▤</button>
+       </div>`
+    : SY.flm.tab === 'images'
+      ? `<div class="sy-frow"><span class="sy-fk">Images</span><span class="sy-fv">24</span></div>
+         <div class="sy-frow"><span class="sy-fk">Selected</span><span class="sy-fv">${SY.flm.sel.length}</span></div>
+         <div class="sy-frow"><span class="sy-fk">Sheet</span><span class="sy-fv">1 of 2</span></div>
+         <div class="sy-fnote">عدد الصور المختارة بيتغيّر لما تضغط على خلية في الشيت.</div>`
+      : `<div class="sy-frow"><span class="sy-fk">Camera</span><span class="sy-fv">KODAK</span></div>
+         <div class="sy-frow"><span class="sy-fk">Status</span><span class="sy-fv">${SY.running ? 'Exposing' : 'Ready'}</span></div>
+         <div class="sy-frow"><span class="sy-fk">Films</span><span class="sy-fv">${SY.flm.exposed}</span></div>
+         <div class="sy-fnote">تاب Camera: الاسم مقروء، وتفاصيل إعداداته مش مقروءة من الفريم.</div>`;
+  return `<div class="console syngo sy-flmconsole">
+  <div class="sy-menu">${FLM_MENU.map(x => `<span data-el="sy-flm-menu">${x}</span>`).join('')}</div>
+  <div class="sy-disc" data-el="sy-disclaimer"><b>تنبيه دقة:</b> أسماء العناصر والأماكن والأرقام من فريمات فيديو موثّقة (B) · الألوان والأيقونات تقديرية (C) · الصور رمزية</div>
+  <div class="sy-wrap sy-wrap-vw">
+    <div class="sy-vwmain">
+      <div class="sy-fsheet" data-el="sy-flm-sheet">
+        <div class="sy-fhead"><span>Last Sheet</span><span>${n} Image(s)</span><span>1 of 2</span></div>
+        <div class="sy-fgrid" style="grid-template-columns:repeat(${cols},1fr);grid-template-rows:repeat(${rows},1fr)">${cells}</div>
+      </div>
+      <div class="sy-vwfoot" data-el="sy-flm-status">
+        <span>${PT.name}</span><span>Filming</span><span>${SY.flm.layout}</span>
+        <span class="sp"></span>
+        <span>${SY.flm.sel.filter(c => c < n).length} selected</span><span>09:31:47</span>
+      </div>
+    </div>
+    <div class="sy-vwside sy-flmside">
+      <div class="sy-vwpat"><span class="sy-fold"></span><span>${PT.name}</span></div>
+      <div class="sy-fcopies" data-el="sy-flm-copies">
+        <button data-act="sy-flm-copies-" data-el="sy-flm-copies">−</button>
+        <span><b>${SY.flm.copies}</b> Copies</span>
+        <button data-act="sy-flm-copies+" data-el="sy-flm-copies">+</button>
+      </div>
+      <div class="sy-ficons">
+        <button data-act="sy-flm-layout" data-el="sy-flm-layout" title="auto layout">▤</button>
+        <button data-act="sy-flm-auto" data-el="sy-flm-auto" title="auto">auto</button>
+        <button data-act="sy-flm-help" data-el="sy-flm-help" title="help">?</button>
+      </div>
+      <button class="sy-fcheck${SY.flm.every ? ' on' : ''}" data-act="sy-flm-every" data-el="sy-flm-every">
+        <i>${SY.flm.every ? '✓' : ''}</i><span>Expose every document</span></button>
+      <div class="sy-vwtabs">${t1.map(([id, en]) => `<button class="sy-vwt${SY.flm.tab === id ? ' on' : ''}" data-act="sy-flm-tab-${id}" data-el="sy-flm-${id}">${en}</button>`).join('')}</div>
+      <div class="sy-vwpbody">${body}</div>
+    </div>
+    <div class="sy-rtabs">${SY_RTABS.map(t => `<button class="sy-rt${SY.rt === t.id ? ' on' : ''}" data-act="sy-rt-${t.id}" data-el="sy-tabs-right">${t.en}</button>`).join('')}</div>
+  </div>
+  <div class="sy-status sy-fstatus" data-el="sy-flm-status">${SY.msg}</div>
+  ${SY.running ? `<div class="sy-prog"><div style="width:${SY.prog}%"></div><span>Exposing · ${SY.prog}%</span></div>` : ''}
 </div>`;
 }
