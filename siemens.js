@@ -512,6 +512,7 @@ export function renderSyngo() {
         <div class="sy-rail">${['▣', '◫', '⌗', '⊞', '◍', '⌸'].map((i, n) => `<button class="sy-rb" data-el="sy-viewports" title="tool ${n + 1}">${i}</button>`).join('')}</div>
         <div class="sy-steps" data-el="sy-steps">
           <div class="sy-shead">1_CoronaryCTARoutine (Adult)</div>
+          <div class="sy-legend" data-el="sy-inj"><b>الأرقام = مراحل الحقن</b> · استنتاج من الفريم (B) · مش «خلصت»</div>
           ${SY_STEPS.map(s => `<div class="sy-srow${SY.step === s.id ? ' on' : ''}${SY.done[s.id] ? ' done' : ''}" data-act="sy-step-${s.id}" data-el="sy-step-row">
             <span class="sy-caret">▸</span>
             ${s.inj ? `<span class="sy-inj" data-el="sy-inj">${s.inj}</span>` : '<span class="sy-inj empty"></span>'}
@@ -763,7 +764,6 @@ function vwImage(i) {
       <path d="M60 20v-8M60 84v8" stroke="#cfd4de" stroke-width="1.6" opacity=".8"/>
       <circle cx="60" cy="52" r="44" fill="none" stroke="#cfd4de" stroke-width=".8" opacity=".35"/>
     </g>
-    <text x="3" y="97" fill="#4a5261" font-size="4">synthetic · رمزية</text>
   </svg>`;
 }
 
@@ -835,7 +835,7 @@ function viewingHTML() {
   const cols = { '1x1': 1, '2x2': 2, '2x3': 2, '3x3': 3 }[SY.vw.layout] || 2;
   const rows = { '1x1': 1, '2x2': 2, '2x3': 3, '3x3': 3 }[SY.vw.layout] || 2;
   const cells = Array.from({ length: cols * rows }, (_, i) => vwCell(i)).join('');
-  return `<div class="console syngo">
+  return `<div class="console syngo sy-vwconsole">
   <div class="sy-menu">${VW_MENU.map(x => `<span data-el="sy-vw-menu">${x}</span>`).join('')}</div>
   <div class="sy-disc" data-el="sy-disclaimer"><b>تنبيه دقة:</b> أسماء العناصر والأماكن والأرقام من فريمات فيديو موثّقة (B) · الألوان والأيقونات تقديرية (C) · الصور رمزية · القياسات محسوبة على مقياس الشاشة مش قياس سريري</div>
   <div class="sy-wrap sy-wrap-vw">
@@ -846,7 +846,7 @@ function viewingHTML() {
         <span class="sp"></span>
         <span>W ${SY.vw.w} / L ${SY.vw.l}</span><span>09:31:47</span>
       </div>
-      <div class="sy-vwnote" dir="rtl">الشكل والترتيب من فريم الفيديو (B) · الأيقونات مرسومة تقديرية (C) · W/L وSL من فريم دراسة البطن — قيم القلب غير مقروءة</div>
+      <div class="sy-vwnote" dir="rtl">W/L وSL من فريم دراسة البطن · قيم القلب غير مقروءة</div>
     </div>
     ${vwSide()}
     <div class="sy-rtabs">${SY_RTABS.map(t => `<button class="sy-rt${SY.rt === t.id ? ' on' : ''}" data-act="sy-rt-${t.id}" data-el="sy-tabs-right">${t.en}</button>`).join('')}</div>
