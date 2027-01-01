@@ -457,3 +457,34 @@ body.cxfull .console{flex:1;min-height:100%}
 .ix-row>.cx-panel:first-child{flex:0 0 108px}
 .ix-row>.cx-panel:last-child{flex:0 0 140px}
 @media (orientation:landscape){ .cx-body>.ix-row{flex-direction:row!important;align-items:flex-start!important;flex:0 0 auto!important} }
+/* ===== شاشة القلب على Aquilion ONE (من فيديو حسين) ===== */
+.cc{display:flex;flex-direction:column;gap:4px;min-height:0}
+.cc-seq{display:flex;gap:12px;font-size:9px;color:#8fa0ad}
+.cc-seq .on{color:#23c7b8}
+.cc-sub{margin:0}
+.cc-cols{display:flex!important;flex-direction:row!important;gap:6px;align-items:flex-start;width:100%}
+.cc-col{display:flex;flex-direction:column;gap:3px;min-width:0}
+.cc-c1{flex:0 0 116px}
+.cc-c2{flex:1 1 auto}
+.cc-c3{flex:0 0 150px}
+.cc-h{font-size:8.5px;color:#9fb0c9;letter-spacing:.3px;text-transform:none;margin-bottom:2px}
+.cc-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.cc-cell{display:flex;flex-direction:column;gap:1px;background:#0a0e12;border:1px solid #2f3a44;border-radius:3px;padding:2px 4px;min-width:0}
+.cc-cell .k{font-size:7.5px;color:#7f8f9c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc-cell .v{font-size:9.5px;color:#dbe6ee;font-family:ui-monospace,monospace}
+.cc-cell .v.hi{color:#23c7b8}
+.cc-btn{display:flex;align-items:center;justify-content:center;background:linear-gradient(#2a3742,#1b242c);border:1px solid #3d4d59;border-radius:3px;color:#d6e2ea;font-size:8.5px;padding:4px 6px;cursor:pointer;text-align:center}
+.cc-btn.wide{width:100%}
+.cc-btn.hi{background:#178f86;border-color:#23c7b8;color:#eafffb}
+.cc-radios{display:flex;gap:2px;margin:2px 0}
+.cc-r{flex:1;text-align:center;font-size:8.5px;padding:3px 2px;background:#1b242c;border:1px solid #3d4d59;color:#9fb0c9;border-radius:3px;cursor:pointer}
+.cc-r.on{background:#178f86;border-color:#23c7b8;color:#eafffb;font-weight:700}
+.cc-avail{font-size:8px;color:#8fa0ad;font-family:ui-monospace,monospace;margin:2px 0}
+.cc-note{font-size:8px;color:#8fa0ad;margin-top:3px}
+.cc-actions{display:flex;flex-wrap:wrap;gap:4px;border-top:1px solid #2f3a44;padding-top:4px;margin-top:2px}
+.cc-done{font-size:8.5px;color:#3ce08a}
+.cc-src{font-size:7.5px;color:#7f8f9c;border-top:1px dotted #2f3a44;padding-top:3px}
+.cc-ecgrow{display:flex!important;flex-direction:row!important;gap:6px;align-items:flex-start}
+.cc-wave{flex:1 1 auto;min-width:0}
+.cc-ecgside{flex:0 0 168px;display:flex;flex-direction:column;gap:3px}
+.console.classic{min-height:calc(100dvh - 175px)}

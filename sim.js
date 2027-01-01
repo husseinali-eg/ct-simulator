@@ -92,29 +92,13 @@ function ixCardiac() {
       <div class="chipstrip">${tabs.map(t => `<span class="chip${t === 'Recon. Details' ? ' on' : ''}">${t}</span>`).join('')}</div>
     </div>
 
-    <div class="ix-row">
-      <div class="cx-panel" data-el="ix-cardiac-tabs">
-        ${['Cardiac CTA Standard', 'Gating ON', 'Transfer OFF'].map(b => `<span class="cx-btn" style="flex-direction:row;padding:4px 5px;margin-bottom:3px;font-size:8px" ${N(b + ' — الزرار موجود على الشاشة، ومحتواه التفصيلي غير مقروء من الفريم')}>${b}</span>`).join('')}
+    <div class="cx-panel" data-el="ix-cardiac-tabs">
+      <div class="cx-h">شاشة القلب — مكانها الصح</div>
+      <div dir="rtl" style="font-size:10px;line-height:1.6;color:#cfd8de">
+        شاشة <b>Recon. Details · Cardiac Phase · CARDIO CTA</b> وأزرارها مش على INSTINX — دي شاشة كونسول <b>Aquilion ONE</b> زي ما هي في فيديو حسين. المحاكي حاططها في واجهة Aquilion نفسها عشان الجيلين ما يختلطوش.
       </div>
-      <div class="cx-panel" data-el="ix-cardiac-recon">
-        <div class="cx-h">Recon. Details · Volume1</div>
-        <div class="cx-field"><label>Slice Thickness</label><span class="val">0.5</span></div>
-        <div class="cx-field"><label>Slice Interval</label><span class="val">0.25</span></div>
-        <div class="cx-field"><label>Beat</label><span class="val">1(Half)</span></div>
-        <div class="cx-field"><label>F/H</label><span class="val">HALF</span></div>
-        <div class="cx-field"><label>Xact+</label><span class="val hi">ON</span></div>
-        <div class="cx-field"><label>D-FOV</label><span class="val">220.0 (M)</span></div>
-        <div class="cx-field"><label>Center X / Y</label><span class="val">302 233</span></div>
-        <div class="cx-field"><label>Application Type</label><span class="val">CARDIO CTA</span></div>
-        <div class="cx-field"><label>Series Description</label><span class="val">▾</span></div>
-        <div class="cx-field"><label># of volume(s)</label><span class="val">1</span></div>
-      </div>
-      <div class="cx-panel" data-el="ix-phasexact">
-        <div class="cx-h">Cardiac Phase</div>
-        ${['CTA', 'CFA', 'PhaseXact'].map(p => `<label style="display:block;font-size:9.5px;margin:2px 0"><input type="radio" name="phase" ${phase === p ? 'checked' : ''} data-act="phase-${p}"> ${p}</label>`).join('')}
-        <div style="font-size:8.5px;color:#8fa0ad" dir="ltr">(67 - 80)</div>
-        <span class="cx-btn" style="flex-direction:row;padding:4px 8px;margin-top:3px;font-size:8.5px" data-act="best-phase" data-el="ix-phasexact">Best Phase</span>
-        <div dir="rtl" style="font-size:8px;color:#8fa0ad;margin-top:5px">${st.bestPhase ? 'اتعملت خريطة الحركة واتحدد أفضل طور.' : 'لسه ما اتعملتش خريطة حركة.'}</div>
+      <div style="display:flex;gap:6px;margin-top:6px">
+        <span class="cx-btn" style="flex-direction:row;padding:4px 10px" onclick="location.hash='#/sim/classic/explore'">افتح واجهة Aquilion ›</span>
       </div>
     </div>
 
@@ -463,7 +447,7 @@ const CL_PROTOCOLS = {
 
 export function renderClassic() {
   const st = S.cl;
-  const tabs = ['Protocol', 'Scan Details', 'Recon Details', 'Dose', 'Contrast'];
+  const tabs = ['Protocol', 'Scan Details', 'Recon Details', 'Cardiac', 'Dose', 'Contrast'];
   return `<div class="console classic" data-console="classic">
     <div class="cx-top">
       <span style="color:#c9d34a;font-weight:700">Aquilion</span>
@@ -489,7 +473,7 @@ export function renderClassic() {
         ${classicPatientPanel()}
         <div class="cx-panel" style="flex:1">
           <div class="cx-tabs">
-            ${tabs.map(t => `<span class="t ${st.tab === t.toLowerCase().replace(/ /g, '-') ? 'on' : ''}" data-act="tab-${t.toLowerCase().replace(/ /g, '-')}" data-el="${t === 'Dose' ? 'cl-dose' : (t === 'Scan Details' ? 'cl-scan-details' : (t === 'Recon Details' ? 'cl-recon-details' : (t === 'Contrast' ? 'cl-dose' : 'cl-scan-sequence')))}">${t}</span>`).join('')}
+            ${tabs.map(t => `<span class="t ${st.tab === t.toLowerCase().replace(/ /g, '-') ? 'on' : ''}" data-act="tab-${t.toLowerCase().replace(/ /g, '-')}" data-el="${t === 'Dose' ? 'cl-dose' : (t === 'Scan Details' ? 'cl-scan-details' : (t === 'Recon Details' ? 'cl-recon-details' : (t === 'Contrast' ? 'cl-dose' : (t === 'Cardiac' ? 'cl-cardiac' : 'cl-scan-sequence'))))}">${t}</span>`).join('')}
           </div>
           ${classicTabBody()}
         </div>
@@ -508,6 +492,77 @@ export function renderClassic() {
       <span class="bx" data-el="cl-quit-exam" data-act="cl-quit"><span>⎋</span>Quit Exam</span>
       <span class="bx" data-el="cl-next-patient"><span>👤</span>Next Patient</span>
     </div>
+  </div>`;
+}
+
+function ccCell(k, v, hi) {
+  return `<div class="cc-cell"><span class="k">${k}</span><span class="v${hi ? ' hi' : ''}">${v}</span></div>`;
+}
+
+function classicCardiac() {
+  const st = S.cl;
+  const sub = ['Protocol', 'Scan Details', 'Recon. Details', 'Continuous', 'Volume1', 'Multi View1', 'Volume2', 'Multi View2', 'Volume3', 'Multi View3'];
+  const N = m => `data-act="ix-note" data-note="${m}"`;
+  const phase = st.phase || 'CTA';
+  const acts = ['ECG', 'Cardio ImageXact', 'RGR', 'Playback', 'ROI', 'Recon', 'Reset Raw Data', 'Close'];
+  return `<div class="cx-panel cc" data-el="cl-cardiac">
+    <div class="cc-seq"><span class="on">◉ Scan Sequence</span><span>○ Time Sequence</span></div>
+    <div class="chipstrip cc-sub">${sub.map(t => `<span class="chip${t === 'Recon. Details' ? ' on' : ''}">${t}</span>`).join('')}</div>
+    <div class="cc-cols">
+      <div class="cc-col cc-c1">
+        ${['Cardiac CTA Standard', 'Gating ON', 'Transfer OFF'].map(b => `<span class="cc-btn" ${N(b + ' — الزرار على الشاشة (B)، ومحتواه التفصيلي غير مقروء من الفريم')}>${b}</span>`).join('')}
+      </div>
+      <div class="cc-col cc-c2">
+        <div class="cc-h">Recon. Details · Volume1</div>
+        <div class="cc-grid">
+          ${ccCell('Slice Thickness', '0.5')}${ccCell('Slice Interval', '0.25')}
+          ${ccCell('Beat', '1(Half)')}${ccCell('F/H', 'HALF')}
+          ${ccCell('Xact+', 'ON', true)}${ccCell('D-FOV', '220.0 (M)')}
+          ${ccCell('Center X / Y', '302 233')}${ccCell('Application Type', 'CARDIO CTA')}
+          ${ccCell('Series Description', '▾')}${ccCell('# of volume(s)', '1')}
+        </div>
+      </div>
+      <div class="cc-col cc-c3">
+        <div class="cc-h">Cardiac Phase</div>
+        <div class="cc-radios">${['CTA', 'CFA', 'PhaseXact'].map(p => `<span class="cc-r${phase === p ? ' on' : ''}" data-act="cl-phase-${p}" data-el="cl-cardiac">${p}</span>`).join('')}</div>
+        <div class="cc-avail" dir="ltr">Available Phase ( 67 - 80 )</div>
+        <span class="cc-btn wide" data-act="cl-best-phase" data-el="cl-cardiac">Best Phase</span>
+        <div class="cc-note" dir="rtl">${st.bestPhase ? 'اتحدد أفضل طور من خريطة الحركة.' : 'لسه ما اتعملتش خريطة حركة.'}</div>
+      </div>
+    </div>
+    <div class="cc-actions">
+      ${acts.map(a => a === 'ECG'
+        ? `<span class="cc-btn" data-act="cl-ecg-open" data-el="cl-ecg">ECG</span>`
+        : a === 'Recon'
+          ? `<span class="cc-btn${st.cardiacRecon ? ' hi' : ''}" data-act="cl-cardiac-recon" data-el="cl-cardiac">Recon</span>`
+          : `<span class="cc-btn" ${N(a + ' — الزرار على الشاشة (B)، ومحتواه التفصيلي غير مقروء من الفريم')}>${a}</span>`).join('')}
+    </div>
+    ${st.cardiacRecon ? '<div class="cc-done">Reconstruction queued — 1 volume</div>' : ''}
+    <div class="cc-src" dir="rtl">القيم والأسماء من فيديو حسين «إعادة بناء القلب — ECG وImageXact» على كونسول <b>Aquilion ONE</b> (دقيقة 04:10). القيم للتدريب فقط.</div>
+  </div>`;
+}
+
+function classicEcg() {
+  const st = S.cl;
+  const N = m => `data-act="ix-note" data-note="${m}"`;
+  return `<div class="cx-panel cc" data-el="cl-ecg">
+    <div class="cc-h">ECG editing — R wave · Rec · Reject</div>
+    <div class="cc-ecgrow">
+      <div class="cc-wave">${ecgSVG(st.ecgExcluded || [])}</div>
+      <div class="cc-ecgside">
+        <div class="cc-cell"><span class="k">R R Range</span><span class="v">0 – 2000 ms</span></div>
+        <div class="cc-cell"><span class="k">Beat</span><span class="v">1(Half) ▾</span></div>
+        <div class="cc-radios">${['CTA', 'CFA', 'PhaseXact'].map(p => `<span class="cc-r${(st.phase || 'CTA') === p ? ' on' : ''}" data-act="cl-phase-${p}" data-el="cl-ecg">${p}</span>`).join('')}</div>
+        <div class="cc-cell"><span class="k">Available Phase</span><span class="v" dir="ltr">( 67 - 80 )</span></div>
+      </div>
+    </div>
+    <div class="cc-actions">
+      <span class="cc-btn" ${N('CSV — الزرار على الشاشة (B)، وتفاصيل التصدير غير مقروءة')}>CSV</span>
+      <span class="cc-btn" ${N('Save — الزرار على الشاشة (B)، وتفاصيل الحفظ غير مقروءة')}>Save</span>
+      <span class="cc-btn" data-act="cl-ecg-reset" data-el="cl-ecg">Reset</span>
+      <span class="cc-btn" data-act="cl-ecg-close" data-el="cl-ecg">Close</span>
+    </div>
+    <div class="cc-src" dir="rtl">الشاشة من فيديو حسين (دقيقة 02:10): R wave / Rec / Reject، رسم HR(bpm) مقابل الزمن، وR R Range 0–2000 ms.</div>
   </div>`;
 }
 
@@ -531,6 +586,7 @@ function classicPatientPanel() {
 
 function classicTabBody() {
   const st = S.cl;
+  if (st.tab === 'cardiac') return st.ecgOpen ? classicEcg() : classicCardiac();
   if (st.planning) {
     return `<div class="cx-panel" style="background:#0f141a" data-el="cl-scanplan">
       <div class="cx-h">ScanPlan — set scan range</div>

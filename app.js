@@ -224,6 +224,12 @@ function quizScreen(fid) {
 /* ------------------------------ actions ------------------------------ */
 function dispatch(act, el) {
   const ix = S.ix, cl = S.cl;
+  if (act.startsWith('cl-phase-')) { cl.phase = act.slice(9); render(); return; }
+  if (act === 'cl-best-phase') { cl.bestPhase = true; toast('Best Phase — اتعملت خريطة الحركة واتحدد الطور'); render(); return; }
+  if (act === 'cl-cardiac-recon') { if (!cl.bestPhase && cl.phase === 'PhaseXact') { toast('PhaseXact محتاج Best Phase الأول'); return; } cl.cardiacRecon = true; toast('Recon — إعادة بناء volume واحد في الطابور'); render(); return; }
+  if (act === 'cl-ecg-open') { cl.ecgOpen = true; render(); return; }
+  if (act === 'cl-ecg-close') { cl.ecgOpen = false; render(); return; }
+  if (act === 'cl-ecg-reset') { cl.ecgExcluded = []; toast('Reset — رجعت كل النبضات'); render(); return; }
   if (act === 'ix-note') { toast(el && el.dataset ? (el.dataset.note || 'غير مقروء من الفريم') : 'غير مقروء من الفريم'); return; }
   if (act.startsWith('sy-')) { if (syAction(act, render)) render(); return; }
   if (act.startsWith('ix-select-')) { ix.selected = +act.split('-')[2]; render(); return; }
