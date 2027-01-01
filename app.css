@@ -297,3 +297,78 @@ body.cxfull .console{flex:1;min-height:100%}
   .chain .acq{padding:4px;font-size:8px;min-width:82px}
   .chain .acq b{font-size:8.5px;margin-bottom:2px}
 }
+
+/* ================= سيمنز — syngo acquisition workplace (الألوان تقديرية C) ================= */
+.syngo{--sy-bg:#0b0f1a;--sy-line:#2a3244;--sy-panel:#b9bcc4;--sy-panel2:#cdd0d7;--sy-ink:#14171e;--sy-dim:#7d8aa2;--sy-acc:#3b5bd0;
+  background:var(--sy-bg);color:#d7dbe6;font:11px/1.22 "Segoe UI",Tahoma,Arial,sans-serif;min-width:880px;padding:0;border:1px solid #1b2233;
+  min-height:100%;display:flex;flex-direction:column}
+.syngo *{box-sizing:border-box}
+.sy-menu{display:flex;gap:13px;padding:2px 7px;background:#101623;border-bottom:1px solid var(--sy-line);font-size:10px;color:#93a1b8}
+.sy-menu span{cursor:pointer}
+.sy-menu span:hover{color:#fff}
+.sy-disc{background:#1b2436;border-bottom:1px solid #2d3b57;color:#c7d3ea;font-size:9.5px;padding:2px 7px;line-height:1.35}
+.sy-disc b{color:#ffd479}
+.sy-wrap{display:grid;grid-template-columns:1fr 24px;flex:1;min-height:0}
+.sy-main{padding:3px;display:flex;flex-direction:column;min-height:0}
+.sy-vps{display:grid;grid-template-columns:1fr 1fr;gap:3px;flex:0 0 210px;min-height:0;overflow:hidden}
+.sy-vp{position:relative;background:#05070c;border:1px solid #2b3448;overflow:hidden}
+.sy-vp svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sy-vph{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;gap:4px;font-size:7.5px;padding:1px 3px;color:#b3bed2;background:rgba(8,12,20,.78);z-index:2}
+.sy-low{display:grid;grid-template-columns:26px 196px 1fr;gap:3px;margin-top:3px}
+.sy-rail{display:flex;flex-direction:column;gap:2px;padding:2px 0;background:#0e1420;border:1px solid var(--sy-line);align-items:center}
+.sy-rb{width:20px;height:20px;border-radius:3px;background:#1b2434;color:#9fb0c9;font-size:10px;border:1px solid #2b3448}
+.sy-steps{background:var(--sy-panel);border:1px solid #8b90a0;color:var(--sy-ink)}
+.sy-shead{background:#6b7fae;color:#fff;font-size:9.5px;padding:2px 5px;text-align:center;border-bottom:1px solid #8b90a0}
+.sy-srow{display:flex;align-items:center;gap:3px;padding:3px 4px;border-bottom:1px solid #a7abb8;cursor:pointer;position:relative;font-size:10px}
+.sy-srow:hover{background:#d6d9e0}
+.sy-srow.on{background:#eef0f5;font-weight:700;box-shadow:inset 0 0 0 1px #6b7fae}
+.sy-srow.on::before{content:"";position:absolute;left:-9px;top:50%;transform:translateY(-50%);border:5px solid transparent;border-left-color:#0b0f1a;border-right:0}
+.sy-caret{color:#5d6474;font-size:8px}
+.sy-inj{min-width:11px;height:11px;border-radius:50%;background:#2f6f3a;color:#fff;font-size:7px;display:grid;place-items:center;font-weight:700}
+.sy-inj.empty{background:transparent}
+.sy-sname{flex:1}
+.sy-thumb{width:14px;height:11px;background:linear-gradient(135deg,#3a4254,#6b7fae);border:1px solid #4a5162}
+.sy-right{display:flex;flex-direction:column;gap:2px}
+.sy-params{background:var(--sy-panel);border:1px solid #8b90a0;color:var(--sy-ink);flex:1;display:flex;flex-direction:column}
+.sy-phead{display:flex;align-items:center;gap:4px;background:#a9aeb9;border-bottom:1px solid #8b90a0;padding:2px 5px;font-size:10px;font-weight:600}
+.sy-i{width:11px;height:11px;border-radius:50%;background:#3b5bd0;color:#fff;font-size:7px;display:grid;place-items:center;font-style:normal}
+.sy-pbody{padding:2px 4px;flex:1}
+.sy-prow{display:flex;align-items:center;gap:4px;height:15px;font-size:9.5px}
+.sy-pk{width:78px;text-align:right;color:#2a2f3a}
+.sy-pv{width:58px;background:#fff;border:1px solid #8b90a0;height:13px;display:flex;align-items:center;justify-content:space-between;padding:0 2px;font-size:9px}
+.sy-pv.unk{color:#9a2f2f;justify-content:center;font-weight:700}
+.sy-spin{font-size:5px;line-height:5px;color:#5d6474;text-align:center;font-style:normal}
+.sy-pe{font-size:9px;color:#3a3f4c}
+.sy-dose{display:flex;gap:6px;align-items:center;padding:2px 5px;background:#c6c9d0;border-top:1px solid #8b90a0;font-size:9px;flex-wrap:wrap}
+.sy-dose b{font-family:ui-monospace,monospace;color:#1d3fa8}
+.sy-range{display:flex;align-items:center;gap:4px;padding:2px 5px;background:#b0b4bd;border-top:1px solid #8b90a0;font-size:8.5px;flex-wrap:wrap}
+.sy-rlab{font-weight:600}
+.sy-rk{color:#3a3f4c}
+.sy-rv{background:#fff;border:1px solid #8b90a0;padding:0 3px;min-width:34px;text-align:right;font-family:ui-monospace,monospace}
+.sy-dir{margin-left:auto;background:#fff;border:1px solid #8b90a0;padding:0 3px}
+.sy-unread .sy-pbody{display:flex;flex-direction:column;gap:5px;padding:6px}
+.sy-unk{color:#8a1f1f;font-weight:700;font-size:10px;direction:rtl;text-align:right}
+.sy-unk2{color:#33384a;font-size:9px;line-height:1.4;direction:rtl;text-align:right}
+.sy-tabs{display:flex;background:#8f939d;border:1px solid #6f747f}
+.sy-tab{flex:1;padding:3px 2px;font-size:9px;background:#b9bcc4;border-right:1px solid #6f747f;color:#22262f}
+.sy-tab:last-child{border-right:0}
+.sy-tab.on{background:#eef0f5;font-weight:700;color:#111}
+.sy-tab i{color:#8a1f1f;font-style:normal;margin-left:1px}
+.sy-foot{display:flex;align-items:center;gap:8px;margin-top:3px;padding:2px 3px}
+.sy-btns{display:flex;gap:5px}
+.sy-btn{width:52px;height:26px;border-radius:50%;background:linear-gradient(#e6e8ec,#a9aeb8);border:1px solid #6f747f;color:#2a2f3a;font-size:8.5px;line-height:1.05}
+.sy-btn.red{background:linear-gradient(#ff9aa5,#e8556a);color:#3a0a12;font-weight:700}
+.sy-btn.on{box-shadow:0 0 0 2px #3b5bd0 inset}
+.sy-startwrap{display:flex;align-items:center;gap:6px}
+.sy-start{background:#f2e04a;border:1px solid #9a8c14;color:#2a2500;font-weight:800;font-size:9.5px;padding:4px 8px;border-radius:3px}
+.sy-feed{background:#f2e04a;color:#2a2500;font-size:8.5px;padding:2px 5px;border-radius:2px}
+.sy-status{flex:1;font-size:9px;color:#9fb0c9;background:#0e1420;border:1px solid var(--sy-line);padding:3px 5px;min-height:22px;display:flex;align-items:center}
+.sy-ecgwrap{background:#0a0f19;border:1px solid #4a2b36;margin-top:3px;padding:2px 4px}
+.sy-ecgwrap svg{width:100%;height:44px;display:block}
+.sy-ecgnum{font-size:8.5px;color:#e0607a;font-family:ui-monospace,monospace}
+.sy-prog{position:relative;height:14px;background:#0e1420;border:1px solid #2b3448;margin-top:3px}
+.sy-prog div{height:100%;background:#3b5bd0;transition:width .07s linear}
+.sy-prog span{position:absolute;inset:0;display:grid;place-items:center;font-size:8px;color:#fff}
+.sy-rtabs{display:flex;flex-direction:column;background:#16203a;border-left:1px solid var(--sy-line)}
+.sy-rt{flex:1;writing-mode:vertical-rl;background:#1b2a4a;color:#9fb0c9;font-size:9px;border-bottom:1px solid #2b3448;padding:4px 0}
+.sy-rt.on{background:#26385f;color:#fff;box-shadow:inset 0 0 0 1px #5b7ac0}

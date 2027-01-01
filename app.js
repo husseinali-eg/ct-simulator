@@ -3,6 +3,10 @@ import { VENDORS, FAMILIES, ELEMENTS, MISSIONS, REFERENCES, QUIZ, CONF } from '.
 import { S, loadProgress, saveProgress, toast, openCard, openSheet, closeSheet, esc, startMission, guidedCheck, guidedWrong, currentMission, missionStep } from './state.js';
 import { renderINSTINX, renderClassic, bindConsole, clearLongPress } from './sim.js';
 import { ECG_CASES, IX_CASES, gradeECG, gradeIX } from './train.js';
+import { renderSyngo, syAction, SY_CARDS } from './siemens.js';
+
+// بطاقات سيمنز تدخل نفس قاموس البطاقات، فبتتفتح بنفس المسار (ضغط مطوّل / وضع المعلومات)
+Object.assign(ELEMENTS, SY_CARDS);
 
 const app = document.getElementById('app');
 
@@ -134,14 +138,14 @@ function modelScreen(vid, fid, mid) {
 function simScreen(fid, mode, version) {
   S.fam = fid;
   if (mode === 'explore') S.mode = 'explore';
-  const consoleHTML = fid === 'instinx' ? renderINSTINX() : renderClassic();
+  const consoleHTML = fid === 'syngo' ? renderSyngo() : (fid === 'instinx' ? renderINSTINX() : renderClassic());
   const m = currentMission();
   const st = missionStep();
   return `
   <div class="topbar">
     <button class="iconbtn" onclick="location.hash='#/f/canon/${fid}'">→</button>
-    <div><h1 style="font-size:14px">${fid === 'instinx' ? 'INSTINX' : 'Aquilion Console'}</h1>
-      <div class="sub">${esc(version || (fid === 'instinx' ? 'V1.5' : 'V8.9x'))}${fid === 'instinx' ? '' : ' <span class="unv">(غير مؤكد)</span>'} · ${S.mode === 'guided' ? 'Guided Training' : 'Explore Mode'}</div></div>
+    <div><h1 style="font-size:14px">${fid === 'syngo' ? 'syngo acquisition workplace' : (fid === 'instinx' ? 'INSTINX' : 'Aquilion Console')}</h1>
+      <div class="sub">${esc(version || (fid === 'instinx' ? 'V1.5' : (fid === 'syngo' ? 'syngo' : 'V8.9x')))}${fid === 'instinx' ? '' : ' <span class="unv">(غير مؤكد)</span>'} · ${S.mode === 'guided' ? 'Guided Training' : 'Explore Mode'}</div></div>
     <div class="spacer"></div>
     <button class="iconbtn" title="معلومات" onclick="toggleInfo()">ℹ</button>
     <button class="iconbtn" title="الأماكن" onclick="toggleSpots()">◎</button>
@@ -220,6 +224,7 @@ function quizScreen(fid) {
 /* ------------------------------ actions ------------------------------ */
 function dispatch(act, el) {
   const ix = S.ix, cl = S.cl;
+  if (act.startsWith('sy-')) { if (syAction(act, render)) render(); return; }
   if (act.startsWith('ix-select-')) { ix.selected = +act.split('-')[2]; render(); return; }
   if (act === 'ix-new-patient') { ix.orderOpen = true; guidedCheck('action', act); render(); return; }
   if (act === 'ix-cancel-order') { ix.orderOpen = false; render(); return; }

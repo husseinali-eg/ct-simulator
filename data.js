@@ -15,8 +15,8 @@ export const VENDORS = [
   },
   {
     id: 'siemens', en: 'Siemens Healthineers', ar: 'سيمنز هيلثينيرز',
-    color: '#00a0a0', tint: 'rgba(0,160,160,.14)', status: 'planned',
-    note: 'قيد البناء بعد كانون. لم تُبنَ أي شاشة بعد.'
+    color: '#00a0a0', tint: 'rgba(0,160,160,.14)', status: 'ready',
+    note: 'شاشة واحدة مبنية: Examination على syngo acquisition workplace (الجيل القديم) — أسماء وأرقام من فريمات موثّقة، ألوان تقديرية.'
   },
   {
     id: 'ge', en: 'GE HealthCare', ar: 'جي إي هيلثكير',
@@ -541,6 +541,27 @@ export const ELEMENTS = {
     src: [{ t: 'فيديو Drive: سرير المريض' }]
   }
 };
+
+// ---------------------------------------------------------------- عائلات سيمنز
+FAMILIES.siemens = [
+  {
+    id: 'syngo',
+    name: 'syngo acquisition workplace',
+    sw: 'الجيل القديم (إصدار الجهاز غير مؤكد)',
+    blurb: 'شاشة Examination: قايمة خطوات البروتوكول، لوحة البارامترات، تابات Routine/Scan/Recon/Auto Tasking/Trigger، وتابات Examination/Viewing/Filming/3D/Coaching. مبنية من فريمات فيديو موثّقة — الأسماء والأرقام B، الألوان والأيقونات C.',
+    caveat: 'الشاشة دي مبنية من فريمات فيديو طرف تالت (ملف المراجع §8). الألوان والأيقونات تقديرية (C)، وإصدار السوفتوير على أجهزة مصر غير مؤكد (C). مش نسخة من سوفتوير سيمنز ومفيش فيها أي أصل أصلي.',
+    versions: ['syngo'],
+    models: [
+      { id: 'force', name: 'SOMATOM Force', versions: ['syngo'] },
+      { id: 'drive', name: 'SOMATOM Drive', versions: ['syngo'] }
+    ],
+    src: [
+      { t: 'فيديو: CT Coronary Angio Full Work Process (SIEMENS) in syngo acquisition workplace', u: 'https://www.youtube.com/watch?v=fKCj5XCx7GE' },
+      { t: 'فيديو: SOMATOM go. platform — Application Software Explained', u: 'https://www.youtube.com/watch?v=YjfmnOJ3ITs' },
+      { t: 'PDF: Navigating The New Siemens CT Software (CTUG)', u: 'https://ctug.org.uk/meet23-10-19/Navigating%20The%20New%20Siemens%20CT%20Software.pdf' }
+    ]
+  }
+];
 
 // ---------------------------------------------------------------- المهام التدريبية
 // كل خطوة: id، prompt، expect (نوع الحدث والقيمة)، wrong (شرح لو نفّذ حاجة تانية)
