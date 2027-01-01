@@ -230,7 +230,12 @@ function dispatch(act, el) {
   if (act === 'cl-ecg-open') { cl.ecgOpen = true; render(); return; }
   if (act === 'cl-ecg-close') { cl.ecgOpen = false; render(); return; }
   if (act === 'cl-ecg-reset') { cl.ecgExcluded = []; toast('Reset — رجعت كل النبضات'); render(); return; }
-  if (act === 'ix-ecg-done' || act === 'ix-ecg-cancel') { ix.step = 'review'; render(); return; }
+  if (act === 'ix-ecg-done') { ix.step = 'recon'; render(); return; }
+  if (act === 'ix-ecg-cancel') { ix.step = 'review'; render(); return; }
+  if (act === 'ix-recon-ecg') { ix.step = 'cardiac'; render(); return; }
+  if (act === 'ix-recon-go') { ix.reconQueued = true; toast('Reconstruction — الصف المفعّل (0.5 / 0.25 / H-F) اتحوّل لطابور إعادة البناء (الفريم 2:35).'); render(); return; }
+  if (act === 'ix-recon-acq') { toast('Acquisition List — التاب ظاهر في الفريم 2:35، بس محتواه مش معروض في الفيديو → غير مقروء.'); return; }
+  if (act === 'ix-recon-add') { toast('زرار + لإضافة بريسيت — الفريم 2:35، والقايمة مش معروضة → غير مقروء.'); return; }
   if (act === 'ix-ecg-ref') { toast('Reference Recon — الشاشة بتعمل شريحة على كل طور متاح (الفريم 1:45).'); return; }
   if (act === 'ix-note') { toast(el && el.dataset ? (el.dataset.note || 'غير مقروء من الفريم') : 'غير مقروء من الفريم'); return; }
   if (act.startsWith('sy-')) { if (syAction(act, render)) render(); return; }

@@ -112,7 +112,7 @@ function ixCardiac() {
   }
   return `<div class="cx-body ixecgbody">
     <div class="ixecg-row1">
-      ${ixTopoAP()}${ixTopoLAT()}${ixAxial()}
+      ${ixTopoAP('ix')}${ixTopoLAT('ix')}${ixAxial('ix')}
     </div>
     <div class="ixecg-row2">
       <div class="cx-panel ixecg-proto" data-el="ix-protocol-list">
@@ -164,6 +164,96 @@ function ixCardiac() {
       </span>
     </div>
     <div class="ixchainnote">الشاشة من فيديو «شرح ImageXact» — الفريم 1:45 (نفس الحقول في 1:20). أي خانة مش مقروءة مكتوب عليها كده.</div>
+  </div>`;
+}
+
+
+function ixRecon() {
+  // تاب Reconstruction على INSTINX — من فيديو «شرح ImageXact» الفريم 2:35 (نفس الجدول في 3:00)
+  const N = m => `data-act="ix-note" data-note="${m}"`;
+  const beat = 'M0 46 L22 46 L27 42 L30 50 L35 10 L40 56 L45 44 L54 46 L76 46 L81 42 L84 50 L89 10 L94 56 L99 44 L108 46';
+  const rows = [
+    { ic: 'img',  th: '5.000', iv: '5.000', dir: 'H-F', imgs: '0', ren: 'Average ▾', off: 1 },
+    { ic: 'man',  th: '5.000', iv: '5.000', dir: 'A-P ▾', imgs: '0', ren: '↻', off: 1 },
+    { ic: 'man',  th: '5.000', iv: '5.000', dir: 'R-L ▾', imgs: '0', ren: '↻', off: 1 },
+    { ic: 'cube', th: '0.5 ▾', iv: '0.25 ▾', dir: 'H-F', imgs: '1', ren: '↻', off: 0 }
+  ];
+  const ic = k => k === 'img'
+    ? `<svg viewBox="0 0 14 14" style="width:11px;height:11px"><ellipse cx="7" cy="7" rx="6" ry="4.4" fill="none" stroke="#9fb0bc" stroke-width="1.1"/><ellipse cx="7" cy="7" rx="2.2" ry="2.2" fill="#9fb0bc"/></svg>`
+    : k === 'man'
+    ? `<svg viewBox="0 0 14 14" style="width:11px;height:11px"><circle cx="7" cy="3.4" r="2.4" fill="#9fb0bc"/><path d="M2.4 13 q0 -5 4.6 -5 q4.6 0 4.6 5z" fill="#9fb0bc"/></svg>`
+    : `<svg viewBox="0 0 14 14" style="width:11px;height:11px"><path d="M7 1.4 L12.4 4.2 L12.4 9.8 L7 12.6 L1.6 9.8 L1.6 4.2z" fill="none" stroke="#cfe6ff" stroke-width="1.1"/></svg>`;
+  return `<div class="cx-body ixrecbody">
+    <div class="ixrec-row1">
+      ${ixTopoAP('rec')}${ixTopoLAT('rec')}${ixAxial('rec')}
+    </div>
+    <div class="ixrec-row2">
+      <div class="cx-panel ixrec-card">
+        <div class="cx-h">Cardiac Prospective CTA</div>
+        <div class="ixrec-cardbody">
+          <div class="ixrec-shape">
+            <div class="ixrec-shape-h">Cardiac</div>
+            <div class="ixrec-shape-m"><span class="ecg">〰</span><span class="vol">ECG Volume</span></div>
+            <div class="ixrec-shape-t">1.379 s</div>
+          </div>
+          <div class="ixrec-graph">
+            <div class="ixrec-ghead"><span>Prosp. CTA</span><span class="hb">♥ 60 bpm</span></div>
+            <svg viewBox="0 0 240 84" style="width:100%;height:104px;background:#08100f;border:1px solid #22303a;border-radius:3px">
+              <text x="3" y="9" fill="#7b8b98" font-size="6">mA</text>
+              <rect x="150" y="6" width="22" height="64" fill="rgba(240,210,74,.30)" stroke="#f0d24a" stroke-width="1"/>
+              <line x1="150" y1="6" x2="150" y2="70" stroke="#f0d24a" stroke-width=".7" stroke-dasharray="2 2"/>
+              <line x1="172" y1="6" x2="172" y2="70" stroke="#f0d24a" stroke-width=".7" stroke-dasharray="2 2"/>
+              <line x1="6" y1="70" x2="234" y2="70" stroke="#1c2831"/>
+              <path d="${beat}" fill="none" stroke="#c8d34a" stroke-width="1.4"/>
+              <text x="146" y="80" fill="#cfdae2" font-size="6.5" text-anchor="end">70</text>
+              <text x="176" y="80" fill="#cfdae2" font-size="6.5">80</text>
+              <text x="234" y="80" fill="#7b8b98" font-size="6" text-anchor="end">%</text>
+            </svg>
+            <div class="ixrec-gfoot"><span>Beat <b>1(Half)</b></span><span>120.00 <i>ms</i></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="cx-panel ixrec-params">
+        <div class="ixrec-tabs">
+          <span class="on" data-act="ix-recon-ecg" data-el="ix-recon">ECG</span>
+          <span data-act="ix-recon-acq" data-el="ix-recon">Acquisition List</span>
+        </div>
+        <div class="ixrec-grid">
+          <div class="ixrec-mid">
+            <div class="ixrec-preset on"><span class="ttl">Cardiac</span><span class="sub">AICE L2</span><span class="ic">⌁ ◉ ♟ ◇</span></div>
+            <div class="ixrec-add" ${N('زرار + لإضافة بريسيت — الفريم 2:35، والقايمة مش معروضة')}>+</div>
+            <div class="ixrec-f"><label>App. Type</label><b ${N('App. Type — الفريم 2:35، والخيارات التانية مش مقروءة')}>Cardiac CTA ▾</b></div>
+            <div class="ixrec-f"><label>Kernel</label><b ${N('Kernel — الفريم 2:35، والخيارات التانية مش مقروءة')}>Cardiac ▾</b></div>
+            <div class="ixrec-f"><label>Noise Reduction</label><b ${N('Noise Reduction — الفريم 2:35، والخيارات التانية مش مقروءة')}>AICE</b></div>
+            <div class="ixrec-f"><label>Level</label><span class="ixrec-lvl"><span class="trk"><i></i></span><span class="num">1 2 3 4 5</span><span class="max">Max</span></span></div>
+            <div class="ixrec-det" ${N('Details — مطوية في الفريم 2:35، ومحتواها مش معروض')}>▾ Details</div>
+            <div class="ixrec-f"><label>Mode</label><b ${N('Mode — الفريم 2:35، والخيارات التانية مش مقروءة')}>HALF</b></div>
+            <div class="ixrec-f"><label>SEMAR</label><b ${N('SEMAR — الفريم 2:35، والخيارات التانية مش مقروءة')}>OFF</b></div>
+            <div class="ixrec-f"><label>Gating</label><b ${N('Gating — الفريم 2:35، والخيارات التانية مش مقروءة')}>1 Beat</b></div>
+          </div>
+          <div class="ixrec-table">
+            <div class="ixrec-tr hd">
+              <span class="c-ic"></span><span class="c">Thickness<i>(mm)</i></span><span class="c">Interval<i>(mm)</i></span><span class="c">Direction</span><span class="c">Images</span><span class="c">Rendering</span><span class="c wide">Series Description</span>
+            </div>
+            ${rows.map(r => `<div class="ixrec-tr${r.off ? ' off' : ''}">
+              <span class="c-ic">${ic(r.ic)}</span>
+              <span class="c"><b>${r.th}</b></span>
+              <span class="c"><b>${r.iv}</b></span>
+              <span class="c">${r.dir}</span>
+              <span class="c">${r.imgs}</span>
+              <span class="c">${r.ren}</span>
+              <span class="c wide">${r.off ? '' : ''}</span>
+            </div>`).join('')}
+          </div>
+        </div>
+        <div class="ixrec-bar">
+          <span class="f"><i>Cardiac Phase</i><b ${N('Cardiac Phase — الفريم 2:35، والخيارات التانية مش مقروءة')}>CTA ▾</b></span>
+          <span class="f"><i>Target</i><b ${N('Target — الفريم 2:35، والخيارات التانية مش مقروءة')}>680 ms ▾</b></span>
+          <span class="cx-btn" style="flex-direction:row;padding:3px 12px;background:#1f6fa8;border-color:#3f9ad6;color:#eaf6ff" data-act="ix-recon-go" data-el="ix-recon">Reconstruction</span>
+        </div>
+      </div>
+    </div>
+    <div class="ixchainnote">تاب Reconstruction من فيديو «شرح ImageXact» — الفريم 2:35 (نفس الجدول في 3:00). الصفوف التلاتة الأولانية رمادية في الفريم، والمفعّل هو الرابع 0.5 / 0.25 / H-F. أي خانة مش مقروءة مكتوب عليها كده.</div>
   </div>`;
 }
 
@@ -278,7 +368,7 @@ function ixTrain() {
 export function renderINSTINX() {
   const st = S.ix;
   const steps = ['Back', 'Registration', 'Protocol', 'Scan', 'Review', 'Finish', 'Next'];
-  const cur = { registration: 1, protocol: 2, scan: 3, review: 4, cardiac: 4, ecgtrain: 4, finish: 5 }[st.step] ?? 1;
+  const cur = { registration: 1, protocol: 2, scan: 3, review: 4, cardiac: 4, recon: 4, ecgtrain: 4, finish: 5 }[st.step] ?? 1;
   return `<div class="console instinx" data-console="instinx">
     <div class="cx-top">
       <span class="cx-btn" style="padding:3px 6px" data-el="ix-workflow" data-act="ix-home">⌂</span>
@@ -291,6 +381,7 @@ export function renderINSTINX() {
     ${st.step === 'scan' ? ixScan() : ''}
     ${st.step === 'review' ? ixReview() : ''}
     ${st.step === 'cardiac' ? ixCardiac() : ''}
+    ${st.step === 'recon' ? ixRecon() : ''}
     ${st.step === 'ecgtrain' ? ixTrain() : ''}
     ${st.step === 'finish' ? ixFinish() : ''}
     <div class="cx-steps">
@@ -407,8 +498,14 @@ function ixImgPanel(h, body, foot) {
   </div>`;
 }
 
-function ixTopoAP() {
-  return ixImgPanel('Cardiac Test · ID: 123456 · 2026.01.14 15:14',
+const IX_PANEL = {
+  scan: { date: '2024.08.14 15:14:27.560', ax: '3D Land · Se/Fr غير مقروء · CMSE Aquilion ONE', axf: 'Thick 1.000mm · Pos -243.0mm · W/L 400/40' },
+  ix:   { date: '2024.08.14 15:08:06.074', ax: '3D Land · Se 5 · Fr 30320 · CMSE Aquilion ONE', axf: 'Thick 0.500mm · Pos -228.375mm · W/L 600/60' },
+  rec:  { date: '2024.08.14 15:11:04.481', ax: '3D Land · Se 22 · Fr 011304 · CMSE Aquilion ONE', axf: 'Thick 0.500mm · Pos -228.75mm · W/L 600/60' }
+};
+
+function ixTopoAP(v = 'scan') {
+  return ixImgPanel('Cardiac Test · ID: 123456 · ' + IX_PANEL[v].date,
     `<svg viewBox="0 0 120 150" style="width:100%;height:100%">
       <rect x="34" y="6" width="52" height="138" rx="20" fill="#0d1216" stroke="#22303a"/>
       <ellipse cx="60" cy="34" rx="20" ry="24" fill="#1b2830"/>
@@ -422,8 +519,8 @@ function ixTopoAP() {
     </svg>`, 'W/L 180/120');
 }
 
-function ixTopoLAT() {
-  return ixImgPanel('Cardiac Test · ID: 123456 · 2026.01.14 15:14',
+function ixTopoLAT(v = 'scan') {
+  return ixImgPanel('Cardiac Test · ID: 123456 · ' + IX_PANEL[v].date,
     `<svg viewBox="0 0 120 150" style="width:100%;height:100%">
       <rect x="30" y="6" width="60" height="138" rx="24" fill="#0d1216" stroke="#22303a"/>
       <path d="M46 40 q14 -14 28 0 l4 60 q-18 8 -36 0z" fill="#1b2830"/>
@@ -436,8 +533,8 @@ function ixTopoLAT() {
     </svg>`, 'W/L 320/150');
 }
 
-function ixAxial() {
-  return ixImgPanel('3D Land · Se 1 · Fr 10244 · CMSE Aquilion ONE',
+function ixAxial(v = 'scan') {
+  return ixImgPanel(IX_PANEL[v].ax,
     `<svg viewBox="0 0 130 130" style="width:100%;height:100%">
       <ellipse cx="65" cy="64" rx="52" ry="44" fill="#c9d4da"/>
       <ellipse cx="65" cy="64" rx="48" ry="40" fill="#7e8d97"/>
@@ -449,7 +546,7 @@ function ixAxial() {
       <text x="80" y="66" fill="#23c7b8" font-size="5" text-anchor="middle">180 HU</text>
       <path d="M18 20 l0 20 M14 26 l4 -6 4 6" stroke="#f0d24a" stroke-width="1.2" fill="none"/>
       <text x="6" y="16" fill="#8fa0ad" font-size="5">2D</text>
-    </svg>`, 'Thick 4.000mm · Pos -243.0mm · W/L 400/40');
+    </svg>`, IX_PANEL[v].axf);
 }
 
 function ixEcgWin() {
@@ -492,7 +589,7 @@ function ixScan() {
   return `<div class="cx-body" style="padding:6px;gap:6px;align-items:stretch;flex-direction:column">
     <div class="ixscan-top">
       <div class="ixscan-imgs">
-        ${ixTopoAP()}${ixTopoLAT()}${ixAxial()}
+        ${ixTopoAP('scan')}${ixTopoLAT('scan')}${ixAxial('scan')}
         ${cardiac ? ixEcgWin() : (acq && acq.sure ? ixSurePanel() : '')}
       </div>
       <div class="ixscan-side">
