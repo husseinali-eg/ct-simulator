@@ -377,6 +377,15 @@ window.addEventListener('hashchange', () => {
 });
 
 loadProgress();
+if (!S.progress.disclaimerAck) {
+  openSheet(`
+    <h3>محاكي تدريبي مستقل</h3>
+    <div class="field"><div class="k">عربي</div><div class="v">التطبيق ده محاكي تدريبي مستقل لواجهات أجهزة الـCT، ومش متصل بأي جهاز حقيقي. ممنوع استخدامه للتحكم في جهاز CT أو لاتخاذ أي قرار فحص لمريض. المحتوى مبني من مراجع تعليمية، وأي جزء غير مؤكد مكتوب إنه غير مؤكد.</div></div>
+    <div class="field"><div class="k">English</div><div class="v" style="direction:ltr;text-align:left">This is an independent training simulator of CT console interfaces. It is not connected to any real scanner and must not be used to control a CT system or to make any patient scanning decision. Content is built from educational references; anything unverified is labelled as unverified.</div></div>
+    <button class="btn" id="ackBtn">فهمت · I understand</button>
+  `);
+  document.getElementById('ackBtn').onclick = () => { S.progress.disclaimerAck = true; saveProgress(); closeSheet(); };
+}
 S.route = parseHash();
 if (S.route[0] === 'sim' && S.route[2] === 'guided' && !S.mission) {
   S.route = ['f', 'canon', S.route[1]];

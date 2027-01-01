@@ -526,7 +526,28 @@ export const MISSIONS = {
         { id: 's4', prompt: 'اضغط Confirm.', sev: 'hard', expect: { type: 'action', value: 'ix-confirm' },
           wrong: 'بعد مراجعة الجرعة، Confirm هو اللي بيفعّل مفتاح البدء.' }
       ]
-    }
+    },
+    {
+      id: 'ix-m4', title: 'مسار القلب: Cardiac CT من التسجيل للفحص', goal: 'رحلة كاملة على بروتوكول قلبي: تسجيل، بروتوكول، تخطيط، جرعة، تأكيد. خطوة ECG Editing وImageXact لسه مش مبنية وهتتقال صريح في آخر المسار.',
+      steps: [
+        { id: 's1', sev: 'hard', prompt: 'سجّل المريض: اضغط New Patient واكتب البيانات.', expect: { type: 'action', value: 'ix-new-patient' },
+          wrong: 'مسار القلب بيبدأ من تسجيل المريض، مش من البروتوكول.' },
+        { id: 's2', sev: 'hard', prompt: 'اضغط Save بعد البيانات الإجبارية.', expect: { type: 'action', value: 'ix-save-order' },
+          wrong: 'من غير حفظ، المريض مش هيظهر في الجدول ومش هتقدر تحمّله.' },
+        { id: 's3', sev: 'hard', prompt: 'اختار المريض واضغط Load.', expect: { type: 'action', value: 'ix-load' },
+          wrong: 'لازم تحمّل الدراسة قبل اختيار البروتوكول.' },
+        { id: 's4', sev: 'hard', prompt: 'اختار بروتوكول Cardiac Prospective CTA.', expect: { type: 'action', value: 'ix-proto-cardiac-pro-cta' },
+          wrong: 'الفحص القلبي التخطيطي (prospective) هو اللي بيقلل الجرعة في القلب. اختار Cardiac Prospective CTA.' },
+        { id: 's5', sev: 'hard', prompt: 'اتأكد من اتجاه المريض (FF / Supine) قبل التخطيط.', expect: { type: 'orientation', value: 'FF-SU' },
+          wrong: 'اتجاه غلط في فحص القلب معناه إعادة تخطيط وجرعة زيادة.' },
+        { id: 's6', sev: 'hard', prompt: 'انتقل لخطوة Scan.', expect: { type: 'step', value: 'scan' },
+          wrong: 'التخطيط والجرعة في خطوة Scan.' },
+        { id: 's7', sev: 'soft', prompt: 'راجع الجرعة في الشريط السفلي.', expect: { type: 'action', value: 'read-dose' },
+          wrong: 'قبل التأكيد لازم تشوف CTDIvol وDLP.' },
+        { id: 's8', sev: 'hard', prompt: 'اضغط Confirm.', expect: { type: 'action', value: 'ix-confirm' },
+          wrong: 'التأكيد هو آخر خطوة قبل مفتاح البدء.' }
+      ]
+    },
   ],
   classic: [
     {
