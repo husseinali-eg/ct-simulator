@@ -144,10 +144,10 @@ function ixProtocol() {
           <span class="pi">${p.ic}</span><span>${p.n}</span></div>`).join('')}
       </div>
     </div>
-    <div style="width:92px;flex:0 0 auto">
-      <div class="cx-field"><label>FF</label><span class="val hi" data-act="ix-ff" data-el="ix-orientation">${st.ff === 'FF' ? 'Feet First' : 'Head First'}</span></div>
-      <div class="cx-field"><label>SU</label><span class="val hi" data-act="ix-pos" data-el="ix-orientation">${st.pos === 'SU' ? 'Supine' : 'Prone'}</span></div>
-      <div style="margin-top:6px;text-align:center;font-size:26px">🛏️</div>
+    <div style="flex:1 0 100%;display:flex;gap:10px;align-items:center;justify-content:flex-end;padding-top:2px">
+      <div class="cx-field" style="margin:0;min-width:132px"><label>FF</label><span class="val hi" data-act="ix-ff" data-el="ix-orientation">${st.ff === 'FF' ? 'Feet First' : 'Head First'}</span></div>
+      <div class="cx-field" style="margin:0;min-width:112px"><label>SU</label><span class="val hi" data-act="ix-pos" data-el="ix-orientation">${st.pos === 'SU' ? 'Supine' : 'Prone'}</span></div>
+      <div style="font-size:20px">🛏️</div>
     </div>
   </div>
   <div style="padding:0 8px 8px">
