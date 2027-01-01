@@ -264,3 +264,17 @@ body.cxfull .console{flex:1;min-height:100%}
 
 .cx-rail .cx-btn{font-size:7.6px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:clip;text-align:center;padding:6px 1px;letter-spacing:-.1px}
 .cx-rail .cx-btn .ic{font-size:15px}
+
+.chipstrip{display:flex;flex-wrap:wrap;gap:3px;margin:2px 0 4px}
+.chipstrip .chip{font-size:7.4px;line-height:1.35;color:#cfe6e2;background:#12262a;border:1px solid #1e3d3a;border-radius:6px;padding:1px 5px;white-space:nowrap;direction:ltr}
+.chipstrip .chip b{color:#23c7b8;font-weight:700}
+
+@media (orientation:landscape){
+  .hud{max-height:none;flex-direction:row;align-items:center;gap:10px;padding:6px 12px}
+  .hud .mh,.hud .dots{display:none}
+  .hud .task{flex:1;font-size:11.5px;line-height:1.35}
+  .hud .acts{flex:0 0 auto;margin:0}
+  .hud .acts .btn{flex:0 0 auto;padding:5px 10px;font-size:10.5px}
+  .hudspace{height:64px}
+  .cxview{height:calc(100dvh - 128px)!important}
+}
