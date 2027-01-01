@@ -487,4 +487,17 @@ body.cxfull .console{flex:1;min-height:100%}
 .cc-ecgrow{display:flex!important;flex-direction:row!important;gap:6px;align-items:flex-start}
 .cc-wave{flex:1 1 auto;min-width:0}
 .cc-ecgside{flex:0 0 168px;display:flex;flex-direction:column;gap:3px}
-.console.classic{min-height:calc(100dvh - 175px)}
+.console.classic{min-height:calc(100dvh - 175px);display:flex!important;flex-direction:column!important}
+.console.classic>.cx-body{flex:1 1 auto;align-items:stretch}
+.cc-wave{display:flex;gap:6px;flex:1;min-width:0}
+.cc-wavelabels{display:flex;flex-direction:column;justify-content:space-around;gap:4px}
+.cc-wavelabels .l{font-size:8px;padding:2px 5px;border-radius:3px;white-space:nowrap;text-align:center}
+.cc-wavelabels .rw{background:#3a1414;color:#ff9a9a;border:1px solid #6a2a2a}
+.cc-wavelabels .rec{background:#3a3210;color:#ffe08a;border:1px solid #6a5a20}
+.cc-wavelabels .rej{background:#102a3a;color:#8ad4ff;border:1px solid #20506a}
+.cc-wavecol{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.cc-allr{display:flex;align-items:center;gap:5px;justify-content:flex-end}
+.cc-allr .k{font-size:9px;color:#9fb0bc}
+.cc-allr .box{width:46px;height:14px;background:#0a0e12;border:1px solid #2f3a44;border-radius:3px}
+.cc-btn.sm{padding:2px 8px;font-size:8px}
+.cc-sel{background:#0a0e12;border:1px solid #2f3a44;border-radius:3px;padding:2px 6px;font-size:9px;color:#dfe8ee;cursor:pointer}

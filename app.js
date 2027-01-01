@@ -145,7 +145,7 @@ function simScreen(fid, mode, version) {
   <div class="topbar">
     <button class="iconbtn" onclick="location.hash='#/f/canon/${fid}'">→</button>
     <div><h1 style="font-size:14px">${fid === 'syngo' ? 'syngo acquisition workplace' : (fid === 'instinx' ? 'INSTINX' : 'Aquilion Console')}</h1>
-      <div class="sub">${esc(version || (fid === 'instinx' ? 'V1.5' : (fid === 'syngo' ? 'syngo' : 'V8.9x')))}${fid === 'instinx' ? '' : ' <span class="unv">(غير مؤكد)</span>'} · ${S.mode === 'guided' ? 'Guided Training' : 'Explore Mode'}</div></div>
+      <div class="sub">${esc(version || (fid === 'instinx' ? 'V1.5' : (fid === 'syngo' ? 'syngo' : 'الإصدار غير مقروء من الفريم')))}${fid === 'instinx' ? '' : (fid === 'syngo' ? ' <span class="unv">(غير مؤكد)</span>' : '')} · ${S.mode === 'guided' ? 'Guided Training' : 'Explore Mode'}</div></div>
     <div class="spacer"></div>
     <button class="iconbtn" title="معلومات" onclick="toggleInfo()">ℹ</button>
     <button class="iconbtn" title="الأماكن" onclick="toggleSpots()">◎</button>

@@ -68,6 +68,23 @@ function ecgSVG(excluded) {
   </svg>`;
 }
 
+function hrSVG() {
+  const pts = [66, 69, 71, 68, 67, 70, 72, 69, 68, 67, 69, 70];
+  const W = 430, H = 152, pl = 26, pr = 8, pt = 12, pb = 20;
+  const X = i => pl + i * (W - pl - pr) / (pts.length - 1);
+  const Y = v => pt + (H - pt - pb) * (1 - (v - 30) / 60);
+  const ticks = [30, 45, 60, 75, 90];
+  const xl = [[0, '0'], [2, '2'], [4, '4'], [6, '6'], [8, '8'], [11, '10']];
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:152px;background:#070b0f;border:1px solid #2a3a44;border-radius:4px">
+    ${ticks.map(t => `<line x1="${pl}" y1="${Y(t).toFixed(1)}" x2="${W - pr}" y2="${Y(t).toFixed(1)}" stroke="#1c2831" stroke-width="1"/><text x="${pl - 4}" y="${(Y(t) + 3).toFixed(1)}" fill="#7b8b98" font-size="8" text-anchor="end">${t}</text>`).join('')}
+    ${xl.map(([i, t]) => `<line x1="${X(i).toFixed(1)}" y1="${pt}" x2="${X(i).toFixed(1)}" y2="${H - pb}" stroke="#131d24" stroke-width="1"/><text x="${X(i).toFixed(1)}" y="${H - 7}" fill="#7b8b98" font-size="8" text-anchor="middle">${t}</text>`).join('')}
+    <polyline points="${pts.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ')}" fill="none" stroke="#3ce08a" stroke-width="1.4"/>
+    ${pts.map((v, i) => `<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="1.8" fill="#3ce08a"/>`).join('')}
+    <text x="${pl + 4}" y="${pt + 8}" fill="#9fb0bc" font-size="8">HR(bpm)</text>
+    <text x="${W - pr - 2}" y="${pt + 8}" fill="#9fb0bc" font-size="8" text-anchor="end">t(s)</text>
+  </svg>`;
+}
+
 function ixCardiac() {
   const st = S.ix;
   const ex = st.ecgExcluded || [];
@@ -525,6 +542,7 @@ function classicCardiac() {
       <div class="cc-col cc-c3">
         <div class="cc-h">Cardiac Phase</div>
         <div class="cc-radios">${['CTA', 'CFA', 'PhaseXact'].map(p => `<span class="cc-r${phase === p ? ' on' : ''}" data-act="cl-phase-${p}" data-el="cl-cardiac">${p}</span>`).join('')}</div>
+        <div class="cc-cell" style="margin-top:4px"><span class="k">Phase</span><span class="cc-sel" ${N("75 % — القايمة المنسدلة على الشاشة (B)، وخياراتها التانية غير مقروءة")}>75 % ▾</span></div>
         <div class="cc-avail" dir="ltr">Available Phase ( 67 - 80 )</div>
         <span class="cc-btn wide" data-act="cl-best-phase" data-el="cl-cardiac">Best Phase</span>
         <div class="cc-note" dir="rtl">${st.bestPhase ? 'اتحدد أفضل طور من خريطة الحركة.' : 'لسه ما اتعملتش خريطة حركة.'}</div>
@@ -545,14 +563,25 @@ function classicCardiac() {
 function classicEcg() {
   const st = S.cl;
   const N = m => `data-act="ix-note" data-note="${m}"`;
+  const phase = st.phase || 'CTA';
   return `<div class="cx-panel cc" data-el="cl-ecg">
     <div class="cc-h">ECG editing — R wave · Rec · Reject</div>
     <div class="cc-ecgrow">
-      <div class="cc-wave">${ecgSVG(st.ecgExcluded || [])}</div>
+      <div class="cc-wave">
+        <div class="cc-wavelabels">
+          <span class="l rw">R wave</span><span class="l rec">Rec</span><span class="l rej">Reject</span>
+        </div>
+        <div class="cc-wavecol">
+          <div class="cc-allr"><span class="k">all R's</span><span class="box"></span><span class="cc-btn sm" ${N("Move — الزرار على الشاشة (B)، ومحتواه التفصيلي غير مقروء")}>Move</span></div>
+          <div class="cc-wavebox">${ecgSVG(st.ecgExcluded || [])}</div>
+          <div class="cc-hr">${hrSVG()}</div>
+        </div>
+      </div>
       <div class="cc-ecgside">
         <div class="cc-cell"><span class="k">R R Range</span><span class="v">0 – 2000 ms</span></div>
         <div class="cc-cell"><span class="k">Beat</span><span class="v">1(Half) ▾</span></div>
-        <div class="cc-radios">${['CTA', 'CFA', 'PhaseXact'].map(p => `<span class="cc-r${(st.phase || 'CTA') === p ? ' on' : ''}" data-act="cl-phase-${p}" data-el="cl-ecg">${p}</span>`).join('')}</div>
+        <div class="cc-radios">${['CTA', 'CFA', 'PhaseXact'].map(p => `<span class="cc-r${phase === p ? ' on' : ''}" data-act="cl-phase-${p}" data-el="cl-ecg">${p}</span>`).join('')}</div>
+        <div class="cc-cell"><span class="k">Cardiac Phase</span><span class="cc-sel" ${N("75 % — القايمة المنسدلة على الشاشة (B)، وخياراتها التانية غير مقروءة")}>75 % ▾</span></div>
         <div class="cc-cell"><span class="k">Available Phase</span><span class="v" dir="ltr">( 67 - 80 )</span></div>
       </div>
     </div>
@@ -562,7 +591,7 @@ function classicEcg() {
       <span class="cc-btn" data-act="cl-ecg-reset" data-el="cl-ecg">Reset</span>
       <span class="cc-btn" data-act="cl-ecg-close" data-el="cl-ecg">Close</span>
     </div>
-    <div class="cc-src" dir="rtl">الشاشة من فيديو حسين (دقيقة 02:10): R wave / Rec / Reject، رسم HR(bpm) مقابل الزمن، وR R Range 0–2000 ms.</div>
+    <div class="cc-src" dir="rtl">الشاشة من فيديو حسين (دقيقة 02:10): R wave / Rec / Reject، all R's + Move، رسم HR(bpm) مقابل الزمن t(s)، وقايمة 75 %.</div>
   </div>`;
 }
 
