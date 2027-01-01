@@ -206,6 +206,10 @@ function ixProtocol() {
       <div class="chain" data-el="ix-acq-chain">
         ${chainFor(st.protocol).map((a, i) => `<div class="acq" data-act="ix-acq-${i}" data-el="ix-acq-chain"><b>${a.n}</b><span>${a.t}</span></div>${i < chainFor(st.protocol).length - 1 ? '<div class="link">⇄</div>' : ''}`).join('') || '<span style="color:#8fa0ad;font-size:9px">اختار بروتوكول من الشبكة فوق</span>'}
       </div>
+      ${(st.protocol || '').startsWith('cardiac') ? `<div class="cx-h" style="margin-top:6px" data-el="ix-cardiac-params">Cardiac parameters · دليل كانون</div>
+      <div style="display:flex;flex-wrap:wrap;gap:5px" data-el="ix-cardiac-params">
+        ${[['SUREExposure SD', '33'], ['Max mA', '580'], ['Min mA', '40'], ['kV', 'الأقل بدون وصول mA للحد'], ['SUREStart', '180 HU'], ['D-FOV', '200 – 220 mm'], ['Scan delay', '2 s'], ['CFA recon', '10 phases 0–90%']].map(([k, v]) => `<div class="cx-field" style="margin:0;min-width:112px;flex:1 0 44%"><label>${k}</label><span class="val hi">${v}</span></div>`).join('')}
+      </div>` : ''}
     </div>
   </div>`;
 }

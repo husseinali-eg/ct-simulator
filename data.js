@@ -228,6 +228,16 @@ export const ELEMENTS = {
     conf: 'A',
     src: [{ t: 'فيديو Drive: إعادة بناء القلب — «the scanner creates a motion map … picks the phase with the least left ventricular wall motion»' }, { t: 'دليل كانون الرسمي (Cardiac Imaging, ص17): phaseXact بتحدد الطور الأمثل تلقائيًا من الـraw data بدون تدخل المشغل، وتضيف أطوار ±20 ms نافذة 40 ms. اختار «Best Phase»', u: 'https://us.medical.canon/download/aq-one-club-guide-cardiac-imaging' }]
   },
+  'ix-cardiac-params': {
+    en: 'Cardiac protocol parameters', ar: 'بارامترات البروتوكول القلبي', fam: 'instinx', screen: 'Protocol',
+    fn: 'القيم المرجعية لفحص الشرايين التاجية: SUREExposure SD 33 لـCTA (55 لـCa Score)، Max mA 580، Min mA 40، SUREStart trigger 180 HU، D-FOV 200-220 مم، وتأخير ثانيتين بعد تعليمة النفس.',
+    when: 'عند تجهيز أي بروتوكول قلبي بالصبغة (Prospective CTA أو CTA/CFA).',
+    how: 'اختار أقل kV من غير ما منحنى الـmA يوصل للحد الأقصى، وصغّر الـFOV لـ200-220 مم لتحسين الدقة، وحط SUREStart في الأورطى النازل على 180 HU.',
+    err: ['kV عالي مع مريض كبير ← mA يوصل للحد والصورة تبقى ضجيج.', 'FOV كبير ← دقة أقل في الشرايين التاجية.', 'SUREStart على 180 HU في مكان غلط (مش الأورطى النازل).'],
+    ex: 'مريض متوسط: SD 33 · 100 kV · FOV 220 مم · SUREStart 180 HU في الأورطى النازل.',
+    conf: 'A',
+    src: [{ t: 'دليل كانون الرسمي (Cardiac Imaging, ص10 و11 و13): جدول SUREExposure (CTA SD 33 / Max 580 / Min 40)، FOV 200-220، تأخير 2 ثانية، SUREStart 180 HU', u: 'https://us.medical.canon/download/aq-one-club-guide-cardiac-imaging' }, { t: 'فيديو Drive: بروتوكولات القلب' }]
+  },
   'ix-imagexact': {
     en: 'imageXact (manual phase)', ar: 'اختيار الطور يدويًا', fam: 'instinx', screen: 'Cardiac',
     fn: 'إعادة بناء عند نقطة زمنية مطلقة بعد موجة R (R + ms)، باختيار يدوي للطور من صورة واحدة على مستوى منتصف القلب.',
