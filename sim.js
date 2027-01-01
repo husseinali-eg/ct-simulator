@@ -1,0 +1,453 @@
+// رسم واجهتي كانون: INSTINX والكونسول الكلاسيكي
+import { S, openCard, guidedCheck, toast } from './state.js';
+
+const CLOCK = '01 Jan 2027 09:12';
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+const IX_PROTOCOLS = [
+  { id: 'chest-ce-minus', n: 'Chest CE-', ic: '🫁' },
+  { id: 'pulmonary-cta', n: 'Pulmonary CTA', ic: '🫁' },
+  { id: 'calcium-score', n: 'Calcium Score', ic: '🫀' },
+  { id: 'chest-ce-plus', n: 'Chest CE+', ic: '🫁' },
+  { id: 'cta-iodine', n: 'Pulmonary CTA Iodine Mapping SCT', ic: '🧪' },
+  { id: 'cardiac-pro-cta', n: 'Cardiac Prospective CTA', ic: '🫀' },
+  { id: 'chest-surestart', n: 'Chest + C SURE Start', ic: '🫁' },
+  { id: 'thoracic-cta', n: 'Thoracic Aorta CTA', ic: '🩸' },
+  { id: 'cardiac-cta-cfa', n: 'Cardiac CTA / CFA', ic: '🫀' },
+  { id: 'highrez-chest', n: 'High Rez Chest', ic: '🫁' },
+  { id: 'thoracic-angio', n: 'Thoracic Aorta CTA Angio SCT', ic: '🩸' },
+  { id: 'bypass-cta', n: 'Bypass Prospective CTA W/Volume', ic: '🫀' },
+  { id: 'silverbeam', n: 'SilverBeam Ultra Low Dose Chest', ic: '🫁' },
+  { id: 'fast-dissection', n: 'FAST (No ECG) Aortic Dissection', ic: '⚡' },
+  { id: 'tavr', n: 'TAVR Volume/Helical', ic: '🫀' }
+];
+
+const IX_REGIONS = ['Whole', 'Head', 'Neck', 'Chest', 'Abdomen', 'Pelvis', 'Leg'];
+
+function chainFor(proto) {
+  if (proto === 'pulmonary-cta') return [{ n: '3D Landmark', t: '5.1 s' }, { n: 'SUREStart', t: '25.2 s' }, { n: 'CTPA', t: '3.5 s' }];
+  if (proto === 'brain-helical') return [{ n: '3D Landmark', t: '2.8 s' }, { n: 'Brain OM Line', t: '10.7 s' }];
+  if (!proto) return [];
+  return [{ n: '3D Landmark', t: '3.0 s' }, { n: 'Helical', t: '8.4 s' }];
+}
+
+function puppetSVG(sel) {
+  return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe7ec" stop-opacity=".85"/><stop offset="1" stop-color="#8fa0ad" stop-opacity=".5"/></linearGradient></defs>
+    <ellipse cx="100" cy="196" rx="46" ry="5" fill="#000" opacity=".45"/>
+    <circle cx="100" cy="34" r="15" fill="url(#g1)"/>
+    <path d="M88 50 h24 l10 34 -12 4 -3 40 h-24 l-3-40 -12-4z" fill="url(#g1)"/>
+    <path d="M76 56 l-16 40 8 4 14-30z" fill="url(#g1)" opacity=".8"/>
+    <path d="M124 56 l16 40 -8 4 -14-30z" fill="url(#g1)" opacity=".8"/>
+    <path d="M92 128 l-4 58 h12 l4-58z" fill="url(#g1)" opacity=".85"/>
+    <path d="M108 128 l4 58 h-12 l-4-58z" fill="url(#g1)" opacity=".85"/>
+    <rect x="74" y="18" width="52" height="30" fill="none" stroke="#f0d24a" stroke-width="1.6"/>
+    <rect x="66" y="52" width="68" height="52" fill="none" stroke="#f0d24a" stroke-width="1.6"/>
+    <path d="M100 44 l-4 8 h8z" fill="#f0d24a"/><path d="M100 100 l-4-8 h8z" fill="#f0d24a"/>
+    <text x="132" y="24" fill="#8fa0ad" font-size="7">H</text><text x="132" y="112" fill="#8fa0ad" font-size="7">F</text>
+    ${sel ? '<text x="10" y="150" fill="#23c7b8" font-size="7">Scan Direction</text><path d="M22 158 l0 22 M18 174 l4 6 4-6" stroke="#23c7b8" stroke-width="1.6" fill="none"/>' : ''}
+  </svg>`;
+}
+
+/* ============================ INSTINX ============================ */
+export function renderINSTINX() {
+  const st = S.ix;
+  const steps = ['Back', 'Registration', 'Protocol', 'Scan', 'Review', 'Finish', 'Next'];
+  const cur = { registration: 1, protocol: 2, scan: 3, review: 4, finish: 5 }[st.step] ?? 1;
+  return `<div class="console instinx" data-console="instinx">
+    <div class="cx-top">
+      <span class="cx-btn" style="padding:3px 6px" data-el="ix-workflow" data-act="ix-home">⌂</span>
+      <span class="tab on" data-el="ix-workflow">Scan</span>
+      <span class="tab" data-el="ix-apps" data-act="ix-apps">Apps</span>
+      <span class="clock">${CLOCK}</span>
+    </div>
+    ${st.step === 'registration' ? ixRegistration() : ''}
+    ${st.step === 'protocol' ? ixProtocol() : ''}
+    ${st.step === 'scan' ? ixScan() : ''}
+    ${st.step === 'review' ? ixReview() : ''}
+    ${st.step === 'finish' ? ixFinish() : ''}
+    <div class="cx-steps">
+      ${steps.map((s, i) => `<div class="s ${i === cur ? 'on' : (i < cur ? 'done' : '')}" data-act="${i === 0 ? 'ix-back' : (i === 6 ? 'ix-next' : 'ix-goto-' + s.toLowerCase())}">${s}</div>`).join('')}
+    </div>
+    ${st.orderOpen ? ixOrderModal() : ''}
+  </div>`;
+}
+
+function ixRegistration() {
+  const st = S.ix;
+  return `<div class="cx-body" style="flex-direction:column;padding:8px;gap:6px">
+    <div style="display:flex;gap:6px;align-items:center">
+      <span class="cx-btn" style="flex-direction:row;gap:5px;padding:5px 8px" data-el="ix-images-table">▤ Images <b style="color:#23c7b8">23%</b> ▾</span>
+      <input class="inp" style="max-width:150px;padding:4px 8px" placeholder="Search" data-el="ix-images-table">
+      <span style="margin-left:auto"></span>
+      <span class="cx-btn" style="flex-direction:row;padding:5px 10px" data-el="ix-order-info" data-act="ix-new-patient">+ New Patient</span>
+    </div>
+    <div class="tblwrap" style="max-height:280px;overflow-y:auto">
+      <table class="cx-table">
+        <thead><tr><th>Patient's Name</th><th>Patient ID</th><th>Gender</th><th>Date of Birth</th><th>Study Date</th><th>Organ</th><th>Images</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody>
+        ${st.patients.map((p, i) => `<tr class="${st.selected === i ? 'sel' : ''}" data-act="ix-select-${i}" data-el="ix-images-table">
+          <td>${esc(p.name)}</td><td>${esc(p.pid)}</td><td>${esc(p.sex)}</td><td>${esc(p.dob || '—')}</td>
+          <td>${esc(p.study)}</td><td>${esc(p.organ || '—')}</td><td>${p.imgs}</td><td>🔒</td>
+          <td data-el="ix-actions" data-act="ix-actions-${i}">✎ ⇄ 🔒</td></tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+    <div style="display:flex;justify-content:flex-end">
+      <span class="cx-btn" style="flex-direction:row;padding:7px 22px;background:#178f86;border-color:#23c7b8;color:#eafffb" data-el="ix-load" data-act="ix-load">Load ›</span>
+    </div>
+  </div>`;
+}
+
+function ixOrderModal() {
+  const p = S.ix.patient;
+  return `<div class="modal-cx">
+    <div class="box">
+      <h4>Order Information <span style="float:right;color:#8fa0ad">✕</span></h4>
+      <div class="bd">
+        <div class="cx-h" data-el="ix-order-info">Patient Information</div>
+        <div class="fgrid">
+          <div class="full"><label>Patient ID <span class="req">*</span></label><input class="inp" data-field="pid" value="${esc(p.pid)}" placeholder="123456"></div>
+          <div><label>Family Name <span class="req">*</span></label><input class="inp" data-field="family" value="${esc(p.family)}"></div>
+          <div><label>Given Name <span class="req">*</span></label><input class="inp" data-field="given" value="${esc(p.given)}"></div>
+          <div><label>Middle Name</label><input class="inp" data-field="middle" value="${esc(p.middle)}"></div>
+          <div><label>Accession No.</label><input class="inp" data-field="accession" value="${esc(p.accession)}"></div>
+          <div><label>Date of Birth</label><input class="inp" data-field="dob" placeholder="DD MMM YYYY" value="${esc(p.dob)}"></div>
+          <div><label>Gender</label><input class="inp" data-field="sex" value="${esc(p.sex)}"></div>
+          <div><label>Height (cm)</label><input class="inp" data-field="height" placeholder="cm"></div>
+          <div><label>Weight (kg)</label><input class="inp" data-field="weight" value="${esc(p.weight)}" placeholder="kg"></div>
+        </div>
+        <div style="margin-top:8px;font-size:8.5px;color:#8fa0ad"><span class="req">*</span> Mandatory Item</div>
+      </div>
+      <div class="ft">
+        <span class="cx-btn" style="flex-direction:row;padding:5px 14px" data-act="ix-cancel-order">Cancel</span>
+        <span class="cx-btn" style="flex-direction:row;padding:5px 16px;background:#178f86;border-color:#23c7b8;color:#eafffb" data-el="ix-order-info" data-act="ix-save-order">Save</span>
+      </div>
+    </div>
+  </div>`;
+}
+
+function ixProtocol() {
+  const st = S.ix;
+  const list = st.region ? IX_PROTOCOLS : IX_PROTOCOLS;
+  return `<div class="cx-body" style="padding:8px;gap:8px;align-items:flex-start">
+    <div style="width:78px;flex:0 0 auto">
+      <div class="cx-h">User ▾</div>
+      <div class="bodygraphic" data-el="ix-body-region">
+        ${IX_REGIONS.map(r => `<div class="band ${st.region === r ? 'on' : ''}" data-act="ix-region-${r.toLowerCase()}" data-el="ix-body-region">${r}</div>`).join('')}
+      </div>
+    </div>
+    <div style="flex:1;min-width:0">
+      <div class="cx-h">Protocols ${st.region ? '· ' + st.region : ''}</div>
+      <div class="proto-grid" data-el="ix-protocol-grid">
+        ${list.map(p => `<div class="proto ${st.protocol === p.id ? 'on' : ''}" data-act="ix-proto-${p.id}" data-el="ix-protocol-grid">
+          <span class="pi">${p.ic}</span><span>${p.n}</span></div>`).join('')}
+      </div>
+    </div>
+    <div style="width:92px;flex:0 0 auto">
+      <div class="cx-field"><label>FF</label><span class="val hi" data-act="ix-ff" data-el="ix-orientation">${st.ff === 'FF' ? 'Feet First' : 'Head First'}</span></div>
+      <div class="cx-field"><label>SU</label><span class="val hi" data-act="ix-pos" data-el="ix-orientation">${st.pos === 'SU' ? 'Supine' : 'Prone'}</span></div>
+      <div style="margin-top:6px;text-align:center;font-size:26px">🛏️</div>
+    </div>
+  </div>
+  <div style="padding:0 8px 8px">
+    <div class="cx-panel">
+      <div class="cx-h">${st.protocol ? IX_PROTOCOLS.find(p => p.id === st.protocol).n : 'No protocol selected'}</div>
+      <div class="chain" data-el="ix-acq-chain">
+        ${chainFor(st.protocol).map((a, i) => `<div class="acq" data-act="ix-acq-${i}" data-el="ix-acq-chain"><b>${a.n}</b><span>${a.t}</span></div>${i < chainFor(st.protocol).length - 1 ? '<div class="link">⇄</div>' : ''}`).join('') || '<span style="color:#8fa0ad;font-size:9px">اختار بروتوكول من الشبكة فوق</span>'}
+      </div>
+    </div>
+  </div>`;
+}
+
+function ixScan() {
+  const st = S.ix;
+  const ch = chainFor(st.protocol);
+  const acq = ch[st.acq] || ch[0];
+  return `<div class="cx-body" style="padding:8px;gap:8px;align-items:flex-start">
+    <div style="flex:1;min-width:0">
+      <div class="puppet" data-el="ix-landmark">${puppetSVG(true)}</div>
+      <div style="font-size:8.5px;color:#f0d24a;margin-top:4px">Check actual scan position before scanning.</div>
+      <div style="font-size:8px;color:#8fa0ad">W/L 256/128</div>
+    </div>
+    <div style="width:118px;flex:0 0 auto" class="cx-panel" data-el="ix-scan-params">
+      <div class="cx-h">${acq ? acq.n : 'Scan'}</div>
+      <div class="cx-field"><label>mm x</label><span class="val">180.0</span></div>
+      <div class="cx-field"><label>KV</label><span class="val">120</span></div>
+      <div class="cx-field"><label>mA</label><span class="val">30</span></div>
+      <div class="cx-field"><label>CTDIvol</label><span class="val hi">0.2 mGy</span></div>
+      <div class="cx-field"><label>DLP</label><span class="val hi">6.5</span></div>
+      <div class="cx-h" style="margin-top:8px">Reconstruction</div>
+      <div class="cx-field"><label>Body</label><span class="val">Std</span></div>
+    </div>
+  </div>
+  <div style="padding:0 8px 8px">
+    <div class="chain" data-el="ix-acq-chain">
+      ${ch.map((a, i) => `<div class="acq ${i === st.acq ? 'on' : ''}" data-act="ix-acq-${i}" data-el="ix-acq-chain"><b>${a.n}</b><span>${a.t}</span></div>${i < ch.length - 1 ? '<div class="link">⇄</div>' : ''}`).join('')}
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;margin-top:4px">
+      <span style="font-size:8.5px;color:#8fa0ad" data-el="ix-dose-bar" data-act="read-dose">Cum. CTDIvol <b style="color:#23c7b8">0.2</b> (mGy) · Total DLP <b style="color:#23c7b8">6.5</b> (mGy·cm)</span>
+      <span class="cx-btn" style="margin-left:auto;flex-direction:row;padding:6px 16px;${st.confirmed ? 'background:#178f86;border-color:#23c7b8;color:#eafffb' : ''}" data-el="ix-confirm" data-act="ix-confirm">Confirm</span>
+    </div>
+    <div style="font-size:8.5px;color:#8fa0ad;margin-top:4px">${st.confirmed ? 'Wait until the scan start key lights.' : 'راجع الاتجاه والمدى والجرعة قبل التأكيد.'}</div>
+  </div>`;
+}
+
+function ixReview() {
+  return `<div class="cx-body" style="padding:8px;gap:8px;align-items:flex-start">
+    <div style="flex:1;min-width:0">
+      <div class="puppet" style="min-height:150px;background:radial-gradient(circle at 50% 50%,#2b3a44,#080c10)">
+        <div style="width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#d9e3e8,#5a6a75 60%,#1b232b 100%);opacity:.85"></div>
+      </div>
+      <div class="thumbs" data-el="cl-image-selector">${Array.from({ length: 12 }).map((_, i) => `<div class="th ${i === 0 ? 'on' : ''}"></div>`).join('')}</div>
+    </div>
+    <div style="width:44px;flex:0 0 auto;display:flex;flex-direction:column;gap:4px" data-el="ix-viewer-tools">
+      ${['✥', '🔍', '⟳', '📏', '◐', '💾', '➤'].map(t => `<span class="cx-btn" style="padding:6px 0">${t}</span>`).join('')}
+    </div>
+  </div>`;
+}
+
+function ixFinish() {
+  return `<div class="cx-body" style="padding:14px;flex-direction:column;gap:8px">
+    <div class="cx-panel">
+      <div class="cx-h">Study complete</div>
+      <div style="font-size:10px;line-height:1.7">
+        المريض: ${esc(S.ix.patient.family || '—')} / ${esc(S.ix.patient.pid || '—')}<br>
+        البروتوكول: ${esc(S.ix.protocol ? (IX_PROTOCOLS.find(p => p.id === S.ix.protocol) || {}).n : '—')}<br>
+        الاتجاه: ${S.ix.ff} / ${S.ix.pos}<br>
+        الجرعة: CTDIvol 0.2 mGy · DLP 6.5 mGy·cm
+      </div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <span class="cx-btn" style="flex:1;padding:8px" data-act="ix-quit">Quit Exam</span>
+      <span class="cx-btn" style="flex:1;padding:8px" data-act="ix-next-patient">Next Patient</span>
+    </div>
+  </div>`;
+}
+
+/* ============================ CLASSIC ============================ */
+const CL_REGIONS = ['Whole', 'Head', 'Chest', 'Abdomen', 'Pelvis'];
+const CL_PROTOCOLS = {
+  head: [{ id: 'brain-hct', n: 'Brain HCT' }, { id: 'brain-cta', n: 'Brain CTA' }, { id: 'sinuses', n: 'Sinuses (Volume)' }, { id: 'routine-brain', n: 'Routine Brain (Volume)' }],
+  chest: [{ id: 'chest-routine', n: 'Chest Routine' }, { id: 'pulmonary-cta', n: 'Pulmonary CTA' }, { id: 'hrct', n: 'High Rez Chest' }, { id: 'calcium', n: 'Calcium Score' }],
+  abdomen: [{ id: 'abd-routine', n: 'Abdomen Routine' }, { id: 'tap', n: 'Chest Abd Pelvis' }, { id: 'triphasic', n: 'Triphasic Liver' }],
+  pelvis: [{ id: 'pelvis-routine', n: 'Pelvis Routine' }],
+  whole: [{ id: 'trauma', n: 'Trauma Whole Body' }]
+};
+
+export function renderClassic() {
+  const st = S.cl;
+  const tabs = ['Protocol', 'Scan Details', 'Recon Details', 'Dose', 'Contrast'];
+  return `<div class="console classic" data-console="classic">
+    <div class="cx-top">
+      <span style="color:#c9d34a;font-weight:700">Aquilion</span>
+      <span style="color:#8fa0ad">Vol 1819840 / img 201195</span>
+      <span class="clock">${CLOCK}</span>
+    </div>
+    <div class="cx-body">
+      <div class="cx-rail">
+        <span class="cx-btn big" data-el="cl-scan" data-act="cl-scan"><span class="ic">▶</span>Scan</span>
+        <span class="cx-btn big" data-el="cl-autovoice"><span class="ic">🔊</span>AutoVoice+</span>
+        <span class="cx-btn big" data-el="cl-rawdata"><span class="ic">🗄</span>Raw Data</span>
+        <span class="cx-btn" data-el="cl-utility"><span class="ic">⚙</span>Utility</span>
+        <div class="cx-grid">
+          <span class="cx-btn" data-el="cl-window"><span class="ic">🔍</span>Zoom</span>
+          <span class="cx-btn" data-el="cl-image-selector"><span class="ic">🖼</span>Image Sel.</span>
+          <span class="cx-btn" data-el="cl-mouse"><span class="ic">📏</span>Measure</span>
+          <span class="cx-btn" data-el="cl-image-selector"><span class="ic">🎞</span>Filming</span>
+          <span class="cx-btn" data-el="cl-mouse"><span class="ic">🖱</span>Mouse</span>
+          <span class="cx-btn"><span class="ic">↺</span>Reset</span>
+        </div>
+      </div>
+      <div class="cx-main">
+        ${classicPatientPanel()}
+        <div class="cx-panel" style="flex:1">
+          <div class="cx-tabs">
+            ${tabs.map(t => `<span class="t ${st.tab === t.toLowerCase().replace(/ /g, '-') ? 'on' : ''}" data-act="tab-${t.toLowerCase().replace(/ /g, '-')}" data-el="${t === 'Dose' ? 'cl-dose' : (t === 'Scan Details' ? 'cl-scan-details' : (t === 'Recon Details' ? 'cl-recon-details' : (t === 'Contrast' ? 'cl-dose' : 'cl-scan-sequence')))}">${t}</span>`).join('')}
+          </div>
+          ${classicTabBody()}
+        </div>
+      </div>
+    </div>
+    <div class="cx-bottom">
+      <span class="bx" data-el="cl-scanplan" data-act="cl-scanplan"><span>◎</span>ScanPlan</span>
+      <span class="bx"><span>◇</span>VARI</span>
+      <span class="bx"><span>↻</span>Repeat Exam</span>
+      <span class="bx" data-el="cl-stop-rotate"><span>⏹</span>Stop Rotate</span>
+      <span class="warn">The Medical staff is responsible for patient radiation exposure and safety.</span>
+      <div class="cx-dose">
+        <div data-el="cl-dose-meter" data-act="read-dose"><b>${st.doseRead ? '9.6' : '0.0'}</b><span>Cum.CTDIvol (mGy)</span></div>
+        <div data-el="cl-dose-meter" data-act="read-dose"><b>${st.doseRead ? '128.3' : '0.0'}</b><span>Total DLP (mGy·cm)</span></div>
+      </div>
+      <span class="bx" data-el="cl-quit-exam" data-act="cl-quit"><span>⎋</span>Quit Exam</span>
+      <span class="bx" data-el="cl-next-patient"><span>👤</span>Next Patient</span>
+    </div>
+  </div>`;
+}
+
+function classicPatientPanel() {
+  const p = S.ix.patient;
+  return `<div class="cx-panel" data-el="cl-patient-panel">
+    <div style="display:flex;gap:5px;align-items:center;margin-bottom:4px">
+      <span style="color:#8fa0ad;font-size:9px">ID</span>
+      <span class="val" style="flex:1;background:#0a0e12;border:1px solid #2f3a44;border-radius:3px;padding:3px 5px">${esc(p.pid || '999999-001')}</span>
+      <span class="cx-btn" style="flex-direction:row;padding:2px 8px;font-size:9px">Info</span>
+    </div>
+    <div class="cx-field"><label>Lastname</label><span class="val">${esc(p.family || 'Lastname First ...')}</span></div>
+    <div class="cx-field"><label>Sex / Age</label><span class="val">${esc(p.sex || 'M')} / 40Y</span></div>
+    <div class="cx-field"><label>Weight</label><span class="val">${esc(p.weight || '—')} kg</span></div>
+    <div class="cx-field"><label>Organ</label><span class="val hi">${esc(S.cl.protocol ? (CL_PROTOCOLS[S.cl.region || 'head'] || []).find(x => x.id === S.cl.protocol)?.n || '—' : '—')}</span></div>
+    <div style="display:flex;gap:4px;margin-top:4px">
+      ${['Appoint', 'Exposure record', 'Detail', 'Clear', 'Emergency'].map(b => `<span class="cx-btn" style="flex:1;font-size:8px;padding:3px 2px" data-el="cl-patient-panel">${b}</span>`).join('')}
+    </div>
+  </div>`;
+}
+
+function classicTabBody() {
+  const st = S.cl;
+  if (st.planning) {
+    return `<div class="cx-panel" style="background:#0f141a" data-el="cl-scanplan">
+      <div class="cx-h">ScanPlan — set scan range</div>
+      <div style="position:relative;height:120px;background:radial-gradient(circle at 50% 50%,#26323b,#0a0e12);border:1px solid #2f3a44;border-radius:4px;overflow:hidden">
+        <svg viewBox="0 0 200 120" style="width:100%;height:100%">${'<ellipse cx="100" cy="60" rx="34" ry="46" fill="#c9d4da" opacity=".55"/><ellipse cx="100" cy="34" rx="18" ry="20" fill="#c9d4da" opacity=".7"/>'}
+          <rect x="${st.rangeX ?? 60}" y="22" width="${st.rangeW ?? 80}" height="76" fill="none" stroke="#f0d24a" stroke-width="1.4"/>
+          <rect x="${(st.rangeX ?? 60) - 3}" y="56" width="6" height="8" fill="#f0d24a"/>
+          <rect x="${(st.rangeX ?? 60) + (st.rangeW ?? 80) - 3}" y="56" width="6" height="8" fill="#f0d24a"/>
+        </svg>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:6px;align-items:center;font-size:9px;color:#8fa0ad">
+        <span>Start</span>
+        <input type="range" min="0" max="120" value="${st.rangeX ?? 60}" data-range="x" style="flex:1">
+        <span>End</span>
+        <input type="range" min="20" max="160" value="${(st.rangeX ?? 60) + (st.rangeW ?? 80)}" data-range="w" style="flex:1">
+      </div>
+      <div style="margin-top:6px;font-size:9px;color:#cfd8de">Start Pos. ${(st.rangeX ?? 60) - 60}.0 · End Pos. ${(st.rangeX ?? 60) + (st.rangeW ?? 80) - 60}.0</div>
+      <div style="display:flex;gap:6px;margin-top:8px"><span class="cx-btn" style="flex-direction:row;padding:4px 12px" data-act="cl-confirm" data-el="cl-confirm">Confirm</span></div>
+    </div>`;
+  }
+  if (st.tab === 'protocol') {
+    return `<div style="display:flex;gap:6px">
+      <div style="width:104px;flex:0 0 auto">
+        <div class="cx-tabs" style="margin-bottom:4px">
+          ${['Adult', 'Child', 'Trauma'].map(c => `<span class="t ${st.cat === c.toLowerCase() ? 'on' : ''}" data-act="cat-${c.toLowerCase()}" data-el="cl-protocol-source">${c}</span>`).join('')}
+        </div>
+        <div class="bodygraphic" data-el="cl-body-graphic">
+          ${CL_REGIONS.map(r => `<div class="band ${st.region === r.toLowerCase() ? 'on' : ''}" data-act="region-${r.toLowerCase()}" data-el="cl-body-graphic">${r}</div>`).join('')}
+        </div>
+      </div>
+      <div style="flex:1;min-width:0">
+        <div class="cx-tabs" style="margin-bottom:4px">
+          <span class="t on" data-el="cl-protocol-source">TOSHIBA Protocol</span>
+          <span class="t" data-el="cl-protocol-source">User Protocol</span>
+          <span class="t" data-el="cl-protocol-source">Service Protocol</span>
+        </div>
+        <div class="proto-grid" data-el="cl-scan-sequence">
+          ${(CL_PROTOCOLS[st.region] || []).map((p, i) => `<div class="proto ${st.protocol === p.id ? 'on' : ''}" data-act="proto-${p.id}" data-el="cl-scan-sequence">
+            <span class="pi">${['🧠', '🫁', '🫃', '🦴'][i % 4]}</span><span>${p.n}</span><span style="margin-left:auto;color:#8fa0ad">${i}</span></div>`).join('') || '<span style="font-size:9px;color:#8fa0ad">اختار منطقة الجسم الأول</span>'}
+        </div>
+        <div style="margin-top:6px">
+          <table class="cx-table" data-el="cl-scan-sequence">
+            <thead><tr><th>No.</th><th>Start</th><th>Start Time</th><th>Wait</th><th>Start Pos.</th><th>End Pos.</th><th>Scan Mode</th></tr></thead>
+            <tbody>
+              <tr class="${st.acqSel === 0 ? 'sel' : ''}" data-act="acq-0"><td>1</td><td>P</td><td>***</td><td>***</td><td>0.0</td><td>240.0</td><td>DualScano</td></tr>
+              <tr class="${st.acqSel === 1 ? 'sel' : ''}" data-act="acq-1"><td>2</td><td>A</td><td>***</td><td>***</td><td>240.0</td><td>0.0</td><td>DualScano</td></tr>
+              <tr class="${st.acqSel === 2 ? 'sel' : ''}" data-act="acq-2"><td>3</td><td>P</td><td>0.0</td><td>0.0</td><td>0.0</td><td>140.0</td><td>Helical</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>`;
+  }
+  if (st.tab === 'scan-details') {
+    return `<div class="cx-panel" style="background:#0f141a" data-el="cl-scan-details">
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <div class="cx-field"><label>kV</label><span class="val hi">${st.kv}</span></div>
+        <div class="cx-field"><label>mA</label><span class="val hi">${st.ma}</span></div>
+        <div class="cx-field"><label>Range</label><span class="val">240.0</span></div>
+        <div class="cx-field"><label>Scan Angle</label><span class="val">90</span></div>
+        <div class="cx-field"><label>CE</label><span class="val">OFF</span></div>
+        <div class="cx-field"><label>Direction</label><span class="val">OUT</span></div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:8px;font-size:9px">
+        <div><div style="color:#8fa0ad">WW1 / WL1</div><div class="val" style="padding:3px 6px">130 / +50</div></div>
+        <div><div style="color:#8fa0ad">WW2 / WL2</div><div class="val" style="padding:3px 6px">150 / +70</div></div>
+        <div><div style="color:#8fa0ad">WW3 / WL3</div><div class="val" style="padding:3px 6px">140 / +90</div></div>
+      </div>
+      <div style="display:flex;gap:6px;margin-top:10px">
+        <span class="cx-btn" style="flex-direction:row;padding:4px 12px">Standard</span>
+        <span class="cx-btn" style="flex-direction:row;padding:4px 12px">Transfer</span>
+      </div>
+    </div>`;
+  }
+  if (st.tab === 'recon-details') {
+    return `<div class="cx-panel" style="background:#0f141a" data-el="cl-recon-details">
+      <div class="cx-h">Reconstruction</div>
+      <div style="font-size:9px;line-height:1.8;color:#cfd8de">
+        Image Thickness 5.0 mm · Recon FC FC17 · Mode Body Std. Axial<br>
+        <span style="color:#8fa0ad">ملاحظة: محتوى التاب ده لم يُراجع كاملًا من الفيديوهات — مسجّل «غير مؤكد».</span>
+      </div>
+    </div>`;
+  }
+  if (st.tab === 'dose') {
+    return `<div class="tblwrap" data-el="cl-dose">
+      <div class="cx-h">1. CTPA Lung Subtraction</div>
+      <table class="cx-table">
+        <thead><tr><th>No.</th><th>Protocol</th><th># of scan(s)</th><th>kVp</th><th>Exposure Time [sec]</th><th>Range [mm]</th><th>Body Size A/P/L</th><th>CTDIvol [mGy]</th><th>DLP [mGy·cm]</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>DualScano</td><td>1</td><td>120</td><td>3.43</td><td>***</td><td>***</td><td></td><td></td></tr>
+          <tr><td>2</td><td>DualScano</td><td>1</td><td>120</td><td>3.42</td><td>***</td><td>***</td><td></td><td></td></tr>
+          <tr><td>3</td><td>S&amp;V</td><td>1</td><td>100</td><td>0.28</td><td>16.0</td><td>20.13 / 18.67</td><td>1.90</td><td>3.10</td></tr>
+          <tr><td>4</td><td>Helical</td><td>1</td><td>100</td><td>2.77</td><td>275.0</td><td>18.32 / 20.87</td><td>0.90</td><td>30.20</td></tr>
+          <tr><td>5</td><td>SUREStart</td><td>1</td><td>100</td><td>2.45</td><td>***</td><td>28.8 / 26.21</td><td>44.00</td><td>8.80</td></tr>
+          <tr><td>6</td><td>Helical</td><td>1</td><td>100</td><td>2.77</td><td>275.0</td><td>18.32 / 23.56</td><td>2.70</td><td>87.20</td></tr>
+        </tbody>
+      </table>
+      <div class="cx-h" style="margin-top:8px">SURE Exposure</div>
+      <table class="cx-table">
+        <thead><tr><th>No.</th><th>Name</th><th>SD</th><th>SURE IQ</th><th>Image Thickness</th><th>Recon FC</th><th>Dose Reduction</th><th>XY</th></tr></thead>
+        <tbody>
+          <tr><td>4</td><td>Ultra Low</td><td>20.00</td><td>Body Std. Axial</td><td>5.0</td><td>FC17</td><td>eStandard</td><td>3D</td></tr>
+          <tr><td>6</td><td>Standard</td><td>10.00</td><td>Body Std. Axial</td><td>5.0</td><td>FC17</td><td>eStandard</td><td>3D</td></tr>
+        </tbody>
+      </table>
+    </div>`;
+  }
+  return `<div class="cx-panel" style="background:#0f141a"><div class="cx-h">Contrast</div>
+    <div style="font-size:9px;line-height:1.8;color:#cfd8de">Contrast Name: Niopam · Concentration 350.0 mgI/mL · Volume 100.0 mL · Route IV<br>
+    <span style="color:#8fa0ad">ملاحظة: قيم هذا التاب من شاشة Contrast Admin في فيديو البروتوكولات، وتُعرض هنا كنموذج تدريبي.</span></div></div>`;
+}
+
+/* ============================ ربط الأحداث ============================ */
+let longTimer = null;
+export function clearLongPress() { if (longTimer) { clearTimeout(longTimer); longTimer = null; } }
+export function bindConsole(root, handlers) {
+  root.querySelectorAll('[data-act],[data-el]').forEach(el => {
+    let longFired = false;
+    el.addEventListener('pointerdown', (e) => {
+      longFired = false;
+      const id = el.getAttribute('data-el');
+      if (!id) return;
+      clearLongPress();
+      longTimer = setTimeout(() => { longFired = true; longTimer = null; openCard(id); }, 520);
+    });
+    el.addEventListener('pointerup', clearLongPress);
+    el.addEventListener('pointercancel', clearLongPress);
+    el.addEventListener('click', (e) => {
+      clearLongPress();
+      if (longFired) { longFired = false; return; }
+      const id = el.getAttribute('data-el');
+      if (S.infoMode && id) { e.stopPropagation(); openCard(id); return; }
+      const act = el.getAttribute('data-act');
+      if (act) { e.stopPropagation(); handlers(act, el); }
+      else if (id) { openCard(id); }
+    });
+  });
+  root.querySelectorAll('[data-field]').forEach(inp => {
+    inp.addEventListener('input', () => {
+      const f = inp.getAttribute('data-field');
+      S.ix.patient[f] = inp.value;
+      if (f === 'pid' && inp.value.trim().length >= 5) guidedCheck('field', 'pid');
+      if (f === 'family' && inp.value.trim().length >= 3 && S.ix.patient.given.trim().length >= 2) guidedCheck('field', 'family');
+    });
+  });
+}
