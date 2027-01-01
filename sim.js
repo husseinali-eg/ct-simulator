@@ -102,66 +102,69 @@ function hrSVG() {
 }
 
 function ixCardiac() {
-  const st = S.ix;
-  const ex = st.ecgExcluded || [];
-  const phase = st.phase || 'CTA';
+  // شاشة ECG Edit على INSTINX — من فيديو حسين «شرح ImageXact» الفريم 1:45 (والفريم 1:20)
   const N = m => `data-act="ix-note" data-note="${m}"`;
-  const tabs = ['Protocol', 'Scan Details', 'Recon. Details', 'Continuous', 'Volume1', 'Multi View1', 'Volume2', 'Multi View2', 'Volume3', 'Multi View3'];
-  const acts = ['ECG', 'Cardio ImageXact', 'RGR', 'Playback', 'ROI', 'Recon', 'Reset Raw Data', 'Close'];
-  return `<div class="cx-body" style="padding:6px;flex-direction:column;gap:6px">
-    <div class="cx-panel" data-el="ix-ecg-edit">
-      <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px">
-        <div class="cx-h" style="flex:1;margin:0">ECG editing — اضغط على أي نبضة لاستبعادها أو رجعها</div>
-        <span class="cx-btn" style="flex-direction:row;padding:2px 8px;font-size:8.5px;border-color:#23c7b8;color:#9ff0e7" data-act="train-open" data-el="ix-ecg-edit">تمارين</span>
-      </div>
-      ${ecgSVG(ex)}
-      <div style="font-size:9px;color:#8fa0ad;margin-top:4px"><span dir="ltr">Beats accepted: <b style="color:#23c7b8">${12 - ex.length} / 12</b></span> · <span>المستبعد: <bdi dir="ltr" style="color:#e05555">${ex.length ? ex.map(i => i + 1).join(', ') : '—'}</bdi></span></div>
+  const beats = 11;
+  let wave = 'M0 46 ';
+  for (let i = 0; i < beats; i++) {
+    const x = 26 + i * 34;
+    wave += `L${x - 10} 46 L${x - 6} 42 L${x - 3} 50 L${x + 1} 16 L${x + 5} 56 L${x + 9} 44 L${x + 16} 46 `;
+  }
+  return `<div class="cx-body ixecgbody">
+    <div class="ixecg-row1">
+      ${ixTopoAP()}${ixTopoLAT()}${ixAxial()}
     </div>
-
-    <div class="cx-panel" data-el="ix-cardiac-tabs">
-      <div style="display:flex;gap:10px;font-size:8.5px;color:#9fb0c9;margin-bottom:3px">
-        <span style="color:#23c7b8">◉ Scan Sequence</span><span>○ Time Sequence</span>
+    <div class="ixecg-row2">
+      <div class="cx-panel ixecg-proto" data-el="ix-protocol-list">
+        <div class="cx-h">Protocol List</div>
+        <div class="ixecg-protoitem">Cardiac · Prospective CTA</div>
       </div>
-      <div class="chipstrip">${tabs.map(t => `<span class="chip${t === 'Recon. Details' ? ' on' : ''}">${t}</span>`).join('')}</div>
+      <div class="cx-panel ixecg-main" data-el="ix-ecg-edit">
+        <div class="ixecg-h"><span>ECG Edit</span><span class="ixecg-prev">☑ Preview All</span></div>
+        <div class="ixecg-flex">
+          <div class="ixecg-rail">
+            <span class="ixecg-tg on">R Wave</span>
+            <span class="ixecg-all">All R waves</span>
+            <span class="ixecg-ms">ms</span>
+            <span class="ixecg-move" ${N('Move — الزرار على الشاشة (الفريم 1:45)، وسلوكه التفصيلي غير مقروء')}>Move</span>
+            <span class="ixecg-legend"><i class="b"></i>Recon<i class="o"></i>Reject</span>
+          </div>
+          <div class="ixecg-wave">
+            <svg viewBox="0 0 430 80" style="width:100%;height:80px;background:#0b0f13;border:1px solid #22303a;border-radius:3px">
+              <rect x="228" y="4" width="22" height="72" fill="rgba(240,210,74,.35)" stroke="#f0d24a" stroke-width="1"/>
+              <path d="${wave}" fill="none" stroke="#c8d34a" stroke-width="1.3"/>
+              ${Array.from({ length: beats }).map((_, i) => `<line x1="${26 + i * 34}" y1="4" x2="${26 + i * 34}" y2="76" stroke="#22303a" stroke-width=".6"/>`).join('')}
+              <rect x="248" y="60" width="4" height="14" fill="#23c7b8"/>
+              <text x="4" y="78" fill="#7b8b98" font-size="6">5</text><text x="430" y="78" fill="#7b8b98" font-size="6" text-anchor="end">11</text>
+            </svg>
+          </div>
+          <div class="ixecg-hr">
+            <div class="ixecg-h"><span ${N('HR (bpm) — القايمة المنسدلة (الفريم 1:45)، وخياراتها التانية غير مقروءة')}>HR (bpm) ▾</span></div>
+            <svg viewBox="0 0 120 80" style="width:100%;height:80px;background:#0b0f13;border:1px solid #22303a;border-radius:3px">
+              ${[65, 60, 55].map((v, i) => `<line x1="16" y1="${10 + i * 28}" x2="114" y2="${10 + i * 28}" stroke="#1c2831"/><text x="13" y="${13 + i * 28}" fill="#7b8b98" font-size="6" text-anchor="end">${v}</text>`).join('')}
+              <circle cx="82" cy="24" r="2" fill="#c8d34a"/>
+            </svg>
+          </div>
+        </div>
+      </div>
     </div>
-
-    <div class="cx-panel" data-el="ix-cardiac-tabs">
-      <div class="cx-h">شاشة القلب — مكانها الصح</div>
-      <div dir="rtl" style="font-size:10px;line-height:1.6;color:#cfd8de">
-        شاشة <b>Recon. Details · Cardiac Phase · CARDIO CTA</b> وأزرارها مش على INSTINX — دي شاشة كونسول <b>Aquilion ONE</b> زي ما هي في فيديو حسين. المحاكي حاططها في واجهة Aquilion نفسها عشان الجيلين ما يختلطوش.
-      </div>
-      <div style="display:flex;gap:6px;margin-top:6px">
-        <span class="cx-btn" style="flex-direction:row;padding:4px 10px" onclick="location.hash='#/sim/classic/explore'">افتح واجهة Aquilion ›</span>
-      </div>
+    <div class="ixecg-bar">
+      <span class="f"><i>R-R Range</i><b>0 ms – 2000 ms</b></span>
+      <span class="f"><i>Slice Position</i><b>-220.38 mm</b></span>
+      <span class="f"><i>Recon position</i><b>1.11 sec</b></span>
+      <span class="f"><i>Rel. Pitch</i><b>10ms</b></span>
+      <span class="f"><i>Available Phase</i><b>680 – 803 ms</b></span>
+      <span class="f"><i>Gating</i><b ${N('Gating — القايمة المنسدلة (الفريم 1:45)، وخياراتها التانية غير مقروءة')}>1 Beat ▾</b></span>
+      <span class="f"><i>Cardiac Phase</i><b ${N('Cardiac Phase — القايمة (الفريم 1:45)، وخياراتها التانية غير مقروءة')}>CTA ▾</b></span>
+      <span class="f"><i>Target</i><b ${N('Target — القايمة (الفريم 1:45)، وخياراتها التانية غير مقروءة')}>75 % ▾</b></span>
+      <span class="ixecg-btns">
+        <span class="cx-btn" style="flex-direction:row;padding:3px 10px;border-color:#23c7b8;color:#9ff0e7" data-act="ix-ecg-ref" data-el="ix-ecg-edit">Reference Recon</span>
+        <span class="cx-btn" style="flex-direction:row;padding:3px 10px" data-act="ix-ecg-done" data-el="ix-ecg-edit">Done</span>
+        <span class="cx-btn" style="flex-direction:row;padding:3px 10px" data-act="ix-ecg-cancel" data-el="ix-ecg-edit">Cancel</span>
+      </span>
     </div>
-
-    <div class="cx-panel" data-el="ix-cardiac-actions">
-      <div class="chipstrip" style="margin:0">
-        ${acts.map(a => a === 'Recon'
-          ? `<span class="cx-btn" style="flex-direction:row;padding:4px 10px;font-size:8.5px;${st.reconDone ? 'background:#178f86;border-color:#23c7b8;color:#eafffb' : ''}" data-act="cardiac-recon" data-el="ix-cardiac-recon">Recon</span>`
-          : `<span class="cx-btn" style="flex-direction:row;padding:4px 10px;font-size:8.5px" ${N(a + ' — الزرار موجود على الشاشة (B)، ومحتواه التفصيلي غير مقروء من الفريم')}>${a}</span>`).join('')}
-      </div>
-      ${st.reconDone ? '<div style="font-size:8.5px;color:#3ce08a;margin-top:3px">Reconstruction queued — 1 volume</div>' : ''}
-    </div>
-    <div style="font-size:8px;color:#8fa0ad" dir="rtl">القيم والأسماء من فيديو حسين «إعادة بناء القلب — ECG وImageXact» (دقيقة 04:10) ودليل كانون القلبي. القيم للتدريب فقط.</div>
+    <div class="ixchainnote">الشاشة من فيديو «شرح ImageXact» — الفريم 1:45 (نفس الحقول في 1:20). أي خانة مش مقروءة مكتوب عليها كده.</div>
   </div>`;
-}
-
-/* ---------------------- تمارين ECG / ImageXact ---------------------- */
-function ixPhaseThumb(ph, big) {
-  const blur = /كامل|حاد/.test(ph.motion) ? 0.25 : (/متوسط/.test(ph.motion) ? 1.5 : 2.6);
-  const h = big ? 92 : 74;
-  return `<svg viewBox="0 0 120 92" style="width:100%;height:${h}px;border-radius:6px;background:#070c10;border:1px solid #23323c">
-    <defs><filter id="b${ph.p.replace('%','')}"><feGaussianBlur stdDeviation="${blur}"/></filter></defs>
-    <ellipse cx="60" cy="46" rx="44" ry="32" fill="#16222b"/>
-    <ellipse cx="60" cy="46" rx="30" ry="20" fill="#1d2f39"/>
-    <g filter="url(#b${ph.p.replace('%','')})">
-      <path d="M24 52 C44 40 62 34 96 30" stroke="#7fe3ff" stroke-width="3" fill="none" opacity=".95"/>
-      <path d="M28 66 C48 58 66 54 98 52" stroke="#59b7d6" stroke-width="2.4" fill="none" opacity=".8"/>
-      <circle cx="52" cy="60" r="9" fill="#243a45"/>
-    </g>
-    <text x="6" y="12" fill="#8fa0ad" font-size="9">${ph.p}</text>
-  </svg>`;
 }
 
 function ixTrainSummary() {

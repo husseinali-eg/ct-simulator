@@ -542,3 +542,37 @@ body.cxfull .console{flex:1;min-height:100%}
 }
 
 .ixchainnote{font-size:7.5px;color:#6f808d;padding:0 4px}
+
+/* INSTINX ECG Edit — from Hussein's ImageXact video, frame 1:45 */
+.ixecgbody{padding:6px;flex-direction:column;gap:5px}
+.ixecg-row1{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;flex:0 0 auto}
+.ixecg-row1 .iximg{min-height:120px;max-height:150px}
+.ixecg-row2{display:flex;gap:5px;align-items:stretch;flex:0 0 auto}
+.ixecg-proto{width:170px;flex:0 0 auto}
+.ixecg-protoitem{background:#178f86;color:#eafffb;font-size:8.5px;padding:4px 6px;border-radius:3px}
+.ixecg-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.ixecg-h{display:flex;justify-content:space-between;font-size:8.5px;color:#cfdae2}
+.ixecg-prev{color:#8fa0ad}
+.ixecg-flex{display:flex;gap:5px;align-items:stretch}
+.ixecg-rail{width:64px;flex:0 0 auto;display:flex;flex-direction:column;gap:3px;font-size:7.5px;color:#9fb0bc}
+.ixecg-tg{background:#12202a;border:1px solid #2a3a44;border-radius:3px;padding:2px 4px;text-align:center}
+.ixecg-tg.on{border-color:#23c7b8;color:#9ff0e7}
+.ixecg-all,.ixecg-ms{background:#0a0e12;border:1px solid #2f3a44;border-radius:3px;padding:2px 4px;text-align:center}
+.ixecg-move{background:#1d242b;border:1px solid #3a4650;border-radius:3px;padding:2px 4px;text-align:center;cursor:pointer}
+.ixecg-legend{display:flex;flex-wrap:wrap;align-items:center;gap:3px;margin-top:2px}
+.ixecg-legend i{width:6px;height:6px;border-radius:1px;display:inline-block}
+.ixecg-legend i.b{background:#2b6cb0}.ixecg-legend i.o{background:#c08a2a}
+.ixecg-wave{flex:1;min-width:0}
+.ixecg-hr{width:130px;flex:0 0 auto}
+.ixecg-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:3px 4px;border-top:1px solid #1a242c;font-size:7.5px}
+.ixecg-bar .f{display:flex;flex-direction:column;gap:1px;color:#8fa0ad}
+.ixecg-bar .f b{color:#dfe8ee;font-weight:600;background:#0a0e12;border:1px solid #2f3a44;border-radius:3px;padding:1px 4px}
+.ixecg-btns{margin-left:auto;display:flex;gap:5px}
+.ixecgbody>.ixecg-bar.ixecg-bar{flex-direction:row!important;flex-wrap:wrap!important;flex:0 0 auto!important;align-items:flex-end!important;gap:8px!important}
+.ixecgbody>.ixecg-bar .f{flex:0 0 auto!important}
+.ixecg-row1 .iximg{min-height:150px!important;max-height:170px!important}
+.ixecgbody{flex:1 1 auto!important;min-height:0!important}
+.ixecgbody>.ixecg-row1.ixecg-row1{flex:1 1 auto!important;align-content:stretch!important}
+.ixecgbody>.ixecg-row1 .iximg{max-height:none!important;height:100%!important}
+.ixecgbody>.ixecg-row1.ixecg-row1{flex:0 0 auto!important}
+.ixecgbody>.ixecg-row1 .iximg{max-height:170px!important;height:170px!important}
