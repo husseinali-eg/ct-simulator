@@ -157,6 +157,7 @@ function simScreen(fid, mode, version) {
     <span class="z" id="zlabel">100%</span>
     <button onclick="zoomBy(0.15)">＋</button>
     <button onclick="toggleFull()">⛶ شاشة كاملة</button>
+    ${fid === 'instinx' ? '<button onclick="startTrainUI()" title="تمارين ECG / ImageXact — بره شاشة الجهاز">🎯 تمارين ECG / ImageXact</button>' : ''}
   </div>
   <div class="cxview" id="cxview"><div class="cxstage" id="cxstage">${consoleHTML}</div></div>
   <div class="note">اضغط مطوّلًا على أي عنصر (أو شغّل ℹ) تظهر بطاقة الشرح: الاسم الإنجليزي، الترجمة، الوظيفة، متى وكيف، الأخطاء، ومثال.</div>
@@ -222,6 +223,7 @@ function quizScreen(fid) {
 }
 
 /* ------------------------------ actions ------------------------------ */
+window.startTrainUI = () => dispatch('train-open');
 function dispatch(act, el) {
   const ix = S.ix, cl = S.cl;
   if (act.startsWith('cl-phase-')) { cl.phase = act.slice(9); render(); return; }

@@ -729,7 +729,6 @@ function ixReview() {
               <div class="ixrv-th">${th(s.th)}</div>
               ${s.name ? `<div class="ixrv-lb"><b>${s.num} ${s.name}</b><span>${s.mm} <i>${s.cnt}</i></span></div>` : ''}
             </div>`).join('')}
-        <span class="cx-btn" style="flex-direction:row;padding:3px 6px;font-size:8px;margin-top:auto;border-color:#23c7b8;color:#9ff0e7" data-act="train-open" data-el="ix-ecg-edit">تمارين ECG / ImageXact</span>
       </div>
       <div class="ixrv-panes">
         <div class="ixrv-pane" data-el="ix-review-viewer">
