@@ -275,6 +275,8 @@ function dispatch(act, el) {
   }
   if (act === 'train-open') { S.train = { open: true, kind: null, caseId: null, excluded: [], phase: null, mode: null, ixPick: null, result: null, t0: 0 }; ix.step = 'ecgtrain'; render(); return; }
   if (act === 'train-exit') { S.train = { open: true, kind: null, caseId: null, excluded: [], phase: null, mode: null, ixPick: null, result: null, t0: 0 }; ix.step = 'ecgtrain'; render(); return; }
+  if (act === 'train-summary') { S.train.summary = true; S.train.caseId = null; ix.step = 'ecgtrain'; render(); return; }
+  if (act === 'train-summary-close') { S.train.summary = false; S.train.caseId = null; ix.step = 'ecgtrain'; render(); return; }
   if (act === 'train-close') { S.train = { open: false, kind: null, caseId: null, excluded: [], phase: null, mode: null, ixPick: null, result: null, t0: 0 }; ix.step = 'cardiac'; render(); return; }
   if (act === 'train-retry') { const id = S.train.caseId; S.train = { open: true, kind: id && id[0] === 'x' ? 'ix' : 'ecg', caseId: id, excluded: [], phase: null, mode: null, ixPick: null, result: null, t0: Date.now() }; render(); return; }
   if (act.startsWith('train-case-')) {

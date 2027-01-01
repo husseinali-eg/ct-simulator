@@ -122,8 +122,48 @@ function ixPhaseThumb(ph, big) {
   </svg>`;
 }
 
+function ixTrainSummary() {
+  const done = S.progress.train || {};
+  const all = [...ECG_CASES, ...IX_CASES];
+  const res = all.map(c => ({ c, r: done[c.id] }));
+  const passed = res.filter(x => x.r && x.r.pass).length;
+  const crit = res.filter(x => x.r && x.r.critical).length;
+  const failed = res.filter(x => x.r && !x.r.pass && !x.r.critical).length;
+  const notDone = res.filter(x => !x.r).length;
+  const totalMs = res.reduce((a, x) => a + (x.r ? x.r.ms : 0), 0);
+  const review = res.filter(x => x.r && !x.r.pass);
+  const st = (r) => !r ? ['لسه ما اتعملش', '#8fa0ad'] : r.critical ? ['خطأ حرج', '#e05555'] : r.pass ? ['نجح', '#3ce08a'] : ['فشل', '#f0b429'];
+  return `<div class="cx-body" style="padding:8px;flex-direction:column;gap:6px;min-height:0">
+    <div style="display:flex;align-items:center;gap:6px"><div class="cx-h" style="flex:1">ملخص النتيجة — تمارين القلب</div>
+      <span class="cx-btn" style="flex-direction:row;padding:3px 8px" data-act="train-summary-close">✕</span></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <div class="cx-panel" style="flex:1;min-width:88px;padding:5px 7px"><div class="cx-h">نجح</div><div style="font-size:16px;color:#3ce08a">${passed} / ${all.length}</div></div>
+      <div class="cx-panel" style="flex:1;min-width:88px;padding:5px 7px"><div class="cx-h">أخطاء حرجة</div><div style="font-size:16px;color:${crit ? '#e05555' : '#cfe6e2'}">${crit}</div></div>
+      <div class="cx-panel" style="flex:1;min-width:88px;padding:5px 7px"><div class="cx-h">الوقت الكلي</div><div style="font-size:16px;color:#cfe6e2"><bdi dir="ltr">${Math.round(totalMs / 1000)}s</bdi></div></div>
+    </div>
+    <div class="cx-panel" style="padding:5px 7px">
+      <div class="cx-h">تمرين ورا تمرين</div>
+      ${res.map(({ c, r }) => { const [lbl, col] = st(r); return `<div style="display:flex;gap:6px;align-items:baseline;font-size:9px;padding:2px 0;border-bottom:1px solid #1b2831">
+        <span style="flex:1;color:#cfe6e2">${c.n}</span>
+        <span style="color:${col};font-size:8.5px">${lbl}</span>
+        <span style="color:#8fa0ad;font-size:8px;min-width:34px;text-align:left"><bdi dir="ltr">${r ? Math.round(r.ms / 1000) + 's' : '—'}</bdi></span>
+        <span style="color:#8fa0ad;font-size:8px;min-width:26px;text-align:left">${r && r.tries ? '×' + r.tries : ''}</span></div>`; }).join('')}
+    </div>
+    ${review.length ? `<div class="cx-panel" style="padding:5px 7px;border-color:#f0b429">
+      <div class="cx-h" style="color:#f6d98a">محتاج تراجعه</div>
+      ${review.map(({ c, r }) => `<div dir="rtl" style="font-size:9px;color:#cfe6e2;margin-bottom:4px"><b>${c.n}</b> — ${r.critical ? 'خطأ حرج. ' : ''}${c.keep}<br><span style="color:#8fa0ad">${c.why}</span></div>`).join('')}
+    </div>` : `<div class="cx-panel" style="padding:5px 7px;border-color:#3ce08a"><div dir="rtl" style="font-size:9px;color:#7ee2b8">مفيش حاجة محتاجة مراجعة — كل التمارين اللي عملتها قراراتها صح.</div></div>`}
+    <div style="font-size:8px;color:#8fa0ad">${notDone ? `فاضل ${notDone} تمرين ما اتعملوش. ` : ''}${failed ? `${failed} فشل بدون خطأ حرج. ` : ''}النتايج محفوظة على جهازك.</div>
+    <div style="display:flex;gap:6px;margin-top:2px">
+      <span class="cx-btn" style="flex:1;flex-direction:row;padding:5px" data-act="train-summary-close">كل التمارين</span>
+      <span class="cx-btn" style="flex:1;flex-direction:row;padding:5px" data-act="train-close">رجوع للكونسول</span>
+    </div>
+  </div>`;
+}
+
 function ixTrain() {
   const t = S.train;
+  if (t.summary) return ixTrainSummary();
   const done = S.progress.train || {};
   const row = (id, pass, crit, ms) => done[id] ? `<span style="font-size:8px;color:${crit ? '#e05555' : (pass ? '#3ce08a' : '#f0b429')}">${crit ? 'خطأ حرج' : (pass ? 'نجح' : 'فشل')} · <bdi dir="ltr">${Math.round(ms / 1000)}s</bdi></span>` : '';
   if (!t.caseId) {
@@ -135,7 +175,10 @@ function ixTrain() {
       ${IX_CASES.map(c => `<div class="proto" data-act="train-case-${c.id}" data-el="ix-phasexact" style="text-align:right;align-items:flex-start">
         <span class="pi">🖼</span><span style="flex:1"><b>${c.n}</b><br><span style="color:#8fa0ad;font-size:8px">${c.slice}</span></span>${row(c.id, ...(done[c.id] ? [done[c.id].pass, done[c.id].critical, done[c.id].ms] : [0, 0, 0]))}</div>`).join('')}
       <div style="font-size:8px;color:#8fa0ad;margin-top:2px">المصدر: ${SRC.guide} · ${SRC.video}</div>
-      <span class="cx-btn" style="flex-direction:row;padding:5px 10px;margin-top:2px" data-act="train-close">رجوع للكونسول</span>
+      <div style="display:flex;gap:6px;margin-top:2px">
+        <span class="cx-btn" style="flex:1;flex-direction:row;padding:5px 10px" data-act="train-close">رجوع للكونسول</span>
+        <span class="cx-btn" style="flex:1;flex-direction:row;padding:5px 10px;border-color:#23c7b8;color:#9ff0e7" data-act="train-summary">ملخص النتيجة</span>
+      </div>
     </div>`;
   }
   const ecg = ECG_CASES.find(c => c.id === t.caseId);
@@ -148,6 +191,7 @@ function ixTrain() {
       <div style="display:flex;gap:6px;margin-top:5px">
         <span class="cx-btn" style="flex:1;flex-direction:row;padding:4px" data-act="train-retry">جرّب تاني</span>
         <span class="cx-btn" style="flex:1;flex-direction:row;padding:4px" data-act="train-exit">كل التمارين</span>
+        <span class="cx-btn" style="flex:1;flex-direction:row;padding:4px" data-act="train-summary">ملخص النتيجة</span>
       </div></div>` : '';
   if (ecg) {
     const ex = t.excluded || [];
