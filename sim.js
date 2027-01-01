@@ -253,7 +253,7 @@ function ixRecon() {
         </div>
       </div>
     </div>
-    <div class="ixchainnote">تاب Reconstruction من فيديو «شرح ImageXact» — الفريم 2:35 (نفس الجدول في 3:00). الصفوف التلاتة الأولانية رمادية في الفريم، والمفعّل هو الرابع 0.5 / 0.25 / H-F. أي خانة مش مقروءة مكتوب عليها كده.</div>
+    <div class="ixchainnote">تاب Reconstruction من فيديو «شرح ImageXact» — الفريم 2:35 (نفس الجدول في 3:00). الصفوف التلاتة الأولانية رمادية في الفريم، والمفعّل هو الرابع 0.5 / 0.25 / H-F. أي خانة مش مقروءة مكتوب عليها كده.<br>نفس التاب في الفريم 0:44 بيعرض حالة تانية لأن الأكيوزيشن المختار هو SURE Start مش Cardiac: <b>App. Type Dynamic · Kernel Cardiac Sharp · Noise Reduction AIDR 3D · Mode FULL · Time Interval 0.24 s · Start Time 0.00 s · End Time 0.64 s</b>. والشاشة اللي عندك فوق هي حالة Cardiac CTA من 2:35.<br>تاب <b>ECG</b> جوّه التاب ده بيفتح شاشة ECG Edit نفسها (الفريم 1:00).</div>
   </div>`;
 }
 
@@ -639,20 +639,121 @@ function ixScan() {
 }
 
 function ixReview() {
-  return `<div class="cx-body" style="padding:8px;gap:8px;align-items:flex-start">
-    <div style="flex:1;min-width:0">
-      <div class="puppet" style="min-height:150px;background:radial-gradient(circle at 50% 50%,#2b3a44,#080c10)">
-        <div style="width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#d9e3e8,#5a6a75 60%,#1b232b 100%);opacity:.85"></div>
+  // صفحة الـraw data على INSTINX — فيديو «شرح ImageXact» الفريم 0:26 (نفس الشاشة في 0:30 · 0:36 · 0:44)
+  const N = m => `data-act="ix-note" data-note="${m}"`;
+  const th = k => k === 'loc'
+    ? `<svg viewBox="0 0 26 26" style="width:22px;height:22px"><rect width="26" height="26" fill="#111"/><path d="M8 4 q10 0 10 9 q0 9 -10 9z" fill="#8d8d8d"/><rect x="5" y="4" width="3" height="18" fill="#5c5c5c"/></svg>`
+    : k === 'body'
+    ? `<svg viewBox="0 0 26 26" style="width:22px;height:22px"><rect width="26" height="26" fill="#111"/><ellipse cx="13" cy="12" rx="7" ry="9" fill="#9a9a9a"/><rect x="7" y="19" width="12" height="5" fill="#7a7a7a"/></svg>`
+    : k === '3d'
+    ? `<svg viewBox="0 0 26 26" style="width:22px;height:22px"><rect width="26" height="26" fill="#111"/><ellipse cx="13" cy="16" rx="9" ry="4" fill="#3a6a8a"/><circle cx="7" cy="10" r="3" fill="#c8d8e4"/><circle cx="13" cy="8" r="3.4" fill="#c8d8e4"/><circle cx="19" cy="10" r="3" fill="#c8d8e4"/></svg>`
+    : k === 'ecg'
+    ? `<svg viewBox="0 0 26 26" style="width:22px;height:22px"><rect width="26" height="26" fill="#111"/><circle cx="13" cy="13" r="9" fill="#8f8f8f"/><circle cx="13" cy="13" r="4.4" fill="#20242a"/><path d="M3 21 h20" stroke="#3ce08a" stroke-width="1"/></svg>`
+    : `<svg viewBox="0 0 26 26" style="width:22px;height:22px"><rect width="26" height="26" fill="#111"/><rect x="5" y="4" width="16" height="5" fill="#8d8d8d"/><rect x="5" y="11" width="16" height="10" fill="#3a3a3a"/></svg>`;
+  const SER = [
+    { sec: '3D Landmark' },
+    { th: 'loc', name: '', mm: '', cnt: '' },
+    { th: 'body', num: '3.', name: 'Body', mm: '1.0 mm', cnt: '2' },
+    { th: '3d', num: '2.', name: 'InstaView Body', mm: '1.0 mm', cnt: '501' },
+    { sec: 'Cardiac CE' },
+    { th: 'ecg', num: '4.', name: 'Cardiac BHC', mm: '0.5 mm', cnt: '1' },
+    { th: 'ecg', num: '5.', name: 'CTA Cardiac BHC', mm: '0.5 mm', cnt: '560', on: 1 },
+    { th: 'ecg', num: '6.', name: 'CTA Cardiac BHC 1K', mm: '0.5 mm', cnt: '560' },
+    { sec: 'Other' },
+    { th: 'doc', num: '9000.', name: 'SUM_', mm: '1.0 mm', cnt: '2' }
+  ];
+  const tools = [['⏸', 'Pause'], ['▶', 'Play'], ['⇄', 'Flip'], ['✥', 'Pan'], ['🔍', 'Zoom'], ['◐', 'Window'],
+    ['⌖', 'Crosshair'], ['⟳', 'Rotate'], ['📏', 'Length'], ['◯', 'Ellipse'], ['A', 'Text'], ['↶', 'Undo']];
+  const overlay = `<div class="ixrv-ov">
+      <div>75%, 1005ms</div><div>Cardiac BHC</div><div>AICE L2</div><div>HLF</div>
+      <div>80kVp, 147mAs, 0.24s/r, EC+P</div>
+      <div>Niopam:300.0,3.5(60.0),3.5(20.0), 00:26.0</div>
+      <div>Cardiac HALF</div>
+    </div>`;
+  const axial = (v) => {
+    const k = v === 2 ? 1.12 : 1; // نفس المريض، شريحة تانية أقرب للقلب
+    const ribs = [];
+    for (let i = 0; i < 11; i++) {
+      const a = (-118 + i * 23.6) * Math.PI / 180;
+      ribs.push(`<ellipse cx="${200 + 168 * Math.cos(a)}" cy="${165 + 140 * Math.sin(a)}" rx="6" ry="4.4" fill="#c6c6c6" opacity=".7" transform="rotate(${(-118 + i * 23.6) + 90} ${200 + 168 * Math.cos(a)} ${165 + 140 * Math.sin(a)})"/>`);
+    }
+    return `<svg viewBox="0 0 400 330" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block">
+      <rect width="400" height="330" fill="#000"/>
+      <ellipse cx="200" cy="166" rx="182" ry="150" fill="#6f6f6f"/>
+      <ellipse cx="200" cy="166" rx="172" ry="140" fill="#8d8d8d"/>
+      <ellipse cx="200" cy="166" rx="160" ry="128" fill="#7c7c7c"/>
+      ${ribs.join('')}
+      <ellipse cx="140" cy="152" rx="${58 * k}" ry="${92 * k}" fill="#131313"/>
+      <ellipse cx="262" cy="152" rx="${58 * k}" ry="${92 * k}" fill="#131313"/>
+      <g stroke="#5a5a5a" stroke-width="2" fill="none" opacity=".9">
+        <path d="M140 110 q-18 26 -6 52 q10 20 2 44"/><path d="M132 150 q-22 12 -26 34"/>
+        <path d="M262 108 q20 28 8 54 q-10 20 -4 44"/><path d="M270 150 q22 14 26 36"/>
+      </g>
+      <ellipse cx="200" cy="150" rx="${40 * k}" ry="${66 * k}" fill="#9b9b9b"/>
+      <ellipse cx="180" cy="196" rx="${44 * k}" ry="${40 * k}" fill="#adadad"/>
+      <ellipse cx="204" cy="150" rx="${14 * k}" ry="${18 * k}" fill="#eeeeee"/>
+      <circle cx="244" cy="206" r="${8 * k}" fill="#e6e6e6"/>
+      <ellipse cx="200" cy="276" rx="27" ry="21" fill="#ededed"/>
+      <ellipse cx="200" cy="276" rx="10" ry="8" fill="#2b2b2b"/>
+      <rect x="192" y="24" width="16" height="13" rx="5" fill="#e2e2e2"/>
+      <g fill="#8f8f8f" opacity=".8">
+        <circle cx="118" cy="238" r="7"/><circle cx="286" cy="240" r="7"/>
+        <circle cx="150" cy="66" r="5"/><circle cx="252" cy="66" r="5"/>
+      </g>
+    </svg>`;
+  };
+  return `<div class="cx-body ixrvbody">
+    <div class="ixrv-sub">
+      <div class="ixrv-tabs">
+        <span class="on" data-el="ix-review-tabs">Viewer</span>
+        <span ${N('تاب 3D/MPR — الفريم 0:26، ومحتواه مش معروض في الفيديو')} data-el="ix-review-tabs">3D/MPR</span>
+        <span class="plus" ${N('زرار + لإضافة تاب — الفريم 0:26، وقايمة التابات مش معروضة')}>+</span>
       </div>
-      <div style="display:flex;gap:6px;margin-bottom:5px">
-        <span class="cx-btn" style="flex-direction:row;padding:4px 10px" data-act="open-cardiac" data-el="ix-ecg-edit">ECG / ImageXact</span>
-        <span class="cx-btn" style="flex-direction:row;padding:4px 10px;border-color:#23c7b8;color:#9ff0e7" data-act="train-open" data-el="ix-ecg-edit">تمارين ECG / ImageXact</span>
+      <div class="ixrv-pat" data-el="ix-patient-chip">
+        <span class="g">▦</span><span class="n"><b>Cardiac Test</b><small>ID: 123456</small></span><span class="x">✕</span>
       </div>
-      <div class="thumbs" data-el="cl-image-selector">${Array.from({ length: 12 }).map((_, i) => `<div class="th ${i === 0 ? 'on' : ''}"></div>`).join('')}</div>
+      <div class="ixrv-tr">
+        <span ${N('تاب Filming — الفريم 0:26، ومحتواه مش معروض في الفيديو')} data-el="ix-review-tabs">Filming</span>
+        <span class="recon" data-act="ix-open-recon" data-el="ix-recon-tab">Reconstruction</span>
+        <span class="cam" ${N('زرار الكاميرا في شريط التابات — الفريم 0:26')}>▣</span>
+      </div>
     </div>
-    <div style="width:44px;flex:0 0 auto;display:flex;flex-direction:column;gap:4px" data-el="ix-viewer-tools">
-      ${['✥', '🔍', '⟳', '📏', '◐', '💾', '➤'].map(t => `<span class="cx-btn" style="padding:6px 0">${t}</span>`).join('')}
+    <div class="ixrv-tools">
+      ${tools.map(([ic, nm]) => `<span ${N('زرار ' + nm + ' في شريط الأدوات — الفريم 0:26، ووظيفته مش مشروحة في الفيديو')} data-el="ix-viewer-tools">${ic}</span>`).join('')}
     </div>
+    <div class="ixrv-main">
+      <div class="ixrv-series" data-el="ix-series-list">
+        ${SER.map(s => s.sec
+          ? `<div class="ixrv-sec">${s.sec}</div>`
+          : `<div class="ixrv-item${s.on ? ' on' : ''}" data-act="ix-note" data-el="ix-series-list" data-note="سيريس ${s.num || ''} ${s.name || 'localizer'} — الفريم 0:26. الضغط عليها بيفتح صور السيريس دي.">
+              <div class="ixrv-th">${th(s.th)}</div>
+              ${s.name ? `<div class="ixrv-lb"><b>${s.num} ${s.name}</b><span>${s.mm} <i>${s.cnt}</i></span></div>` : ''}
+            </div>`).join('')}
+        <span class="cx-btn" style="flex-direction:row;padding:3px 6px;font-size:8px;margin-top:auto;border-color:#23c7b8;color:#9ff0e7" data-act="train-open" data-el="ix-ecg-edit">تمارين ECG / ImageXact</span>
+      </div>
+      <div class="ixrv-panes">
+        <div class="ixrv-pane" data-el="ix-review-viewer">
+          <div class="ixrv-ph"><div>Cardiac Test<br>ID: 123456<br>2024.08.14 15:11:04.555<br>Se: 5</div><div class="ic">⛓ ↻ ▣ ☰</div><div class="r">CMSE<br>Aquilion ONE<br>HF SU</div></div>
+          <div class="ixrv-canvas">
+            ${axial(1)}
+            <span class="ixrv-or oa">A</span><span class="ixrv-or ol">R</span><span class="ixrv-or orr">L</span><span class="ixrv-or oh">H</span>
+            <div class="ixrv-phase"><i style="width:34%"></i><b style="left:34%"></b></div>
+            ${overlay}
+            <div class="ixrv-info"><div>1K</div><div>Average</div><div>Thick: 5.000mm</div><div>Pos: -161.125mm</div><div>W: 138mm, H: 138mm</div></div>
+          </div>
+        </div>
+        <div class="ixrv-pane" data-el="ix-review-viewer">
+          <div class="ixrv-ph"><div>Cardiac Test<br>ID: 123456<br>2024.08.14 15:11:04.555<br>Se: 5, Fr: 10280</div><div class="ic">⛓ ↻ ▣ ☰</div><div class="r">CMSE<br>Aquilion ONE<br>HF SU<br>VFF</div></div>
+          <div class="ixrv-canvas">
+            ${axial(2)}
+            <span class="ixrv-or oa">A</span><span class="ixrv-or ol">R</span><span class="ixrv-or orr">L</span><span class="ixrv-or oh">H</span>
+            ${overlay}
+            <div class="ixrv-info"><div class="sel">2D ▾</div><div>Avg</div><div>0.5x280</div><div>L: 136.72mm, +0.0°</div><div>Thick: 0.500mm</div><div>Pos: -218.375mm</div><div>W: 137mm, H: 139mm</div><div>W/L: 600/80</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ixrv-src" dir="rtl"><div>صفحة الـraw data — الفريم 0:26. السيريس والهيدر والـoverlay كلهم من الفريم.</div><div>الدخول لـImageXact من تاب <b>Reconstruction</b> فوق يمين. مفيش زرار اسمه «ECG / ImageXact» في الفيديو ده.</div></div>
   </div>`;
 }
 

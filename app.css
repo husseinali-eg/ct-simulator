@@ -624,3 +624,58 @@ body.cxfull .console{flex:1;min-height:100%}
 .ixrec-bar .f{display:flex;flex-direction:column;gap:1px;color:#8fa0ad}
 .ixrec-bar .f b{color:#dfe8ee;background:#0a0e12;border:1px solid #2f3a44;border-radius:3px;padding:1px 4px;font-weight:600}
 .ixrec-bar .cx-btn{margin-left:auto}
+/* ===== INSTINX raw data / Review page (frame 0:26) ===== */
+.ixrvbody{padding:0;gap:0;flex-direction:column;min-height:0}
+.ixrv-sub{display:flex;align-items:center;gap:8px;padding:3px 6px;background:#20242a;border-bottom:1px solid #2f353d}
+.ixrv-tabs{display:flex;align-items:center;gap:2px}
+.ixrv-tabs span{font-size:9px;color:#9fb0bc;padding:3px 9px;border-radius:3px 3px 0 0;cursor:pointer}
+.ixrv-tabs span.on{background:#2b3f4c;color:#eaf6ff;box-shadow:inset 0 -2px 0 #23c7b8}
+.ixrv-tabs span.plus{padding:3px 7px;color:#7b8b98}
+.ixrv-pat{display:flex;align-items:center;gap:5px;margin:0 auto;background:#2f7d6a;color:#eafffb;border-radius:4px;padding:2px 8px;font-size:9px}
+.ixrv-pat .g{font-size:10px;color:#bff5e6}
+.ixrv-pat .n{display:flex;flex-direction:column;line-height:1.15}
+.ixrv-pat .n b{font-size:9px;font-weight:600}
+.ixrv-pat .n small{font-size:8px;opacity:.85}
+.ixrv-pat .x{margin-left:6px;font-size:8px;opacity:.7}
+.ixrv-tr{display:flex;align-items:center;gap:3px;margin-left:auto}
+.ixrv-tr span{font-size:9px;color:#9fb0bc;padding:3px 10px;background:#262b32;border:1px solid #333b44;border-radius:3px;cursor:pointer}
+.ixrv-tr span.recon{border-color:#3f6f6a;color:#9ff0e7;box-shadow:inset 0 0 0 1px rgba(35,199,184,.25)}
+.ixrv-tr span.cam{padding:3px 6px}
+.ixrv-tools{display:flex;align-items:center;gap:2px;padding:2px 6px;background:#191d22;border-bottom:1px solid #2a3037}
+.ixrv-tools span{font-size:10px;color:#b9c7d1;padding:2px 5px;border-radius:2px;cursor:pointer;line-height:1}
+.ixrv-tools span:hover{background:#2b3f4c}
+.ixrv-main{display:flex;flex:0 0 auto;min-height:0;gap:0;align-items:stretch}
+.ixrv-series{width:78px;flex:0 0 78px;max-height:412px;background:#15191d;border-right:1px solid #2a3037;overflow-y:auto;display:flex;flex-direction:column;gap:2px;padding:3px}
+.ixrv-sec{font-size:7.5px;color:#6f9c8f;padding:2px 2px 1px;letter-spacing:.2px}
+.ixrv-item{display:flex;flex-direction:column;gap:1px;padding:2px;border:1px solid transparent;border-radius:3px;cursor:pointer;background:#1b2025}
+.ixrv-item.on{border-color:#23c7b8;background:#1d3a37}
+.ixrv-th{height:24px;display:flex;align-items:center;justify-content:center;background:#0d1013;border-radius:2px}
+.ixrv-lb{display:flex;flex-direction:column;line-height:1.15}
+.ixrv-lb b{font-size:6.5px;color:#c8d6de;font-weight:500}
+.ixrv-lb span{font-size:6.5px;color:#7f919e;display:flex;justify-content:space-between}
+.ixrv-lb span i{font-style:normal;color:#9fb0bc}
+.ixrv-panes{display:flex;flex:1;min-width:0}
+.ixrv-pane{flex:1;min-width:0;display:flex;flex-direction:column;border-right:1px solid #2a3037}
+.ixrv-pane:last-child{border-right:0}
+.ixrv-ph{display:flex;justify-content:space-between;padding:2px 5px;font-size:7.5px;line-height:1.25;color:#d5e2ea;background:#0d1013}
+.ixrv-ph .r{text-align:right;color:#a9bcc8}
+.ixrv-ph .ic{font-size:7px;color:#8fa3b0;letter-spacing:1px;align-self:flex-start;padding-top:1px}
+.ixrv-canvas{position:relative;flex:0 0 auto;height:380px;min-height:0;background:#000;overflow:hidden}
+.ixrv-or{position:absolute;font-size:8px;color:#e6eef4;opacity:.85}
+.ixrv-or.oa{top:2px;left:50%;transform:translateX(-50%)}
+.ixrv-or.ol{left:3px;top:50%}
+.ixrv-or.orr{right:3px;top:50%}
+.ixrv-or.oh{left:50%;bottom:2px;transform:translateX(-50%)}
+.ixrv-phase{position:absolute;left:16%;right:16%;top:48%;height:6px;background:rgba(255,255,255,.10);border-radius:1px}
+.ixrv-phase i{position:absolute;left:0;top:0;bottom:0;background:#23c7b8;border-radius:1px}
+.ixrv-phase b{position:absolute;top:-3px;width:2px;height:12px;background:#eafffb}
+.ixrv-ov{position:absolute;left:6px;bottom:34px;font-size:7.5px;line-height:1.28;color:#dce8f0;text-shadow:0 1px 2px #000}
+.ixrv-info{position:absolute;right:5px;bottom:4px;font-size:7px;line-height:1.3;color:#c3d3dd;text-align:right}
+.ixrv-info .sel{color:#9ff0e7}
+.ixrv-src{padding:5px 14px;white-space:normal;overflow:visible;background:#12161a;border-top:1px solid #2a3037;font-size:7.5px;line-height:1.55;color:#93a5b1}
+.ixrv-src b{color:#9ff0e7;font-weight:600}
+/* override the generic landscape rule that squashes .cx-body>div:nth-child(3) */
+@media (orientation:landscape){
+  .ixrvbody.ixrvbody{padding:0!important;gap:0!important;min-height:0!important;flex-direction:column!important}
+  .ixrvbody>.ixrv-main.ixrv-main{flex:0 0 auto!important;flex-direction:row!important;align-items:stretch!important;gap:0!important;padding-top:0!important}
+}

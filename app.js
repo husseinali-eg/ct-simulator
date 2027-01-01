@@ -230,6 +230,7 @@ function dispatch(act, el) {
   if (act === 'cl-ecg-open') { cl.ecgOpen = true; render(); return; }
   if (act === 'cl-ecg-close') { cl.ecgOpen = false; render(); return; }
   if (act === 'cl-ecg-reset') { cl.ecgExcluded = []; toast('Reset — رجعت كل النبضات'); render(); return; }
+  if (act === 'ix-open-recon') { ix.step = 'recon'; guidedCheck('step', 'recon'); render(); return; }
   if (act === 'ix-ecg-done') { ix.step = 'recon'; render(); return; }
   if (act === 'ix-ecg-cancel') { ix.step = 'review'; render(); return; }
   if (act === 'ix-recon-ecg') { ix.step = 'cardiac'; render(); return; }
